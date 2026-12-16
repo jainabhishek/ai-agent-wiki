@@ -542,3 +542,24 @@ Event types: `ingest`, `query`, `lint`, `schema`.
 - open questions: no OpenAI counterpart to Anthropic's eval-noise and
   safety-eval posts; no Anthropic counterpart to OpenAI's time-aware async
   agent loop.
+
+## [2026-12-16] schema | hybrid search over raw/, duplicate check, counted lint
+- updated: CLAUDE.md (and generated AGENTS.md), README.md, tools/search.py
+- added: tools/wikilib.py, tools/dedup.py, tools/lint.py, dedup-ignore.txt
+- why: the wiki has 204 pages and 167 raw files, past the size where the index
+  alone is enough. Tests of the LLM Wiki pattern since April 2026 found that
+  compiled pages drop specific facts, and that wiki plus cited raw sources
+  beats either one alone. `tools/search.py` searched `wiki/` only, so details
+  that the summaries dropped were not searchable.
+- summary: `tools/search.py` now searches `wiki/` and `raw/`, labels each
+  result `[wiki]` or `[raw]` with `path:line`, and takes `--scope
+  wiki|raw|all`. Query now confirms exact numbers, quotes, and specific claims
+  in the cited raw file before answering; raw wins on disagreement. Ingest
+  runs `tools/dedup.py check` before creating any page; the tool proposes
+  merges and the human approves them. `tools/lint.py` runs 9 mechanical
+  checks and prints a count for each.
+- lint result: 8 checks found 0 problems. `duplicates` found 2 pairs, both
+  model-scoped pages for different models
+  ([[anthropic-prompting-claude-opus-5-5]] / [[anthropic-prompting-claude-haiku-5-5]],
+  [[openai-prompting-gpt-6-2]] / [[openai-prompting-gpt-6-astra]]). They wait
+  for the human's decision; `dedup-ignore.txt` is empty.

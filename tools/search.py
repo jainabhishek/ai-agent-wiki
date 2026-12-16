@@ -1,192 +1,185 @@
 #!/usr/bin/env python3
-"""Local search over the wiki — pure stdlib, no dependencies.
+"""Local search over the wiki and its raw sources. Pure stdlib, no dependencies.
+
+The wiki pages are the map. The raw sources hold the exact facts that a
+summary can drop: numbers, quotes, and parameter names. This tool searches
+both, and labels each result so you know which one you are reading.
 
 Usage:
-    python3 tools/search.py "your query"      Ranked BM25 search across wiki/
-    python3 tools/search.py --list            List every page with its title
-    python3 tools/search.py --orphans         Pages with no inbound [[wikilinks]]
-    python3 tools/search.py "q" -n 20         Limit to 20 results
+    python3 tools/search.py "your query"              BM25 over wiki/ and raw/
+    python3 tools/search.py "q" --scope wiki          only wiki pages
+    python3 tools/search.py "q" --scope raw           only raw sources
+    python3 tools/search.py "q" -n 20                 up to 20 results (default 10)
+    python3 tools/search.py --list [--scope ...]      every document with its title
+    python3 tools/search.py --orphans                 wiki pages with no inbound [[wikilinks]]
 
-Scope: searches all .md files under wiki/ (run from the repo root).
+Each result line starts with [wiki] or [raw] and gives `path:line` for the
+line that best matches the query. A wiki source page also names the raw file
+it summarizes, and a raw file names the wiki source page(s) that cite it.
+
+Run from anywhere; paths resolve from this file's location.
 """
 from __future__ import annotations
 
+import argparse
 import math
 import re
 import sys
 from collections import Counter
-from pathlib import Path
 
-WIKI_DIR = Path(__file__).resolve().parent.parent / "wiki"
-
-WORD_RE = re.compile(r"[a-z0-9]+")
-WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)")
-FRONTMATTER_RE = re.compile(r"^---\n.*?\n---\n", re.DOTALL)
-TITLE_RE = re.compile(r"^title:\s*(.+)$", re.MULTILINE)
+from wikilib import load, load_wiki, source_map, tokenize
 
 # BM25 parameters
 K1 = 1.5
 B = 0.75
+TITLE_BOOST = 0.5  # added per query term found in the slug or title
 
 
-def tokenize(text: str) -> list[str]:
-    return WORD_RE.findall(text.lower())
-
-
-def page_title(path: Path, text: str) -> str:
-    m = TITLE_RE.search(text)
-    if m:
-        return m.group(1).strip().strip("\"'")
-    for line in text.splitlines():
-        if line.startswith("# "):
-            return line[2:].strip()
-    return path.stem
-
-
-def load_pages() -> list[dict]:
-    pages = []
-    if not WIKI_DIR.exists():
-        return pages
-    for path in sorted(WIKI_DIR.rglob("*.md")):
-        text = path.read_text(encoding="utf-8", errors="replace")
-        body = FRONTMATTER_RE.sub("", text)
-        pages.append(
-            {
-                "path": path,
-                "rel": path.relative_to(WIKI_DIR.parent),
-                "slug": path.stem,
-                "title": page_title(path, text),
-                "tokens": tokenize(body + " " + path.stem.replace("-", " ")),
-                "links": {m.strip().lower() for m in WIKILINK_RE.findall(text)},
-            }
-        )
-    return pages
-
-
-def bm25_search(query: str, pages: list[dict], limit: int) -> list[tuple[float, dict]]:
+def bm25_search(query: str, docs: list[dict], limit: int) -> list[tuple[float, dict]]:
     q_terms = tokenize(query)
-    if not q_terms or not pages:
+    if not q_terms or not docs:
         return []
 
-    N = len(pages)
-    avgdl = sum(len(p["tokens"]) for p in pages) / N
-    # document frequency per term
-    df = Counter()
+    n = len(docs)
+    avgdl = sum(len(d["tokens"]) for d in docs) / n
+    df: Counter = Counter()
     tfs = []
-    for p in pages:
-        counts = Counter(p["tokens"])
+    for d in docs:
+        counts = Counter(d["tokens"])
         tfs.append(counts)
         for term in set(q_terms):
             if term in counts:
                 df[term] += 1
 
     scored = []
-    for p, counts in zip(pages, tfs):
-        dl = len(p["tokens"]) or 1
+    for d, counts in zip(docs, tfs):
+        dl = len(d["tokens"]) or 1
         score = 0.0
         for term in q_terms:
             if term not in counts:
                 continue
-            idf = math.log(1 + (N - df[term] + 0.5) / (df[term] + 0.5))
+            idf = math.log(1 + (n - df[term] + 0.5) / (df[term] + 0.5))
             tf = counts[term]
-            denom = tf + K1 * (1 - B + B * dl / avgdl)
-            score += idf * (tf * (K1 + 1)) / denom
-        # small boost when query terms appear in the slug/title
-        slug_title = (p["slug"] + " " + p["title"]).lower()
-        for term in q_terms:
-            if term in slug_title:
-                score += 0.5
+            score += idf * (tf * (K1 + 1)) / (tf + K1 * (1 - B + B * dl / avgdl))
+        slug_title = (d["slug"] + " " + d["title"]).lower()
+        score += TITLE_BOOST * sum(1 for t in q_terms if t in slug_title)
         if score > 0:
-            scored.append((score, p))
+            scored.append((score, d))
 
     scored.sort(key=lambda x: x[0], reverse=True)
     return scored[:limit]
 
 
-def snippet(path: Path, query: str, width: int = 160) -> str:
-    text = FRONTMATTER_RE.sub("", path.read_text(encoding="utf-8", errors="replace"))
-    flat = re.sub(r"\s+", " ", text).strip()
-    q_terms = tokenize(query)
-    low = flat.lower()
-    pos = -1
-    for term in q_terms:
-        pos = low.find(term)
-        if pos != -1:
-            break
-    if pos == -1:
-        return flat[:width] + ("…" if len(flat) > width else "")
-    start = max(0, pos - width // 3)
-    end = min(len(flat), start + width)
-    return ("…" if start > 0 else "") + flat[start:end] + ("…" if end < len(flat) else "")
+def best_line(doc: dict, query: str, width: int = 160) -> tuple[int, str]:
+    """Return (1-based line number, excerpt) of the line that best matches.
+
+    The best line holds the most distinct query terms; ties go to the earlier
+    line. Frontmatter lines are skipped, but numbering counts them, so the
+    number matches the file on disk.
+    """
+    q_terms = set(tokenize(query))
+    lines = doc["text"].splitlines()
+    skip = len(doc["text"]) - len(doc["body"])  # characters of frontmatter
+    start_line = doc["text"][:skip].count("\n")
+    best_no, best_hits = start_line + 1, 0
+    for i in range(start_line, len(lines)):
+        hits = len(q_terms & set(tokenize(lines[i])))
+        if hits > best_hits:
+            best_no, best_hits = i + 1, hits
+    text = re.sub(r"\s+", " ", lines[best_no - 1] if lines else "").strip()
+    if len(text) > width:
+        low = text.lower()
+        pos = min((low.find(t) for t in q_terms if t in low), default=0)
+        cut = max(0, pos - width // 3)
+        text = ("…" if cut else "") + text[cut : cut + width] + "…"
+    return best_no, text
 
 
-def cmd_search(query: str, limit: int) -> int:
-    pages = load_pages()
-    results = bm25_search(query, pages, limit)
+def cmd_search(query: str, scope: str, limit: int) -> int:
+    docs = load(scope)
+    results = bm25_search(query, docs, limit)
     if not results:
-        print(f"No matches for: {query!r}")
+        print(f"No matches for {query!r} in scope {scope}.")
         return 0
-    for score, p in results:
-        print(f"\n[{score:5.2f}] {p['title']}  ({p['rel']})")
-        print(f"        {snippet(p['path'], query)}")
+    cited_by = source_map([d for d in docs if d["scope"] == "wiki"] or load_wiki())
+    for score, d in results:
+        line_no, text = best_line(d, query)
+        print(f"\n[{d['scope']}] [{score:5.2f}] {d['title']}")
+        print(f"        {d['rel']}:{line_no}  {text}")
+        if d["scope"] == "wiki" and d["fm"].get("source_path"):
+            print(f"        summarizes: {d['fm']['source_path']}")
+        if d["scope"] == "raw":
+            slugs = cited_by.get(d["rel"], [])
+            if slugs:
+                print("        summarized in: " + ", ".join(f"[[{s}]]" for s in slugs))
+            else:
+                print("        summarized in: (no wiki source page cites this file)")
     print()
+    counts = Counter(d["scope"] for _, d in results)
+    print(f"{len(results)} result(s): {counts['wiki']} wiki, {counts['raw']} raw.")
     return 0
 
 
-def cmd_list() -> int:
-    pages = load_pages()
-    if not pages:
-        print("No pages in wiki/ yet.")
+def cmd_list(scope: str) -> int:
+    docs = load(scope)
+    if not docs:
+        print(f"No documents in scope {scope}.")
         return 0
-    for p in pages:
-        print(f"{p['rel']}  —  {p['title']}")
-    print(f"\n{len(pages)} page(s).")
+    for d in docs:
+        print(f"[{d['scope']}] {d['rel']}  —  {d['title']}")
+    counts = Counter(d["scope"] for d in docs)
+    print(f"\n{len(docs)} document(s): {counts['wiki']} wiki, {counts['raw']} raw.")
     return 0
+
+
+def find_orphans(pages: list[dict]) -> list[dict]:
+    """Wiki pages that no other wiki page links to (self-links do not count)."""
+    inbound: set[str] = set()
+    for p in pages:
+        inbound |= {link for link in p["links"] if link != p["slug"].lower()}
+    return [p for p in pages if p["slug"].lower() not in inbound]
 
 
 def cmd_orphans() -> int:
-    pages = load_pages()
+    pages = load_wiki()
     if not pages:
         print("No pages in wiki/ yet.")
         return 0
-    inbound = set()
-    for p in pages:
-        inbound |= p["links"]
-    orphans = [p for p in pages if p["slug"].lower() not in inbound]
-    if not orphans:
-        print("No orphan pages — every page has at least one inbound wikilink.")
-        return 0
-    print("Orphan pages (no inbound [[wikilinks]]):\n")
+    orphans = find_orphans(pages)
+    print(f"Checked {len(pages)} wiki page(s) for inbound [[wikilinks]].")
     for p in orphans:
         print(f"  {p['rel']}  —  {p['title']}")
-    print(f"\n{len(orphans)} orphan(s).")
+    print(f"{len(orphans)} orphan(s).")
     return 0
 
 
 def main(argv: list[str]) -> int:
-    args = argv[1:]
-    if not args or args[0] in ("-h", "--help"):
+    ap = argparse.ArgumentParser(
+        description="BM25 search over wiki/ and raw/.",
+        epilog="See the module docstring (python3 tools/search.py -h) for examples.",
+    )
+    ap.add_argument("query", nargs="*", help="search terms")
+    ap.add_argument("--scope", choices=("all", "wiki", "raw"), default="all",
+                    help="where to search (default: all)")
+    ap.add_argument("-n", type=int, default=10, metavar="N",
+                    help="maximum results (default: 10)")
+    ap.add_argument("--list", action="store_true", help="list documents in scope")
+    ap.add_argument("--orphans", action="store_true",
+                    help="wiki pages with no inbound wikilinks")
+    if len(argv) <= 1:
         print(__doc__)
         return 0
-    if args[0] == "--list":
-        return cmd_list()
-    if args[0] == "--orphans":
+    args = ap.parse_args(argv[1:])
+    if args.list:
+        return cmd_list(args.scope)
+    if args.orphans:
         return cmd_orphans()
-
-    limit = 10
-    if "-n" in args:
-        i = args.index("-n")
-        try:
-            limit = int(args[i + 1])
-            del args[i : i + 2]
-        except (IndexError, ValueError):
-            print("error: -n needs a number")
-            return 1
-    query = " ".join(a for a in args if not a.startswith("-"))
+    query = " ".join(args.query).strip()
     if not query:
-        print("error: empty query")
-        return 1
-    return cmd_search(query, limit)
+        ap.error("empty query")
+    if args.n < 1:
+        ap.error("-n must be at least 1")
+    return cmd_search(query, args.scope, args.n)
 
 
 if __name__ == "__main__":
