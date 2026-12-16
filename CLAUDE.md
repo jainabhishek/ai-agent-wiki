@@ -57,8 +57,8 @@ back-reference sweep.
   page should cite the real source page it came from.
 - **Atomic pages.** One entity or one concept per page. If a page is growing two
   distinct topics, split it.
-- Prefer **updating** an existing page over creating a near-duplicate. Search
-  first (`tools/search.py`) and check `index.md`.
+- Prefer **updating** an existing page over creating a near-duplicate. Run
+  `tools/dedup.py check <slug>` before you create any page (see Ingest).
 - When new data **contradicts** an existing claim, do not silently overwrite.
   Add a `## Contradictions / open questions` note recording both claims, their
   sources, and dates. Flag it to the human.
@@ -103,14 +103,28 @@ Rules for these pages:
 1. Read the source fully. For markdown with inline images, read the text first,
    then view referenced images in `raw/assets/` separately if they add context.
 2. Discuss key takeaways with the human (unless told to batch silently).
-3. Create `wiki/sources/<slug>.md` from `templates/source.md` — a faithful
-   summary with citations back to specific sections.
-4. Update or create affected **entity** and **concept** pages. A single source
-   typically touches **10–15 pages**. Add wikilinks both directions.
-5. Update **`wiki/overview.md`** if the source shifts the thesis.
-6. Update **`index.md`** (add new pages, refresh one-line summaries).
-7. Append an entry to **`log.md`** (see format below).
-8. Bump `updated:` frontmatter on every page you touched.
+3. **Check for duplicates before you create any page.** Run
+   `python3 tools/dedup.py check <slug> --title "<title>"`, and for a source
+   page add `--url <source_url> --path raw/<file>`. The tool compares the slug,
+   the title, and the source with every existing page, near matches included.
+   - Exit 0: no candidates. Create the page.
+   - Exit 1: candidates found. Do not create the page. Show the human each
+     proposed merge and wait. The tool never merges, and neither do you
+     without the human's approval. If the human approves a merge, update the
+     existing page instead. If the human says the pages are distinct, add the
+     pair to `dedup-ignore.txt` with the reason, then create the page.
+4. Create `wiki/sources/<slug>.md` from `templates/source.md` — a faithful
+   summary with citations back to specific sections. Keep the source's exact
+   numbers, names, and short quotes on the source page, so a concept page can
+   cite them instead of restating them.
+5. Update or create affected **entity** and **concept** pages (step 3 applies
+   to each new page). A single source typically touches **10–15 pages**. Add
+   wikilinks both directions.
+6. Update **`wiki/overview.md`** if the source shifts the thesis.
+7. Update **`index.md`** (add new pages, refresh one-line summaries).
+8. Append an entry to **`log.md`** (see format below).
+9. Bump `updated:` frontmatter on every page you touched.
+10. Run `python3 tools/lint.py`. Fix any problem that your ingest caused.
 
 **Agent-written captures of web sources.** When the agent fetches a web page
 into `raw/`, the capture is a condensed paraphrase, not a copy. The repo is
@@ -123,21 +137,63 @@ before 2026-10-12 that quote prompt blocks verbatim stay as they are, because
 
 ### Query (the human asks a question)
 
-1. Read `index.md` to locate candidate pages; run `tools/search.py "<query>"`
-   for anything not obvious from the index.
-2. Read the relevant pages and synthesize an answer **with citations**.
-3. If the answer is durable and reusable (a comparison, an analysis, a discovered
+The wiki is the map; `raw/` is the record. A wiki page tells you which sources
+matter and how they connect. A summary can drop or round a specific fact, so
+exact facts come from the raw source.
+
+1. **Find pages from the map.** Read `index.md` to locate candidate pages. Run
+   `python3 tools/search.py "<query>" --scope wiki` for anything not obvious
+   from the index.
+2. Read the relevant pages and draft the answer from them.
+3. **Confirm specific claims in `raw/` before you answer.** For every exact
+   number, quote, date, parameter name, or other specific claim in the answer:
+   - Follow the wiki page's citation to its source page, then open the file in
+     that page's `source_path`.
+   - Find the passage, for example with
+     `python3 tools/search.py "<terms>" --scope raw`. Each raw result gives a
+     `path:line` and the source page that cites it.
+   - Cite the raw line next to the source page, for example
+     `[[source-slug]] (raw/source-slug.md:42)`.
+   - If the raw source disagrees with the wiki page, the raw source wins. Answer
+     from the raw source, fix the wiki page, and record the fix in `log.md`.
+   - If no raw source supports the claim, say so in the answer. Do not present
+     it as a sourced fact.
+4. Run `python3 tools/search.py "<query>" --scope raw` once more for detail
+   that no wiki page summarizes. A strong raw match with no matching wiki
+   page is a gap: mention it, and offer to update the wiki.
+5. If the answer is durable and reusable (a comparison, an analysis, a discovered
    connection), **file it** into `wiki/synthesis/` so the exploration compounds.
    Then update `index.md` and `log.md`.
-4. Answers may take other forms when asked: comparison table, Marp slides,
+6. Answers may take other forms when asked: comparison table, Marp slides,
    matplotlib chart. Default to a markdown page.
 
 ### Lint (health check, run periodically)
 
-Scan the wiki and report (don't auto-fix without confirmation):
+Lint has two parts. Report both, and don't auto-fix without confirmation.
+
+**1. Mechanical checks.** Run `python3 tools/lint.py` and paste its summary
+table into the report. Every check prints what it examined and how many
+problems it found, so "0 found" means "checked and found none". The checks:
+
+| Check | What it finds |
+|-------|---------------|
+| `frontmatter` | pages missing `title`, `type`, `created`, `updated`, or `tags` |
+| `broken-links` | `[[wikilinks]]` in `wiki/` and `index.md` with no target page |
+| `orphans` | pages with no inbound wikilink from another page |
+| `not-in-index` | pages that `index.md` does not link to |
+| `no-citation` | non-source pages that link to no source page |
+| `source-file` | source pages whose `source_path` is missing from `raw/` |
+| `uncited-raw` | raw files that no source page names in `source_path` |
+| `model-scope` | `models:` with no `as_of:`; `status: legacy` with no `superseded_by:` |
+| `duplicates` | possible duplicate pages, from `tools/dedup.py --all` |
+
+For each duplicate pair, propose a merge and let the human decide, as in
+Ingest step 3.
+
+**2. Judgment checks.** The tool cannot do these. Read pages, and for each one
+say what you read, so the human knows its coverage:
 - **Contradictions** between pages.
 - **Stale claims** superseded by newer sources.
-- **Orphan pages** — no inbound wikilinks (`tools/search.py --orphans`).
 - **Missing pages** — concepts/entities referenced but with no page.
 - **Missing cross-references** — pages that should link but don't.
 - **Data gaps** — open questions a web search or new source could fill.
@@ -162,9 +218,24 @@ Use the event types: `ingest`, `query`, `lint`, `schema` (changes to this file).
 
 ## Tools
 
-- **`tools/search.py "<query>"`** — local BM25 search over `wiki/`. No deps
-  (pure stdlib). `--orphans` lists pages with no inbound links. `--list` dumps
-  all pages. Use it before creating a page and when answering queries.
+All tools are pure stdlib Python with no install step. They resolve paths from
+their own location and know only the layout (`raw/`, `wiki/`, `index.md`), so
+another wiki with the same layout can copy `tools/` unchanged.
+
+- **`tools/search.py "<query>"`** — local BM25 search over `wiki/` and `raw/`.
+  Each result is labeled `[wiki]` or `[raw]` and gives `path:line` for the best
+  matching line. `--scope wiki|raw|all` limits the search (default `all`).
+  `-n N` sets the result count. `--list` lists documents in scope. `--orphans`
+  lists wiki pages with no inbound links.
+- **`tools/dedup.py check <slug> [--title T] [--url U] [--path P]`** — run
+  before you create a page. Proposes merges with existing pages; never edits a
+  file. `tools/dedup.py --all` compares every pair of pages. Exit 1 means a
+  human must decide. Pairs judged distinct go in `dedup-ignore.txt`.
+- **`tools/lint.py`** — the mechanical lint checks, with counts for each.
+  Exit 1 if any check found a problem.
+- **`tools/sync_agents.py`** — regenerates `AGENTS.md` from this file.
+  `--check` exits 1 if `AGENTS.md` is stale.
+- **`tools/wikilib.py`** — shared loaders for the tools above; not run directly.
 
 ---
 

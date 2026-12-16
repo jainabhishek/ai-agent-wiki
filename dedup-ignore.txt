@@ -1,0 +1,5 @@
+# Page pairs that a human judged "not duplicates".
+# tools/dedup.py and tools/lint.py skip these pairs.
+# One pair per line: two slugs, then an optional reason after "#".
+# Add a pair only after the human decides. Example:
+#   slug-a slug-b  # different models; both pages stay
