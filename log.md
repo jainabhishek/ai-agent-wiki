@@ -571,3 +571,8 @@ Event types: `ingest`, `query`, `lint`, `schema`.
   [[anthropic-building-effective-agents]] (different posts).
 - open question: the gist test and arXiv 2605.18490 are cited from outside the
   wiki. Ingest them so these numbers can be confirmed in `raw/`.
+
+## [2026-12-22] lint | three duplicate pairs judged distinct
+- the human decided that both pages in each of the 3 pairs stay.
+- updated: dedup-ignore.txt
+- result: `tools/lint.py` runs 11 checks, and each one finds 0 problems.

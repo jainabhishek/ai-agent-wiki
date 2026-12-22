@@ -3,3 +3,6 @@
 # One pair per line: two slugs, then an optional reason after "#".
 # Add a pair only after the human decides. Example:
 #   slug-a slug-b  # different models; both pages stay
+anthropic-prompting-claude-opus-5-5 anthropic-prompting-claude-haiku-5-5  # different models
+openai-prompting-gpt-6-2 openai-prompting-gpt-6-astra  # different models
+anthropic-building-effective-agent-automations anthropic-building-effective-agents  # different posts
