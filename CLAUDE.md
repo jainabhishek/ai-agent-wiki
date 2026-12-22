@@ -109,7 +109,8 @@ Rules for these pages:
 2. Discuss key takeaways with the human (unless told to batch silently).
 3. **Check for duplicates before you create any page.** Run
    `python3 tools/dedup.py check <slug> --title "<title>"`, and for a source
-   page add `--url <source_url> --path raw/<file>`. The tool compares the slug,
+   page add `--url <source_url> --path raw/<file>`. Omit `--path` when the
+   source page will have `source_path: external`. The tool compares the slug,
    the title, and the source with every existing page, near matches included.
    It normalizes URLs (scheme, `www.`, trailing `/`, `#fragment`, `utm_*`)
    and paths. Exit 2 means a usage error, such as a `--path` outside `raw/`.

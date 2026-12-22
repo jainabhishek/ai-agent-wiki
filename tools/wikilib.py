@@ -84,7 +84,7 @@ def _scalar(value: str) -> str:
     value = value.strip()
     if value and value[0] in "\"'" and value[0] in value[1:]:
         return value[1 : value.index(value[0], 1)]
-    return value.split(" #", 1)[0].strip()
+    return re.split(r"(?:^|\s)#", value, maxsplit=1)[0].strip()
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
@@ -92,7 +92,8 @@ def parse_frontmatter(text: str) -> dict[str, str]:
 
     This is not a full YAML parser. It reads flat `key: value` lines, and a
     block list (`key:` then indented `- item` lines) becomes "[item, item]".
-    Quotes and trailing ` # comments` are removed.
+    Quotes and ` # comments` are removed, so `as_of:  # required` is empty.
+    Blank and comment lines inside a block list are skipped.
     """
     m = FRONTMATTER_RE.match(text)
     if not m:
@@ -101,6 +102,8 @@ def parse_frontmatter(text: str) -> dict[str, str]:
     key = None
     items: list[str] = []
     for line in m.group(1).split("\n"):
+        if key is not None and (not line.strip() or line.lstrip().startswith("#")):
+            continue  # blank or comment lines inside a pending block list
         item = LIST_ITEM_RE.match(line)
         if key is not None and item:
             items.append(_scalar(item.group(1)))
@@ -121,7 +124,9 @@ def parse_frontmatter(text: str) -> dict[str, str]:
 
 
 def is_empty(value: str) -> bool:
-    return value.strip() in ("", "[]", "''", '""', "null", "~")
+    """True for an empty value, an empty list, null, or a `<placeholder>`."""
+    v = value.strip()
+    return v in ("", "[]", "''", '""', "null", "~") or bool(re.fullmatch(r"<[^<>]*>", v))
 
 
 def strip_code(text: str) -> str:

@@ -277,6 +277,11 @@ def main(argv: list[str]) -> int:
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
         print(f"error: slug {slug!r} is not lowercase kebab-case", file=sys.stderr)
         return 2
+    try:
+        norm_url(args.url)
+    except ValueError as e:
+        print(f"error: --url {args.url!r} is not a valid URL: {e}", file=sys.stderr)
+        return 2
     if args.path:
         if not under_raw(args.path):
             print(f"error: --path {args.path!r} is not a file under raw/", file=sys.stderr)

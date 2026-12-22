@@ -156,7 +156,7 @@ def cmd_orphans() -> int:
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(
         description="BM25 search over wiki/ and raw/.",
-        epilog="See the module docstring (python3 tools/search.py -h) for examples.",
+        epilog="Run python3 tools/search.py with no arguments for examples.",
     )
     ap.add_argument("query", nargs="*", help="search terms")
     ap.add_argument("--scope", choices=("all", "wiki", "raw"), default="all",
