@@ -404,7 +404,7 @@ cite the details.
 - [[openai-sora-android-with-codex]]
 - [[openai-symphony-codex-orchestration]]
 - [[openai-time-awareness-async-input-agents]]
-- [[openai-maintaining-software-gpt-6-family]]
+- [[openai-maintaining-software-gpt-6-family]] (legacy)
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[anthropic-solving-code-review]]
 - [[anthropic-claude-code-team-verification]]

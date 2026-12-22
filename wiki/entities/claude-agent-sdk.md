@@ -3,7 +3,7 @@ title: Claude Agent SDK
 type: entity
 subtype: product
 created: 2026-06-21
-updated: 2026-10-12
+updated: 2026-12-22
 tags: [anthropic, sdk, agents, harness]
 ---
 
@@ -95,7 +95,7 @@ closed by [[claude-managed-agents]]. The Anthropic counterpart to the
 - [[anthropic-eng-harness-design-long-running-apps]]
 - [[anthropic-harness-for-every-task]]
 - [[anthropic-seeing-like-an-agent]]
-- [[anthropic-building-with-sonnet-5-5]]
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
 - [[openai-codex-as-a-platform]]
 - [[anthropic-building-agents-claude-agent-sdk]]
 - [[anthropic-getting-started-with-loops]]

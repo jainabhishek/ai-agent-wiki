@@ -188,12 +188,12 @@ analogue to OpenAI's [[agent-instructions]] guidance.
 - [[anthropic-lessons-building-claude-code-skills]]
 - [[anthropic-new-rules-context-engineering-claude-5]]
 - [[anthropic-claude-code-in-the-cloud]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[anthropic-eng-claude-code-auto-mode]]
 - [[anthropic-eng-how-we-contain-claude]]
-- [[openai-prompting-gpt-6-astra]]
+- [[openai-prompting-gpt-6-astra]] (legacy)
 - [[openai-skills-for-oss-maintenance]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[anthropic-subagents-in-claude-code]]
 - [[anthropic-claude-code-large-codebases]]
 - [[anthropic-ai-native-sdlc-playbook]]
@@ -201,7 +201,7 @@ analogue to OpenAI's [[agent-instructions]] guidance.
 - [[anthropic-configure-hooks]]
 - [[anthropic-verification-loops-with-skills]]
 - [[anthropic-ai-ci-cd-on-call]]
-- [[anthropic-spending-your-effort]]
+- [[anthropic-spending-your-effort]] (legacy)
 - [[anthropic-outtake-cyber-investigator]]
 - [[anthropic-unreasonable-effectiveness-of-html]]
 - [[claude-customer-greptile]]

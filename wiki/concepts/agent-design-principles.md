@@ -155,7 +155,7 @@ before multi), and [[tool-design]] (clarity over count).
 - [[anthropic-evolution-of-agentic-surfaces]]
 - [[cursor-agent-swarm-model-economics]]
 - [[anthropic-building-effective-agent-automations]]
-- [[anthropic-building-with-sonnet-5-5]]
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
 - [[anthropic-choosing-claude-model]]
 - [[anthropic-anatomy-of-commerce-agents]]
 - [[anthropic-jetbrains-evaluates-fable-5]]
@@ -165,8 +165,8 @@ before multi), and [[tool-design]] (clarity over count).
 - [[anthropic-getting-started-with-loops]]
 - [[claude-customer-genspark]]
 - [[anthropic-agentic-coding-ci-test-impact]]
-- [[anthropic-prompting-claude-fable-5]]
-- [[openai-prompt-guidance-gpt-5-6]]
+- [[anthropic-prompting-claude-fable-5]] (legacy)
+- [[openai-prompt-guidance-gpt-5-6]] (legacy)
 - [[anthropic-agent-build-infrastructure]]
 
 ## Contradictions / open questions

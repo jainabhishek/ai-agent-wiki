@@ -24,9 +24,11 @@ Anthropic released `claude-sonnet-5-6` on 2026-12-21 for well-scoped coding, age
 and enterprise work. As on the Opus 5.6 page, the method is to run existing
 prompts first and add text only for a behavior that you see.
 
-The two changes most likely to surprise a migration are silent. **The default
-effort drops** from `high` to `medium`, so a request with no effort setting changes.
-**Thinking cannot be turned off**, so latency-sensitive chat can get slower. The
+Two changes are the most likely to surprise a migration. **The default effort
+drops** from `high` to `medium`. This change is silent: a request with no effort
+setting behaves differently and returns no error. **Thinking cannot be turned off.**
+This change is loud: a request that disables thinking returns a 400 error. Always-on
+thinking can also make latency-sensitive chat slower. The
 long-run sections carry the most reusable harness lessons: save to memory after
 each state change, compact and do not clear, and write the summary prompt for what
 must survive. See [[agent-memory]] and [[context-engineering]].

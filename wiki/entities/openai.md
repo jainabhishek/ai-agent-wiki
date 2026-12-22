@@ -127,8 +127,8 @@ and a layered guardrails model.
 - [[openai-agent-security-enterprise]]
 - [[openai-practical-guide-to-building-agents]]
 - [[openai-prompt-guidance-gpt-5-6]] (legacy)
-- [[openai-prompting-gpt-6-astra]]
-- [[openai-rethinking-skills-prompts-gpt-6-astra]]
+- [[openai-prompting-gpt-6-astra]] (legacy)
+- [[openai-rethinking-skills-prompts-gpt-6-astra]] (legacy)
 - [[openai-agents-api-guide]]
 - [[openai-codex-as-a-platform]]
 - [[openai-automating-repetitive-work-codex]]
@@ -156,7 +156,7 @@ and a layered guardrails model.
   [[anthropic-auto-mode-default]], [[anthropic-opus-5-5-long-coding-sessions]]
 - [[openai-inside-the-codex-sandbox]]
 - [[openai-time-awareness-async-input-agents]]
-- [[openai-maintaining-software-gpt-6-family]]
+- [[openai-maintaining-software-gpt-6-family]] (legacy)
 - [[openai-securing-persistent-agents-openclaw]]
 - [[openai-codex-security-review-sdlc]]
 - [[openai-failover-across-model-providers]]

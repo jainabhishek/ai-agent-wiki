@@ -91,6 +91,9 @@ vendor stops listing a model as current, its page moves to "Legacy" below with
 - [[anthropic-opus-5-5-long-coding-sessions]] — longer sessions; Opus 5.5 pricing + harness caching changes (2026-09; legacy since Dec 2026)
 - [[anthropic-spending-your-effort]] — what effort changes in Claude Code; Terminal-Bench 3.0 evidence on Opus 5.5 and Fable 5.1 (2026-09; legacy since Dec 2026)
 - [[anthropic-what-a-task-costs-opus-5-5]] — cost of a Claude Code task (turns, cache reads, output, model); effort + routing rules (2026-09; legacy since Dec 2026)
+- [[anthropic-unhobbling-agent-harnesses]] — harness structure that now costs more than it helps, with measured costs, a checklist, and two audit commands (2026-12; legacy since Dec 2026)
+- [[anthropic-building-always-on-agents]] — reference design for stateful, proactive agents: event inbox, timers, memory, permissions, outbox (2026-11; legacy since Dec 2026)
+- [[anthropic-fold-subagents-into-main-loop]] — Applied AI: fold routers, planners, and domain subagents into one loop with skills and tool search; staged, eval-gated migration (2026-10; legacy since Dec 2026)
 - [[openai-prompting-gpt-6-astra]] — GPT-6 family (observed on Astra): initiative, instruction precedence, style, delegation, testing; migration checklist (as of Oct 2026; legacy since Nov 2026)
 - [[openai-rethinking-skills-prompts-gpt-6-astra]] — audit skills, `AGENTS.md`, and boundary language for GPT-6 Astra (Sep 2026; legacy since Nov 2026)
 - [[openai-maintaining-software-gpt-6-family]] — Codex cleanup campaign on GPT-6 Astra / GPT-6.1 Sol: 1,400+ PRs, 800k+ lines removed, cost per validated finding (2026-10; legacy since Nov 2026)
@@ -109,7 +112,6 @@ prompting guidance".
 #### Anthropic: coding agents and harness
 
 - [[anthropic-rethinking-claude-code-best-practices]] — setup for long unattended sessions: auto mode, deny rules, sandbox, cloud, stop hooks, CI, and the gap in each layer (2026-12)
-- [[anthropic-unhobbling-agent-harnesses]] — harness structure that now costs more than it helps, with measured costs, a checklist, and two audit commands (2026-12)
 - [[anthropic-prs-doubled-every-45-days]] — Claude Approvals, outcome-based evals, and a daily outer loop: 96% of changes with one human or fewer (2026-12)
 - [[anthropic-work-after-you-open-a-pr]] — Claude Ship setup: `/code-review`, `/ship`, `/steward`, repo rule files, and an observe-mode approval policy (2026-11)
 - [[anthropic-chaos-loop-claude-docs]] — Claude broke and fixed a staging service for two weeks before a launch; about $125,000 of inference (2026-11)
@@ -153,8 +155,6 @@ are listed above under "Model-scoped prompting guidance".
 - [[openai-codex-security-review-sdlc]] — Codex Security in the SDLC: threat model, `SECURITY.md`, knowledge base; reviews in GitHub, Desktop, CLI, Actions (2026-11)
 - [[openai-time-awareness-async-input-agents]] — a personal agent with a deadline asks the user, keeps working, and delivers on time with or without an answer (2026-11)
 - [[openai-failover-across-model-providers]] — routing critical workloads between the OpenAI API and cloud providers: which requests may fail over, one retry controller, recovery ownership (2026-10)
-- [[anthropic-fold-subagents-into-main-loop]] — Applied AI: fold routers, planners, and domain subagents into one loop with skills and tool search; staged, eval-gated migration (2026-10)
-- [[anthropic-building-always-on-agents]] — reference design for stateful, proactive agents: event inbox, timers, memory, permissions, outbox (2026-11)
 - [[anthropic-self-hosted-managed-agents]] — fully self-hosted Claude Managed Agents (private beta) and four security principles for every deployment mode (2026-11)
 - [[anthropic-securing-coding-agents-enterprise]] — enterprise guide to Claude Code security: vendor questions, four agent risks, managed-settings baseline vs. locked, two-week pilot (2026-11)
 - [[anthropic-agent-observability-claude-platform]] — OpenTelemetry GenAI traces from Managed Agents, the Messages API, and SDKs to any OTLP tool (public beta) (2026-10)

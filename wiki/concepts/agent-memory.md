@@ -272,17 +272,17 @@ its write path a governance and security surface, not only a storage choice.
 - [[anthropic-eng-scaling-managed-agents]]
 - [[anthropic-eng-context-engineering]]
 - [[anthropic-eng-effective-harnesses-long-running-agents]]
-- [[anthropic-prompting-claude-fable-5]]
+- [[anthropic-prompting-claude-fable-5]] (legacy)
 - [[claude-customer-greptile]]
 - [[cursor-agent-swarm-model-economics]]
 - [[openai-codex-maxxing-long-running-work]]
 - [[openai-run-long-horizon-tasks-codex]]
 - [[openai-in-house-data-agent]]
 - [[openai-agent-security-enterprise]]
-- [[anthropic-prompting-claude-fable-5-1]]
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
 - [[anthropic-eng-components-of-agent-memory]]
 - [[anthropic-prompting-claude-fable-5-2]]
-- [[anthropic-building-always-on-agents]]
+- [[anthropic-building-always-on-agents]] (legacy)
 - [[anthropic-prompting-claude-sonnet-5-6]]
 - [[openai-persistent-reasoning]]
 - [[anthropic-eng-migrating-api-to-rust]]

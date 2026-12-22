@@ -408,23 +408,23 @@ curated artifact beats re-retrieving raw context every turn.
 - [[openai-one-year-of-responses]]
 - [[anthropic-eng-advanced-tool-use]]
 - [[anthropic-eng-code-execution-with-mcp]]
-- [[openai-rethinking-skills-prompts-gpt-6-astra]]
+- [[openai-rethinking-skills-prompts-gpt-6-astra]] (legacy)
 - [[openai-shell-skills-compaction]]
 - [[anthropic-eng-scaling-managed-agents]]
 - [[anthropic-building-effective-agent-automations]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[openai-automating-repetitive-work-codex]]
 - [[anthropic-prompt-caching-is-everything]]
-- [[anthropic-prompting-claude-fable-5-1]]
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
 - [[anthropic-eng-harness-design-long-running-apps]]
 - [[anthropic-harness-for-every-task]]
 - [[anthropic-prompting-claude-haiku-5-5]]
-- [[anthropic-building-with-sonnet-5-5]]
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
 - [[anthropic-eng-claude-code-best-practices]]
 - [[anthropic-claude-code-session-cost]]
 - [[anthropic-claude-code-session-management]]
-- [[anthropic-opus-5-5-long-coding-sessions]]
-- [[anthropic-what-a-task-costs-opus-5-5]]
+- [[anthropic-opus-5-5-long-coding-sessions]] (legacy)
+- [[anthropic-what-a-task-costs-opus-5-5]] (legacy)
 - [[anthropic-choosing-claude-model]]
 - [[anthropic-fable-field-guide-unknowns]]
 - [[anthropic-unreasonable-effectiveness-of-html]]

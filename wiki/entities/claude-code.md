@@ -303,8 +303,8 @@ the subject of several ingested sources on agent best practices:
 - [[anthropic-claude-code-in-the-cloud]]
 - [[anthropic-harness-for-every-task]]
 - [[anthropic-new-rules-context-engineering-claude-5]]
-- [[anthropic-building-with-sonnet-5-5]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[anthropic-automating-eval-design-hillclimbing]]
 - [[anthropic-eng-claude-code-sandboxing]]
 - [[anthropic-eng-claude-code-best-practices]]
@@ -318,9 +318,9 @@ the subject of several ingested sources on agent best practices:
 - [[anthropic-verification-loops-with-skills]]
 - [[anthropic-claude-code-session-management]]
 - [[anthropic-claude-code-session-cost]]
-- [[anthropic-opus-5-5-long-coding-sessions]]
-- [[anthropic-what-a-task-costs-opus-5-5]]
-- [[anthropic-spending-your-effort]]
+- [[anthropic-opus-5-5-long-coding-sessions]] (legacy)
+- [[anthropic-what-a-task-costs-opus-5-5]] (legacy)
+- [[anthropic-spending-your-effort]] (legacy)
 - [[anthropic-running-ai-native-engineering-org]]
 - [[anthropic-agentic-coding-ci-test-impact]]
 - [[anthropic-ai-code-modernization]]

@@ -237,7 +237,7 @@ survive model upgrades (see [[guardrails]], [[anthropic-ciso-guide-agentic-ai]])
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[openai-inside-the-codex-sandbox]]
 - [[openai-securing-persistent-agents-openclaw]]
-- [[anthropic-building-always-on-agents]]
+- [[anthropic-building-always-on-agents]] (legacy)
 - [[anthropic-self-hosted-managed-agents]]
 - [[anthropic-securing-coding-agents-enterprise]]
 - [[anthropic-workload-authorization-grant]]

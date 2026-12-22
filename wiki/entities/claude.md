@@ -40,14 +40,14 @@ the model has outgrown (see [[harnessing-claudes-intelligence]],
   Sonnet 5, and older; their prompting pages are marked `status: legacy`. (see
   [[anthropic-prompting-claude-fable-5]], [[anthropic-prompting-claude-opus-5]],
   [[anthropic-prompting-claude-sonnet-5]])
-- Prompting guidance is a per-model contract: each current page says prompts
-  for its predecessor (Opus 5, Sonnet 5, Fable 5; for Haiku 5.5, Claude Haiku
-  4.5) "should perform well without changes", then lists behavioral
+- Prompting guidance is a per-model contract: each 5.x page from Oct 2026
+  says prompts for its predecessor (Opus 5, Sonnet 5, Fable 5; for Haiku 5.5,
+  Claude Haiku 4.5) "should perform well without changes", then lists behavioral
   differences. Per-model behaviors live on those source pages, not
   here. (see [[prompt-tuning-axes]])
-- Positioning (vendor claims): Sonnet 5.5 for well-scoped everyday coding and
-  repeated agent tasks; an Opus model for the hardest long-horizon work. In
-  Claude Code the `default` model stays Opus 5.5. (see
+- Positioning (vendor claims, Sep–Oct 2026): Sonnet 5.5 for well-scoped everyday coding and
+  repeated agent tasks; an Opus model for the hardest long-horizon work. At
+  the Sonnet 5.5 launch, the `default` model in Claude Code stayed Opus 5.5. (see
   [[anthropic-building-with-sonnet-5-5]],
   [[anthropic-prompting-claude-sonnet-5-5]])
 - **Model lineup (as of 2026-11-24; superseded by the 2026-12-22 entry
@@ -97,14 +97,14 @@ the model has outgrown (see [[harnessing-claudes-intelligence]],
 - [[anthropic-eng-agent-skills]]
 - [[anthropic-eng-scaling-managed-agents]]
 - [[anthropic-eng-harness-design-long-running-apps]]
-- [[anthropic-prompting-claude-fable-5-1]]
-- [[anthropic-prompting-claude-opus-5-5]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[anthropic-prompting-claude-haiku-5-5]]
-- [[anthropic-prompting-claude-fable-5]]
-- [[anthropic-prompting-claude-opus-5]]
-- [[anthropic-prompting-claude-sonnet-5]]
-- [[anthropic-building-with-sonnet-5-5]]
+- [[anthropic-prompting-claude-fable-5]] (legacy)
+- [[anthropic-prompting-claude-opus-5]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5]] (legacy)
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
 - Model-scoped (Opus 5.5, Fable 5.1): [[anthropic-opus-5-5-long-coding-sessions]],
   [[anthropic-what-a-task-costs-opus-5-5]], [[anthropic-spending-your-effort]]
 - Model choice and evaluation: [[anthropic-choosing-claude-model]],
@@ -124,8 +124,9 @@ the model has outgrown (see [[harnessing-claudes-intelligence]],
 - **Starting model (recorded 2026-11-24).** [[anthropic-choosing-claude-model]]
   (2026-07-24) says to start with the most intelligent generally available
   model. [[anthropic-which-claude-model-to-build-with]] (2026-11-09) says to
-  start most work on Opus 5.5 at medium effort. The later post is the current
-  advice for the current lineup.
+  start most work on Opus 5.5 at medium effort. The later post replaced
+  the earlier advice. Since 2026-12-21 the models overview says to start with
+  Opus 5.6 (see "Where to start (Dec 2026)" above).
 - **Sonnet 5.5 cache-read price (recorded 2026-11-24).**
   [[anthropic-building-with-sonnet-5-5]] (Sep 2026) gives $0.20 per million
   tokens. [[anthropic-which-claude-model-to-build-with]] and Anthropic's pricing

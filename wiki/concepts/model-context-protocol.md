@@ -245,7 +245,7 @@ reach. (see [[tool-design]], [[context-engineering]], [[guardrails]])
 - [[anthropic-ai-ci-cd-on-call]]
 - [[openai-codex-app-server-harness]]
 - [[openai-unrolling-codex-agent-loop]]
-- [[anthropic-what-a-task-costs-opus-5-5]]
+- [[anthropic-what-a-task-costs-opus-5-5]] (legacy)
 - [[anthropic-claude-code-session-cost]]
 - [[anthropic-zero-trust-for-ai-agents]]
 - [[anthropic-auto-mode-production]]

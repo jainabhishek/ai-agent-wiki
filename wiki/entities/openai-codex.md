@@ -202,7 +202,7 @@ written against Codex. (see [[openai-shell-skills-compaction]],
   [[openai-symphony-codex-orchestration]], [[openai-sora-android-with-codex]],
   [[openai-self-improving-tax-agents-codex]], [[openai-in-house-data-agent]],
   [[openai-skyscanner-codex-jetbrains-mcp]]
-- [[openai-maintaining-software-gpt-6-family]]
+- [[openai-maintaining-software-gpt-6-family]] (legacy)
 - [[openai-inside-the-codex-sandbox]]
 - [[openai-securing-persistent-agents-openclaw]]
 - [[openai-codex-security-review-sdlc]]

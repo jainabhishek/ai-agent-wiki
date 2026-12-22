@@ -227,7 +227,7 @@ but verification runs per task, inside the loop, and gates the result.
 - [[openai-agents-api-outcomes]]
 - [[anthropic-rethinking-claude-code-best-practices]]
 - [[anthropic-getting-most-out-of-opus-5-6]]
-- [[anthropic-unhobbling-agent-harnesses]]
+- [[anthropic-unhobbling-agent-harnesses]] (legacy)
 
 ## Contradictions / open questions
 

@@ -364,9 +364,9 @@ system, including downstream worker behavior. (see
 - [[anthropic-harness-for-every-task]]
 - [[anthropic-building-effective-agent-automations]]
 - [[anthropic-claude-code-in-the-cloud]]
-- [[anthropic-prompting-claude-opus-5-5]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
-- [[anthropic-prompting-claude-fable-5-1]]
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
 - [[openai-codex-as-a-platform]]
 - [[openai-agents-api-guide]]
 - [[anthropic-eng-building-c-compiler]]
@@ -399,12 +399,12 @@ system, including downstream worker behavior. (see
 - [[claude-customer-lg-cns]]
 - [[claude-customer-spotify-boris-office-hours]]
 - [[openai-time-awareness-async-input-agents]]
-- [[openai-maintaining-software-gpt-6-family]]
+- [[openai-maintaining-software-gpt-6-family]] (legacy)
 - [[openai-inside-the-codex-sandbox]]
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[anthropic-prompting-claude-fable-5-2]]
-- [[anthropic-building-always-on-agents]]
-- [[anthropic-unhobbling-agent-harnesses]]
+- [[anthropic-building-always-on-agents]] (legacy)
+- [[anthropic-unhobbling-agent-harnesses]] (legacy)
 - [[anthropic-prompting-claude-opus-5-6]]
 - [[openai-prompting-gpt-6-2]]
 - [[anthropic-agent-build-infrastructure]]

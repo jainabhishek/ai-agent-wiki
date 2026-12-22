@@ -9,12 +9,14 @@ source_url: https://claude.com/resources/articles/building-always-on-agents
 source_path: raw/anthropic-building-always-on-agents.md
 models: [claude-opus-5-5, claude-opus-5]
 as_of: 2026-11-24
+status: legacy
+superseded_by: [anthropic-prompting-claude-opus-5-6]
 tags: [always-on, proactive-agents, event-driven, memory, permissions, harness, architecture]
 ---
 
 # Anthropic: Building always-on agents
 
-> **Model note (checked 2026-12-22).** The models that this post names are no longer in Anthropic's current lineup; Claude Opus 5.6 replaced Opus 5.5 ([[anthropic-prompting-claude-opus-5-6]]). The architecture advice does not depend on the model version, but the measured figures do.
+> **Legacy (checked 2026-12-22).** Anthropic's models overview lists Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 as current; Claude Opus 5.5 and Opus 5, the models in `models:`, appear only in the "All models" table. The measured figures stay true of the legacy models. The design advice is not tied to one model version, and no newer post replaces it. For the current models, see [[anthropic-prompting-claude-opus-5-6]].
 
 > Anthropic's reference architecture for stateful, proactive agents: five primitives (event inbox, timers, memory, permissions, outbox) around an ordinary agent loop.
 

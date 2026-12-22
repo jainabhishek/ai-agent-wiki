@@ -600,20 +600,25 @@ Event types: `ingest`, `query`, `lint`, `schema`.
   [[anthropic-emerging-multiagent-systems]], [[openai-async-tool-calling]],
   [[openai-agents-api-outcomes]], [[openai-production-monitoring-codex]],
   [[openai-webmcp-with-dots]]
-- marked legacy (Opus 5.5 and Sonnet 5.5 left Anthropic's current lineup):
+- marked legacy (10 pages; every model that they name left Anthropic's current
+  lineup):
   [[anthropic-prompting-claude-opus-5-5]],
   [[anthropic-prompting-claude-sonnet-5-5]],
   [[anthropic-building-with-sonnet-5-5]],
   [[anthropic-getting-most-out-of-opus-5-5]],
   [[anthropic-opus-5-5-long-coding-sessions]],
-  [[anthropic-what-a-task-costs-opus-5-5]], [[anthropic-spending-your-effort]]
-- noted, not legacy: [[openai-prompting-gpt-6-2]] (GPT-6.2 Sol is still
-  featured), [[anthropic-which-claude-model-to-build-with]],
+  [[anthropic-what-a-task-costs-opus-5-5]], [[anthropic-spending-your-effort]],
   [[anthropic-fold-subagents-into-main-loop]],
   [[anthropic-building-always-on-agents]],
-  [[anthropic-how-teams-evaluate-new-models]],
-  [[anthropic-unhobbling-agent-harnesses]].
-- touched: 19 concept pages, 7 entity pages, overview, index, and
+  [[anthropic-unhobbling-agent-harnesses]]
+- noted, not legacy: [[openai-prompting-gpt-6-2]] (GPT-6.2 Sol is still
+  featured), [[anthropic-which-claude-model-to-build-with]],
+  [[anthropic-how-teams-evaluate-new-models]]. Each one still names a current
+  model.
+- contradiction recorded: whether local `/code-review` reads `REVIEW.md`
+  ([[anthropic-work-after-you-open-a-pr]],
+  [[anthropic-rethinking-claude-code-best-practices]]).
+- touched: 20 concept pages, 8 entity pages, overview, index, and
   [[agent-building-best-practices-anthropic-vs-openai]].
 - dedup: two candidate pairs; the human kept both as separate pages (recorded in
   `dedup-ignore.txt`).

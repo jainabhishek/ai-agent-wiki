@@ -9,15 +9,14 @@ source_url: https://claude.dev/blog/unhobbling-agent-harnesses/
 source_path: raw/anthropic-unhobbling-agent-harnesses.md
 models: [claude-opus-5-5]
 as_of: 2026-12-22
+status: legacy
+superseded_by: [anthropic-prompting-claude-opus-5-6, anthropic-getting-most-out-of-opus-5-6]
 tags: [harness, anti-patterns, verification, subagents, tool-design, token-budget, effort, audit]
 ---
 
 # Anthropic: Unhobbling Agent Harnesses
 
-> **Note (checked 2026-12-22).** Claude Opus 5.5, the model in `models:`, is now legacy;
-> the current Opus model is Claude Opus 5.6 (see
-> [[anthropic-prompting-claude-opus-5-6]]). The benchmark numbers describe Opus 5.5. The
-> general checklist is not tied to one model.
+> **Legacy (checked 2026-12-22).** Anthropic's models overview lists Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 as current; Claude Opus 5.5, the model in `models:`, appears only in the "All models" table. The measured figures stay true of the legacy models. The design advice is not tied to one model version, and no newer post replaces it. For the current models, see [[anthropic-prompting-claude-opus-5-6]] and [[anthropic-getting-most-out-of-opus-5-6]].
 
 > A catalog of harness structures that once helped Claude and now add cost or block
 > better solutions, each with a small benchmark result, plus two audit commands.

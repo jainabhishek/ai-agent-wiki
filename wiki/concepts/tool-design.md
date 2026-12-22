@@ -259,10 +259,12 @@ results.
   including a timeout result, and must listen for the question in the event
   stream, not only in the list of blocking actions. (see
   [[openai-time-awareness-async-input-agents]])
-- **Async tools.** Both vendors let the application answer a slow tool call at
-  once and send the result later, so the model does other work. A separate wait
-  tool lets the model pause when it has nothing else to do. OpenAI's guide says
-  to return each result on its original call first, then the wait status. (see
+- **Async tools.** Both vendors let the model do other work while a slow tool
+  runs. With Anthropic, the application tells Claude that the result comes later.
+  With OpenAI, the developer marks the tool as async in its definition, and the
+  model continues before the application returns output. OpenAI's guide adds a
+  separate wait tool, so the model can pause when it needs a result. It says to
+  return each result on its original call first, then the wait status. (see
   [[anthropic-async-tools]], [[openai-async-tool-calling]])
 
 ## Anthropic engineering specifics
@@ -325,7 +327,7 @@ capability. Investing here pays off before any orchestration complexity. See
 - [[anthropic-seeing-like-an-agent]]
 - [[anthropic-prompt-caching-is-everything]]
 - [[anthropic-eng-how-we-contain-claude]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[openai-one-year-of-responses]]
 - [[openai-agents-api-guide]]
 - [[openai-skills-for-oss-maintenance]]
@@ -351,10 +353,10 @@ capability. Investing here pays off before any orchestration complexity. See
 - [[anthropic-zero-trust-for-ai-agents]]
 - [[anthropic-claude-tag-analytics-in-slack]]
 - [[openai-time-awareness-async-input-agents]]
-- [[anthropic-fold-subagents-into-main-loop]]
+- [[anthropic-fold-subagents-into-main-loop]] (legacy)
 - [[anthropic-async-tools]]
 - [[openai-async-tool-calling]]
-- [[anthropic-unhobbling-agent-harnesses]]
+- [[anthropic-unhobbling-agent-harnesses]] (legacy)
 
 ## Contradictions / open questions
 

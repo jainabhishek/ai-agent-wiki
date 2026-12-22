@@ -376,7 +376,7 @@ compound — a direct application of start-simple ([[agent-design-principles]]).
 - [[openai-shell-skills-compaction]]
 - [[openai-testing-agent-skills-with-evals]]
 - [[openai-skills-for-oss-maintenance]]
-- [[openai-rethinking-skills-prompts-gpt-6-astra]]
+- [[openai-rethinking-skills-prompts-gpt-6-astra]] (legacy)
 - [[openai-agents-api-guide]]
 - [[anthropic-complete-guide-building-skills]]
 - [[anthropic-building-agents-with-skills]]
@@ -403,7 +403,7 @@ compound — a direct application of start-simple ([[agent-design-principles]]).
 - [[openai-unrolling-codex-agent-loop]]
 - [[openai-codex-maxxing-long-running-work]]
 - [[harnessing-claudes-intelligence]]
-- [[openai-prompting-gpt-6-astra]]
+- [[openai-prompting-gpt-6-astra]] (legacy)
 - [[anthropic-skills-over-mcp]]
 - [[openai-production-monitoring-codex]]
 

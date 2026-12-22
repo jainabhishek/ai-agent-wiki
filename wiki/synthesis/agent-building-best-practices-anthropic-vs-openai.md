@@ -179,7 +179,7 @@ same design. This section compares **architecture only**.
 |-------|-----------|--------|
 | **Slow tools do not block the agent** | Async tools in the Messages API and Managed Agents: the application says that a result will come later ([[anthropic-async-tools]]) | Async tool calls in the Responses API, with a separate wait tool ([[openai-async-tool-calling]]) |
 | **History before a reasoning block is fixed** | Opus 5.6 and Sonnet 5.6 return an error by default when earlier turns, tools, or the system prompt change ([[anthropic-prompting-claude-opus-5-6]]) | The Responses API drops the stored reasoning after such an edit ([[openai-prompting-gpt-6-2]]) |
-| **A separate evaluator can send the agent back** | A stop hook or `/goal` in Claude Code checks the work before the agent can stop ([[anthropic-rethinking-claude-code-best-practices]]) | Outcomes in the Agents API: a hosted evaluator gives a verdict and feedback ([[openai-agents-api-outcomes]]) |
+| **A separate evaluator can send the agent back** | Rubrics in Managed Agents use a separate grader agent ([[claude-managed-agents]], [[anthropic-verification-loops-with-skills]]). `/goal` in Claude Code has a model check the goal after every turn ([[anthropic-rethinking-claude-code-best-practices]]) | Outcomes in the Agents API: a hosted evaluator gives a verdict and feedback ([[openai-agents-api-outcomes]]) |
 | **Agents get their own scoped credential** | Workload Authorization Grant in Claude Tag and Managed Agents ([[anthropic-workload-authorization-grant]]) | OpenAI engineers co-author the same draft standard ([[anthropic-workload-authorization-grant]]) |
 
 One emphasis differs. Anthropic published controlled measurements of **failures

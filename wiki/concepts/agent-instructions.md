@@ -179,7 +179,8 @@ remove is per-model and lives on the model-scoped source pages, not here.
 - Agents add rules faster than they remove them. In a sample of external Claude
   Code sessions with subagents, Claude added a rule in more than 1 in 5
   sessions and deleted one in roughly 1 in 100. In a simulation, a cap, a
-  one-week sunset, and a higher cost per rule slowed the growth. (see
+  one-week sunset, and a higher cost per rule slowed the growth for two of the
+  three tested models. Fewer rules did not clearly improve the results. (see
   [[anthropic-multi-agent-governance]])
 - Sort hard rules by enforcement. A "never" in an instruction file is still up
   to the model. If the rule must hold, make it a deny rule, a hook, or a CI
@@ -223,10 +224,10 @@ model-scoped source pages for current values.
 - [[openai-practical-guide-to-building-agents]]
 - [[cursor-agent-swarm-model-economics]]
 - [[anthropic-new-rules-context-engineering-claude-5]]
-- [[openai-rethinking-skills-prompts-gpt-6-astra]]
-- [[openai-prompting-gpt-6-astra]]
+- [[openai-rethinking-skills-prompts-gpt-6-astra]] (legacy)
+- [[openai-prompting-gpt-6-astra]] (legacy)
 - [[openai-skills-for-oss-maintenance]]
-- [[anthropic-building-with-sonnet-5-5]]
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
 - [[openai-harness-engineering]]
 - [[openai-unrolling-codex-agent-loop]]
 - [[openai-codex-code-review-rules]]
@@ -243,7 +244,7 @@ model-scoped source pages for current values.
 - [[openai-understanding-prompt-injections]]
 - [[openai-hardening-atlas-prompt-injection]]
 - [[anthropic-prompting-claude-fable-5-2]]
-- [[openai-maintaining-software-gpt-6-family]]
+- [[openai-maintaining-software-gpt-6-family]] (legacy)
 - [[openai-codex-security-review-sdlc]]
 - [[openai-prompting-gpt-6-2]]
 - [[anthropic-multi-agent-governance]]

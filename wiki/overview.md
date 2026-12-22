@@ -161,7 +161,7 @@ change while several settings reversed.
   Sonnet 5.6 (released 2026-12-21) and GPT-6.3 Astra (released 2026-12-11) have
   model pages: [[anthropic-prompting-claude-opus-5-6]],
   [[anthropic-prompting-claude-sonnet-5-6]], [[openai-prompting-gpt-6-3-astra]].
-  Seven pages scoped to Opus 5.5 or Sonnet 5.5 are marked legacy. The new
+  Ten pages scoped only to models that left the lineup are marked legacy. The new
   multi-agent evidence measures failures between agents, not only gains
   ([[anthropic-multi-agent-governance]], [[anthropic-emerging-multiagent-systems]]).
 - Open: "Evidence from scaling agents at Anthropic" is cited by

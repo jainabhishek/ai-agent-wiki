@@ -87,7 +87,8 @@ session, harness, and sandbox can each fail or be replaced without the others.
   created. Claude and its subagents continue while tools run, and Claude can
   answer user messages in the meantime. (see [[anthropic-async-tools]])
 - Issues Workload Authorization Grants from a credential vault, so long-running
-  agents reach MCP servers without stored API keys (beta). (see
+  agents reach MCP servers without stored API keys (private
+  beta). (see
   [[anthropic-workload-authorization-grant]])
 
 ### Operating agents: versions, staging, and agents as code
@@ -166,7 +167,7 @@ session, harness, and sandbox can each fail or be replaced without the others.
 - [[anthropic-eng-components-of-agent-memory]]
 - [[anthropic-self-hosted-managed-agents]]
 - [[anthropic-agent-observability-claude-platform]]
-- [[anthropic-building-always-on-agents]]
+- [[anthropic-building-always-on-agents]] (legacy)
 - [[anthropic-async-tools]]
 - [[anthropic-workload-authorization-grant]]
 

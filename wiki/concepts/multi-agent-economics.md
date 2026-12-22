@@ -217,7 +217,7 @@ advisor, and advisor model alone. (see [[anthropic-advisor-strategy]])
 - [[anthropic-building-multi-agent-systems]]
 - [[anthropic-multi-agent-coordination-patterns]]
 - [[anthropic-subagents-in-claude-code]]
-- [[anthropic-what-a-task-costs-opus-5-5]]
+- [[anthropic-what-a-task-costs-opus-5-5]] (legacy)
 - [[anthropic-claude-code-session-cost]]
 - [[anthropic-choosing-claude-model]]
 - [[anthropic-anatomy-of-commerce-agents]]
@@ -232,11 +232,11 @@ advisor, and advisor model alone. (see [[anthropic-advisor-strategy]])
 - [[claude-customer-caylent]]
 - [[claude-customer-wondr-health]]
 - [[anthropic-which-claude-model-to-build-with]]
-- [[openai-maintaining-software-gpt-6-family]]
-- [[anthropic-fold-subagents-into-main-loop]]
+- [[openai-maintaining-software-gpt-6-family]] (legacy)
+- [[anthropic-fold-subagents-into-main-loop]] (legacy)
 - [[anthropic-multi-agent-governance]]
 - [[anthropic-emerging-multiagent-systems]]
-- [[anthropic-unhobbling-agent-harnesses]]
+- [[anthropic-unhobbling-agent-harnesses]] (legacy)
 
 ## Contradictions / open questions
 

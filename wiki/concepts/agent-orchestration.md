@@ -420,12 +420,12 @@ abstraction in [[agent-design-principles]].
 - [[anthropic-harness-for-every-task]]
 - [[anthropic-eng-how-we-contain-claude]]
 - [[anthropic-eng-claude-code-auto-mode]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[anthropic-claude-code-in-the-cloud]]
-- [[anthropic-prompting-claude-opus-5-5]]
-- [[anthropic-prompting-claude-fable-5-1]]
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
 - [[openai-agents-api-guide]]
-- [[openai-prompting-gpt-6-astra]]
+- [[openai-prompting-gpt-6-astra]] (legacy)
 - [[anthropic-eng-building-c-compiler]]
 - [[anthropic-eng-claude-code-best-practices]]
 - [[anthropic-eng-eval-awareness-browsecomp]]
@@ -434,7 +434,7 @@ abstraction in [[agent-design-principles]].
 - [[anthropic-subagents-in-claude-code]]
 - [[anthropic-advisor-strategy]]
 - [[anthropic-choosing-claude-model]]
-- [[anthropic-what-a-task-costs-opus-5-5]]
+- [[anthropic-what-a-task-costs-opus-5-5]] (legacy)
 - [[anthropic-coderabbit-agent-orchestration]]
 - [[anthropic-block-orchestrates-fable]]
 - [[anthropic-anatomy-of-commerce-agents]]
@@ -458,11 +458,11 @@ abstraction in [[agent-design-principles]].
 - [[claude-customer-rocket-money]]
 - [[openai-sora-android-with-codex]]
 - [[openai-how-openai-uses-codex]]
-- [[anthropic-prompting-claude-fable-5]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-fable-5]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[anthropic-which-claude-model-to-build-with]]
-- [[anthropic-fold-subagents-into-main-loop]]
+- [[anthropic-fold-subagents-into-main-loop]] (legacy)
 - [[anthropic-multi-agent-governance]]
 - [[anthropic-emerging-multiagent-systems]]
 - [[anthropic-prompting-claude-opus-5-6]]

@@ -110,5 +110,8 @@ three agents: Code Review (generally available), PR Steward (beta), and Claude A
   hook that blocks Claude's Bash deploy commands in the same maturity stage. If that hook is a
   Bash `PreToolUse` hook in the repo's `.claude/settings.json`, the `/ship` watch does not
   start. Neither post mentions this.
-- **Local review misses `REVIEW.md`.** A clean local `/code-review` does not show that a PR meets
-  the repo's review-only rules.
+- **Does local `/code-review` read `REVIEW.md`?** This guide (2026-11-24) says no, so a clean
+  local review does not show that a PR meets the repo's review-only rules.
+  [[anthropic-rethinking-claude-code-best-practices]] (2026-12-16) says that `/code-review`
+  reads the merged `REVIEW.md` by itself. Neither post says that the behavior changed. Test it
+  in your version.

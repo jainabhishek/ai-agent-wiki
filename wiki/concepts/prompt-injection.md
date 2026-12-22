@@ -2,7 +2,7 @@
 title: Prompt Injection
 type: concept
 created: 2026-10-12
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [prompt-injection, security, exfiltration, red-teaming, guardrails, browser-agents, memory-poisoning]
 ---
 
@@ -336,7 +336,7 @@ reach the SIEM. (see [[anthropic-ciso-guide-agentic-ai]])
 - [[anthropic-outtake-cyber-investigator]]
 - [[anthropic-complete-guide-building-skills]]
 - [[anthropic-asana-coachable-agents]]
-- [[anthropic-prompting-claude-opus-5-5]]
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
 - [[openai-agent-security-enterprise]]
 - [[anthropic-securing-coding-agents-enterprise]]
 

@@ -93,10 +93,10 @@ patterns over heavy frameworks.
 - [[anthropic-prompting-claude-opus-5]] (legacy)
 - [[anthropic-prompting-claude-sonnet-5]] (legacy)
 - [[anthropic-prompting-claude-fable-5]] (legacy)
-- [[anthropic-prompting-claude-opus-5-5]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[anthropic-prompting-claude-haiku-5-5]]
-- [[anthropic-prompting-claude-fable-5-1]]
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
 - [[anthropic-eng-how-we-contain-claude]]
 - [[anthropic-eng-scaling-managed-agents]]
 - [[anthropic-eng-claude-code-auto-mode]]
@@ -111,8 +111,8 @@ patterns over heavy frameworks.
 - [[anthropic-building-effective-agent-automations]]
 - [[anthropic-claude-code-in-the-cloud]]
 - [[anthropic-automating-eval-design-hillclimbing]]
-- [[anthropic-building-with-sonnet-5-5]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[anthropic-eng-claude-code-sandboxing]]
 - [[anthropic-eng-claude-code-best-practices]]
 - [[anthropic-eng-think-tool]]
@@ -184,8 +184,8 @@ patterns over heavy frameworks.
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[anthropic-claude-code-team-verification]]
 - [[anthropic-solving-code-review]]
-- [[anthropic-fold-subagents-into-main-loop]]
-- [[anthropic-building-always-on-agents]]
+- [[anthropic-fold-subagents-into-main-loop]] (legacy)
+- [[anthropic-building-always-on-agents]] (legacy)
 - [[anthropic-self-hosted-managed-agents]]
 - [[anthropic-securing-coding-agents-enterprise]]
 - [[anthropic-agent-observability-claude-platform]]

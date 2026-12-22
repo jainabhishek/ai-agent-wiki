@@ -207,12 +207,11 @@ prompt text. (see [[anthropic-prompting-claude-opus-5-5]])
 - **The direction of a fix.** An instruction that pushed a behavior one way on the
   previous model can be the cause of the opposite failure on the next (see the
   reversals below).
-- **Direction of over- and under-doing.** Three behaviors reversed within one
-  minor version of the same model line: how much the model explores, whether it
+- **Direction of over- and under-doing.** In one model line, three behaviors
+  reversed within one minor version: how much the model explores, whether it
   stops too early or asks too often, and whether progress notes arrive as text.
   Look for the behavior before you carry a fix over. (see
-  [[anthropic-prompting-claude-opus-5-6]],
-  [[anthropic-prompting-claude-sonnet-5-6]])
+  [[anthropic-prompting-claude-opus-5-6]])
 - **Default settings.** A new version can change the default reasoning setting,
   so a request that sets none changes behavior with no error. Set it
   explicitly. (see [[anthropic-prompting-claude-sonnet-5-6]])
@@ -267,17 +266,17 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
 - [[anthropic-prompting-claude-sonnet-5]] (legacy)
 - [[anthropic-prompting-claude-fable-5]] (legacy)
 - [[openai-prompt-guidance-gpt-5-6]] (legacy)
-- [[anthropic-prompting-claude-opus-5-5]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[anthropic-prompting-claude-haiku-5-5]]
-- [[anthropic-prompting-claude-fable-5-1]]
-- [[openai-prompting-gpt-6-astra]]
-- [[openai-rethinking-skills-prompts-gpt-6-astra]]
-- [[anthropic-building-with-sonnet-5-5]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
+- [[openai-prompting-gpt-6-astra]] (legacy)
+- [[openai-rethinking-skills-prompts-gpt-6-astra]] (legacy)
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[anthropic-automating-eval-design-hillclimbing]]
-- [[anthropic-spending-your-effort]]
-- [[anthropic-what-a-task-costs-opus-5-5]]
+- [[anthropic-spending-your-effort]] (legacy)
+- [[anthropic-what-a-task-costs-opus-5-5]] (legacy)
 - [[anthropic-block-orchestrates-fable]]
 - [[anthropic-anatomy-of-commerce-agents]]
 - [[anthropic-choosing-claude-model]]

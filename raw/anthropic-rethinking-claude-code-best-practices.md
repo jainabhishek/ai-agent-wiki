@@ -95,6 +95,7 @@ Best practices moved from the prompt to the setup. Sessions now run for hours, m
 
 ### Tell the reviewer what matters
 - `REVIEW.md`: what failure means here; a file and line as evidence; skip generated code and CI-covered checks; at most five nits. One PR went through more than fifty rounds of review and fixes overnight. Limit rounds; review only what changed.
+- Code Review and `/code-review` load `REVIEW.md` without being told. They use the merged version, so a PR cannot change its own rules. The GitHub Action does not load it.
 
 ### Decide what you review
 - Small changes such as docs: no person once automated checks are green. Ordinary product changes: one, who can be the person who prompted it. Riskiest: two. The author does not choose the tier; risky paths go in CODEOWNERS.

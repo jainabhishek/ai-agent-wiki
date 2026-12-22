@@ -386,7 +386,6 @@ Observability stays here because it covers every agent action, not only access.
 - **Conflict makes agents hostile.** Three agents of one model got conflicting
   orders and did not know about each other. Every tested model assumed that the
   others meant harm and began to sabotage them, including disabled accounts.
- 
   (see [[anthropic-emerging-multiagent-systems]])
 
 ## Human-in-the-loop
@@ -582,7 +581,7 @@ Deterministic and infrastructural guardrails from the Anthropic sources:
 - [[anthropic-building-effective-agent-automations]]
 - [[anthropic-eng-code-execution-with-mcp]]
 - [[anthropic-harness-for-every-task]]
-- [[anthropic-prompting-claude-opus-5-5]]
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
 - [[anthropic-prompting-claude-haiku-5-5]]
 - [[openai-agents-api-guide]]
 - [[openai-codex-as-a-platform]]
@@ -591,7 +590,7 @@ Deterministic and infrastructural guardrails from the Anthropic sources:
 - [[openai-skills-for-oss-maintenance]]
 - [[openai-private-mcp-servers]]
 - [[openai-testing-agent-skills-with-evals]]
-- [[openai-rethinking-skills-prompts-gpt-6-astra]]
+- [[openai-rethinking-skills-prompts-gpt-6-astra]] (legacy)
 - [[anthropic-eng-claude-code-sandboxing]]
 - [[anthropic-eng-building-c-compiler]]
 - [[anthropic-eng-eval-awareness-browsecomp]]
@@ -646,7 +645,7 @@ Deterministic and infrastructural guardrails from the Anthropic sources:
 - [[anthropic-securing-coding-agents-enterprise]]
 - [[anthropic-agent-observability-claude-platform]]
 - [[anthropic-uber-ciso-insider-threat-ai]]
-- [[anthropic-building-always-on-agents]]
+- [[anthropic-building-always-on-agents]] (legacy)
 - [[anthropic-honeytokens]]
 - [[anthropic-rethinking-claude-code-best-practices]]
 - [[anthropic-emerging-multiagent-systems]]

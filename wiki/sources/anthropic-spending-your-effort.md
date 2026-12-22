@@ -18,7 +18,7 @@ tags: [claude-code, effort, reasoning-depth, verification, terminal-bench, evals
 
 > **Legacy (checked 2026-12-22).** Anthropic's models overview lists Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 as current; Claude Opus 5.5 and Fable 5.1, which this post measures, appear only in the "All models" table. The effort figures stay true of those models. For the current models, see [[anthropic-prompting-claude-opus-5-6]] and [[anthropic-prompting-claude-fable-5-2]].
 
-> **Note (checked 2026-11-24).** Claude Fable 5.1, one of the two models this post measures, is now a legacy model; the current Fable model is Claude Fable 5.2 (see [[anthropic-prompting-claude-fable-5-2]]). The Opus 5.5 claims are still current. The Fable 5.1 numbers below stay true of that model and are not re-measured for Fable 5.2.
+> **Note (checked 2026-11-24).** Claude Fable 5.1, one of the two models this post measures, is now a legacy model; the current Fable model is Claude Fable 5.2 (see [[anthropic-prompting-claude-fable-5-2]]). The Fable 5.1 numbers below stay true of that model and are not re-measured for Fable 5.2.
 
 > An Anthropic engineer's account of what the effort setting changes in
 > [[claude-code]]. It draws on three hands-on builds and on Terminal-Bench 3.0

@@ -71,6 +71,8 @@ gap, and the next layer covers it. See [[guardrails]] and [[agent-steering]].
   before the PR** decide the merge.
 - `REVIEW.md` says what failure means, asks for a file and line as evidence, and caps
   nits at five. One uncapped PR went through more than fifty rounds overnight.
+- Code Review and `/code-review` read the merged `REVIEW.md` by themselves. The
+  GitHub Action does not.
 - Human reviewers by risk: none for docs, one for ordinary changes, two for the
   riskiest. The author does not choose the tier. See [[human-agent-teams]].
 
@@ -117,3 +119,7 @@ gap, and the next layer covers it. See [[guardrails]] and [[agent-steering]].
 - **Enforcement gap in Projects.** The post recommends more orchestration, but the
   most autonomous surface is the one that skips repo deny rules and hooks. It gives
   no date for a fix.
+- **Does `/code-review` read `REVIEW.md`?** This post (2026-12-16) says yes.
+  [[anthropic-work-after-you-open-a-pr]] (2026-11-24) says that the local command
+  does not. The later post may describe a newer version, but neither post says that
+  the behavior changed. Test it in your version.
