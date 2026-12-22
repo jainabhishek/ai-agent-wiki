@@ -40,7 +40,12 @@ FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 # An opening fence may follow list markers or `>`. A closing fence is alone.
 FENCE_OPEN_RE = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s+|>\s*)*(`{3,}|~{3,})(.*)$")
 FENCE_CLOSE_RE = re.compile(r"^\s*(?:>\s*)*(`{3,}|~{3,})\s*$")
-INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+# A code span opens and closes with backtick runs of the same length, and it
+# may wrap across lines inside one block.
+INLINE_CODE_RE = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.DOTALL)
+# A new block starts after a blank line, or at a list item, heading, table
+# row, or quote. A code span cannot cross that boundary.
+BLOCK_BREAK_RE = re.compile(r"\n(?=[ \t]*(?:\n|[-*+] |\d+[.)] |#{1,6} |\||>))")
 DOUBLE_QUOTED_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
 SINGLE_QUOTED_RE = re.compile(r"'((?:[^']|'')*)'")
 KEY_RE = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
@@ -137,9 +142,11 @@ def parse_frontmatter(text: str) -> dict[str, str]:
 
 
 def is_empty(value: str) -> bool:
-    """True for an empty value, an empty list, null, or a `<placeholder>`."""
+    """True for an empty value or list, null, a `<placeholder>`, or a bare
+    block marker such as `>-`, whose text this parser does not read."""
     v = value.strip()
-    return v in ("", "[]", "''", '""', "null", "~") or bool(re.fullmatch(r"<[^<>]*>", v))
+    return v in ("", "''", '""', "null", "~") or bool(
+        re.fullmatch(r"\[\s*\]|<[^<>]*>|[>|][+-]?", v))
 
 
 def split_fences(text: str) -> tuple[list[str], int | None]:
@@ -169,7 +176,8 @@ def split_fences(text: str) -> tuple[list[str], int | None]:
 
 def strip_code(text: str) -> str:
     """Remove fenced and inline code so `[[example]]` in code is not a link."""
-    return INLINE_CODE_RE.sub("", "\n".join(split_fences(text)[0]))
+    prose = "\n".join(split_fences(text)[0])
+    return "\n".join(INLINE_CODE_RE.sub("", block) for block in BLOCK_BREAK_RE.split(prose))
 
 
 def norm_path(path: str) -> str:

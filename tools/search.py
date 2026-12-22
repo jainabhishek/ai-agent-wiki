@@ -73,6 +73,9 @@ def bm25_search(query: str, docs: list[dict], limit: int) -> list[tuple[float, d
 def best_line(doc: dict, query: str, width: int = 160) -> tuple[int, str]:
     """Return (1-based line number, excerpt) of the line that best matches.
 
+    When no body line holds a query term, the excerpt says so, because the
+    match came from the slug or title.
+
     The best line holds the most distinct query terms; ties go to the earlier
     line. Frontmatter lines are skipped, but numbering counts them, so the
     number matches the file on disk.
@@ -87,6 +90,8 @@ def best_line(doc: dict, query: str, width: int = 160) -> tuple[int, str]:
         if hits > best_hits:
             best_no, best_hits = i + 1, hits
     text = re.sub(r"\s+", " ", lines[best_no - 1] if lines else "").strip()
+    if not best_hits:
+        return best_no, "(title or file name match only; no body line matches)"
     if len(text) > width:
         low = text.lower()
         pos = min((low.find(t) for t in q_terms if t in low), default=0)
