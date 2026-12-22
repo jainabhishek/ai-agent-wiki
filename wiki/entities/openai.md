@@ -158,7 +158,7 @@ and a layered guardrails model.
 - [[openai-time-awareness-async-input-agents]]
 - [[openai-maintaining-software-gpt-6-family]] (legacy)
 - [[openai-securing-persistent-agents-openclaw]]
-- [[openai-codex-security-review-sdlc]]
+- [[openai-codex-security-review-sdlc]] (legacy)
 - [[openai-failover-across-model-providers]]
 - [[openai-prompting-gpt-6-2]]
 - [[openai-prompting-gpt-6-3-astra]]

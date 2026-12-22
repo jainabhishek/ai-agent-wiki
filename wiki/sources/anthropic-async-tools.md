@@ -23,6 +23,8 @@ Before this release, Claude waited for every tool result before it continued. Wi
 ## Key points
 
 - **The application decides, call by call.** Tool definitions do not change. The application chooses which results to send later. (see [[tool-design]])
+- **How it works in the API.** The application answers the slow call at once with a `tool_result` block that has `status: "running"`. It sends the real result later. This detail comes from the platform release notes of the same day, not from the launch post.
+- **Wait tool.** The release notes also announce a wait tool that the developer declares in `tools`. Claude calls it when it has nothing else to do before a result arrives.
 - **Example.** Claude starts a 20-minute test suite and writes unrelated release notes during the run. When the results arrive, Claude can look into failures.
 - **Good fit.** Test runs, analysis of large datasets, and search over many documents. The feature helps only when Claude has other work to do.
 - **Managed Agents.** Async tools are turned on at session creation. Claude and its subagents continue while their tools run. Claude can also answer user messages in the meantime. (see [[agent-harness]], [[agent-orchestration]])

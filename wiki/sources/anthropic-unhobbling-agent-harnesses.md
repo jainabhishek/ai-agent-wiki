@@ -112,7 +112,8 @@ argument is not specific to one model.
 - The figures' alt text gives the base cost: 1.59¢ to 1.95¢ (ritual), 1.81¢ to 3.42¢
   (reviewer), 1.63¢ to 2.52¢ (mandate), 1.59¢ to 1.77¢ (booster). The baselines differ
   between tests, so compare the percentages within a test only.
-- The FLT rerun used one-third of the output tokens. This matches
+- The FLT rerun used one-third of the output tokens. It started from parts of the
+  earlier proof and used a different model. This matches
   [[anthropic-scaling-multi-agent-teams-fable-5-2]].
 
 ## Connections

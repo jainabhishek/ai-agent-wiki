@@ -340,7 +340,8 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
   prompt lines are less reliable than the reasoning setting. It comes from legacy
   pages. The Sonnet 5.6 page (2026-12-21) gives a prompt that cut thinking tokens
   by more than half in Anthropic's test, with some loss of thoroughness and
-  accuracy. (see [[anthropic-prompting-claude-sonnet-5-6]])
+  accuracy. The page pairs the prompt with a lower reasoning setting, so both
+  claims can hold. (see [[anthropic-prompting-claude-sonnet-5-6]])
 - **Initiative is folded into axis 8, not a tenth axis.** The GPT-6 Astra page
   treats "initiative and follow-through" as its own behavior (see
   [[openai-prompting-gpt-6-astra]]). Its content — persist versus stop to ask,

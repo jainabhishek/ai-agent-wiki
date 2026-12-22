@@ -222,7 +222,7 @@ but verification runs per task, inside the loop, and gates the result.
 - [[anthropic-which-claude-model-to-build-with]]
 - [[anthropic-claude-code-team-verification]]
 - [[anthropic-solving-code-review]]
-- [[openai-codex-security-review-sdlc]]
+- [[openai-codex-security-review-sdlc]] (legacy)
 - [[anthropic-eng-migrating-api-to-rust]]
 - [[openai-agents-api-outcomes]]
 - [[anthropic-rethinking-claude-code-best-practices]]

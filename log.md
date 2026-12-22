@@ -600,8 +600,8 @@ Event types: `ingest`, `query`, `lint`, `schema`.
   [[anthropic-emerging-multiagent-systems]], [[openai-async-tool-calling]],
   [[openai-agents-api-outcomes]], [[openai-production-monitoring-codex]],
   [[openai-webmcp-with-dots]]
-- marked legacy (10 pages; every model in their `models:` field left
-  Anthropic's current lineup):
+- marked legacy (11 pages; every model in their `models:` field left
+  the vendor's current lineup):
   [[anthropic-prompting-claude-opus-5-5]],
   [[anthropic-prompting-claude-sonnet-5-5]],
   [[anthropic-building-with-sonnet-5-5]],
@@ -610,7 +610,8 @@ Event types: `ingest`, `query`, `lint`, `schema`.
   [[anthropic-what-a-task-costs-opus-5-5]], [[anthropic-spending-your-effort]],
   [[anthropic-fold-subagents-into-main-loop]],
   [[anthropic-building-always-on-agents]],
-  [[anthropic-unhobbling-agent-harnesses]]
+  [[anthropic-unhobbling-agent-harnesses]],
+  [[openai-codex-security-review-sdlc]]
 - noted, not legacy: [[openai-prompting-gpt-6-2]] (GPT-6.2 Sol is still
   featured), [[anthropic-which-claude-model-to-build-with]],
   [[anthropic-how-teams-evaluate-new-models]]. Each one still names a current

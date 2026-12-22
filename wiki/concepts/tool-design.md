@@ -262,9 +262,11 @@ results.
 - **Async tools.** Both vendors let the model do other work while a slow tool
   runs. With Anthropic, the application tells Claude that the result comes later.
   With OpenAI, the developer marks the tool as async in its definition, and the
-  model continues before the application returns output. OpenAI's guide adds a
-  separate wait tool, so the model can pause when it needs a result. It says to
-  return each result on its original call first, then the wait status. (see
+  model continues before the application returns output. Both vendors
+  also describe a wait tool, so the model can pause when it needs a result.
+  Anthropic supplies the wait tool, and with OpenAI the application defines it.
+  OpenAI's guide says to return each result on its original call first, then the
+  wait status. (see
   [[anthropic-async-tools]], [[openai-async-tool-calling]])
 
 ## Anthropic engineering specifics

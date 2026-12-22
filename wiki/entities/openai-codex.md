@@ -205,7 +205,7 @@ written against Codex. (see [[openai-shell-skills-compaction]],
 - [[openai-maintaining-software-gpt-6-family]] (legacy)
 - [[openai-inside-the-codex-sandbox]]
 - [[openai-securing-persistent-agents-openclaw]]
-- [[openai-codex-security-review-sdlc]]
+- [[openai-codex-security-review-sdlc]] (legacy)
 - [[openai-production-monitoring-codex]]
 - [[openai-prompting-gpt-6-3-astra]]
 

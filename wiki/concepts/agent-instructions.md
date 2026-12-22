@@ -245,7 +245,7 @@ model-scoped source pages for current values.
 - [[openai-hardening-atlas-prompt-injection]]
 - [[anthropic-prompting-claude-fable-5-2]]
 - [[openai-maintaining-software-gpt-6-family]] (legacy)
-- [[openai-codex-security-review-sdlc]]
+- [[openai-codex-security-review-sdlc]] (legacy)
 - [[openai-prompting-gpt-6-2]]
 - [[anthropic-multi-agent-governance]]
 - [[anthropic-rethinking-claude-code-best-practices]]

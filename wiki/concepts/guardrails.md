@@ -641,7 +641,7 @@ Deterministic and infrastructural guardrails from the Anthropic sources:
 - [[anthropic-eng-building-strong-safety-evaluations]]
 - [[anthropic-solving-code-review]]
 - [[openai-securing-persistent-agents-openclaw]]
-- [[openai-codex-security-review-sdlc]]
+- [[openai-codex-security-review-sdlc]] (legacy)
 - [[anthropic-securing-coding-agents-enterprise]]
 - [[anthropic-agent-observability-claude-platform]]
 - [[anthropic-uber-ciso-insider-threat-ai]]

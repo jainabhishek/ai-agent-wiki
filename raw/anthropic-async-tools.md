@@ -22,3 +22,11 @@ Launch: async tools are generally available in the Messages API. They also work 
 - Messages API and Claude Managed Agents: Claude Platform, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed).
 - Messages API only: Amazon Bedrock, Claude Models on Google Cloud (Google managed), Microsoft Foundry.
 - Details are in the async tools documentation (linked page, not captured here).
+
+## Addendum: Claude Platform release notes, entries of December 9, 2026
+> Source: https://platform.claude.com/docs/en/release-notes/overview · Captured: 2026-12-22 (condensed)
+
+- Messages API: the application answers a slow call at once with a `tool_result` block that has `status: "running"`, and sends the result when it is ready.
+- A new wait tool is declared in `tools`. Claude calls it when nothing is left to do or say before a result arrives.
+- Model check in code: `capabilities.async_tools.supported` in the Models API.
+- Managed Agents (beta): set `async_tools` to `{"type": "enabled"}` when the session is created. The client then answers tool calls differently.
