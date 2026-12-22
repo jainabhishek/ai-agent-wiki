@@ -2,7 +2,7 @@
 title: Agent Steering & Configuration
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [steering, configuration, agents, claude-code, best-practices]
 ---
 
@@ -129,6 +129,10 @@ such as the test command, must live in repo `CLAUDE.md`. (see
   ("you own this codebase") changes how much the agent restructures. A
   scope-limiting rule does not fully cancel it. (see
   [[anthropic-prompting-claude-fable-5-2]])
+- **When a person leaves the loop, something else must take over.** Steering
+  moves to the model, approving to auto mode, refusing to deny rules and the
+  environment, and checking to tests, hooks, CI, and a fresh reviewer. (see
+  [[anthropic-rethinking-claude-code-best-practices]])
 
 ## Closing the loop: config as a maintained artifact
 
@@ -184,12 +188,12 @@ analogue to OpenAI's [[agent-instructions]] guidance.
 - [[anthropic-lessons-building-claude-code-skills]]
 - [[anthropic-new-rules-context-engineering-claude-5]]
 - [[anthropic-claude-code-in-the-cloud]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[anthropic-eng-claude-code-auto-mode]]
 - [[anthropic-eng-how-we-contain-claude]]
-- [[openai-prompting-gpt-6-astra]]
+- [[openai-prompting-gpt-6-astra]] (legacy)
 - [[openai-skills-for-oss-maintenance]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[anthropic-subagents-in-claude-code]]
 - [[anthropic-claude-code-large-codebases]]
 - [[anthropic-ai-native-sdlc-playbook]]
@@ -197,7 +201,7 @@ analogue to OpenAI's [[agent-instructions]] guidance.
 - [[anthropic-configure-hooks]]
 - [[anthropic-verification-loops-with-skills]]
 - [[anthropic-ai-ci-cd-on-call]]
-- [[anthropic-spending-your-effort]]
+- [[anthropic-spending-your-effort]] (legacy)
 - [[anthropic-outtake-cyber-investigator]]
 - [[anthropic-unreasonable-effectiveness-of-html]]
 - [[claude-customer-greptile]]
@@ -213,6 +217,7 @@ analogue to OpenAI's [[agent-instructions]] guidance.
 - [[anthropic-prompting-claude-fable-5-2]]
 - [[anthropic-solving-code-review]]
 - [[anthropic-claude-code-team-verification]]
+- [[anthropic-rethinking-claude-code-best-practices]]
 
 ## Contradictions / open questions
 

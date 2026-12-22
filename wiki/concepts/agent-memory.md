@@ -2,7 +2,7 @@
 title: Agent Memory
 type: concept
 created: 2026-10-12
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [memory, agents, context, persistence, security, governance]
 ---
 
@@ -147,6 +147,17 @@ note-taking technique in [[anthropic-eng-context-engineering]].
   design keeps four file types (user instructions, user notes, past messages,
   task progress) and loads only an index for large note sets. (see
   [[anthropic-building-always-on-agents]])
+- **Save after each state change.** Record what was done and the exact result,
+  with any ID, before the next tool call, and do not repeat an action that the
+  notes list as done. This helps an agent that is interrupted or loses its
+  context. In Anthropic's test it also cost more requests, and the notes were
+  more likely to be out of date. (see [[anthropic-prompting-claude-sonnet-5-6]]) The same rule at the
+  harness level: write an external action and its call ID to durable storage
+  before it runs. If a crash loses the result, check the external system before
+  a retry. (see [[openai-persistent-reasoning]])
+- **Turn corrections into lasting checks.** In Anthropic's Rust migration, each
+  engineer correction became a note, a rule, or a permanent check that later
+  agents used. (see [[anthropic-eng-migrating-api-to-rust]])
 
 ### Offline consolidation (dreaming)
 
@@ -213,6 +224,10 @@ memory runs again in every later session.
   closely keeps obeying stale rules such as "never retry". Prune them regularly,
   rewrite absolute rules with their scope and reason, and restart a stuck system
   with trimmed memory. (see [[anthropic-prompting-claude-fable-5-2]])
+- **Errors spread through shared memory without an attacker.** With wrong early
+  signals on a shared board, wrong answers from one tested model rose from 32%
+  to 69%. A rule to post only exact evidence helped some models and not others.
+  (see [[anthropic-multi-agent-governance]])
 
 ## Why it matters
 
@@ -258,17 +273,21 @@ its write path a governance and security surface, not only a storage choice.
 - [[anthropic-eng-scaling-managed-agents]]
 - [[anthropic-eng-context-engineering]]
 - [[anthropic-eng-effective-harnesses-long-running-agents]]
-- [[anthropic-prompting-claude-fable-5]]
+- [[anthropic-prompting-claude-fable-5]] (legacy)
 - [[claude-customer-greptile]]
 - [[cursor-agent-swarm-model-economics]]
 - [[openai-codex-maxxing-long-running-work]]
 - [[openai-run-long-horizon-tasks-codex]]
 - [[openai-in-house-data-agent]]
 - [[openai-agent-security-enterprise]]
-- [[anthropic-prompting-claude-fable-5-1]]
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
 - [[anthropic-eng-components-of-agent-memory]]
 - [[anthropic-prompting-claude-fable-5-2]]
-- [[anthropic-building-always-on-agents]]
+- [[anthropic-building-always-on-agents]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5-6]]
+- [[openai-persistent-reasoning]]
+- [[anthropic-eng-migrating-api-to-rust]]
+- [[anthropic-multi-agent-governance]]
 
 ## Contradictions / open questions
 

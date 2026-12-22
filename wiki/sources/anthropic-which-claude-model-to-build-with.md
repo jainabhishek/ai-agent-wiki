@@ -2,7 +2,7 @@
 title: "Anthropic: Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku"
 type: source
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 author: Addy Osmani (Anthropic)
 date: 2026-11-09
 source_url: https://claude.dev/blog/which-claude-model-should-you-build-with/
@@ -13,6 +13,8 @@ tags: [model-selection, model-specific, cost-per-task, effort, pricing, subagent
 ---
 
 # Anthropic: Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku
+
+> **Partly legacy (checked 2026-12-22).** Claude Fable 5.2, Mythos 5.2, and Haiku 5.5 are still current. Opus 5.6 and Sonnet 5.6 replaced Opus 5.5 and Sonnet 5.5 on 2026-12-21, at the same list prices. The Opus and Sonnet defaults and compatibility rules below are for the 5.5 models; see [[anthropic-prompting-claude-opus-5-6]], [[anthropic-prompting-claude-sonnet-5-6]], and the newer starting points in [[anthropic-getting-most-out-of-opus-5-6]].
 
 > Anthropic's November 2026 model-choice playbook for the Fable 5.2 / Opus 5.5 /
 > Sonnet 5.5 / Haiku 5.5 lineup. It covers which model to start on per task, list

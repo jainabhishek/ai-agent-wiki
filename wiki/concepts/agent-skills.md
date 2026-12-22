@@ -2,7 +2,7 @@
 title: Agent Skills
 type: concept
 created: 2026-06-21
-updated: 2026-10-13
+updated: 2026-12-22
 tags: [skills, agents, context-engineering, best-practices]
 ---
 
@@ -139,6 +139,10 @@ Anthropic's stated alternative to a new tool definition (see
   likely; a hook is the deterministic layer behind it. Policies that must
   always hold need both (see [[anthropic-ai-native-sdlc-playbook]],
   [[agent-steering]]).
+- **Skills over MCP.** An MCP server can publish skills next to its tools, so
+  the tools and the guidance ship and update together. Generally available in
+  Claude since 2026-12-18, and off by default on Team and Enterprise plans.
+  (see [[anthropic-skills-over-mcp]])
 
 ## Converging architecture (Anthropic and OpenAI)
 
@@ -240,6 +244,9 @@ convergence, not shared prompting advice:
   OpenAI's determinism lever for production (see
   [[openai-skills-for-oss-maintenance]], [[openai-shell-skills-compaction]],
   [[agent-instructions]]).
+- Rehearse a runbook on past incidents, fix each step that a person had to
+  correct, and then package it as a skill. (see
+  [[openai-production-monitoring-codex]])
 
 ## Evaluating skills
 
@@ -369,7 +376,7 @@ compound — a direct application of start-simple ([[agent-design-principles]]).
 - [[openai-shell-skills-compaction]]
 - [[openai-testing-agent-skills-with-evals]]
 - [[openai-skills-for-oss-maintenance]]
-- [[openai-rethinking-skills-prompts-gpt-6-astra]]
+- [[openai-rethinking-skills-prompts-gpt-6-astra]] (legacy)
 - [[openai-agents-api-guide]]
 - [[anthropic-complete-guide-building-skills]]
 - [[anthropic-building-agents-with-skills]]
@@ -396,7 +403,9 @@ compound — a direct application of start-simple ([[agent-design-principles]]).
 - [[openai-unrolling-codex-agent-loop]]
 - [[openai-codex-maxxing-long-running-work]]
 - [[harnessing-claudes-intelligence]]
-- [[openai-prompting-gpt-6-astra]]
+- [[openai-prompting-gpt-6-astra]] (legacy)
+- [[anthropic-skills-over-mcp]]
+- [[openai-production-monitoring-codex]]
 
 ## Contradictions / open questions
 

@@ -3,7 +3,7 @@ title: Claude Managed Agents
 type: entity
 subtype: product
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [anthropic, agents, infrastructure, sessions, harness]
 ---
 
@@ -83,6 +83,13 @@ session, harness, and sandbox can each fail or be replaced without the others.
 - OpenTelemetry trace export is in public beta: set a destination in the Claude
   Console; each trace carries latency, tokens, and IDs for every turn, model
   call, and tool use. (see [[anthropic-agent-observability-claude-platform]])
+- **Async tools (public beta, 2026-12-09).** Turned on when a session is
+  created. Claude and its subagents continue while tools run, and Claude can
+  answer user messages in the meantime. (see [[anthropic-async-tools]])
+- Issues Workload Authorization Grants from a credential vault, so long-running
+  agents reach MCP servers without stored API keys (private
+  beta). (see
+  [[anthropic-workload-authorization-grant]])
 
 ### Operating agents: versions, staging, and agents as code
 - **Console edits and versions.** In Anthropic's own sales deployment, sales
@@ -160,7 +167,9 @@ session, harness, and sandbox can each fail or be replaced without the others.
 - [[anthropic-eng-components-of-agent-memory]]
 - [[anthropic-self-hosted-managed-agents]]
 - [[anthropic-agent-observability-claude-platform]]
-- [[anthropic-building-always-on-agents]]
+- [[anthropic-building-always-on-agents]] (legacy)
+- [[anthropic-async-tools]]
+- [[anthropic-workload-authorization-grant]]
 
 ## Contradictions / open questions
 

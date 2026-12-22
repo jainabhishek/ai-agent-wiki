@@ -2,7 +2,7 @@
 title: "OpenAI: Using GPT-6.2 — prompting and migration"
 type: source
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 author: OpenAI
 date: accessed 2026-11-24 (models released 2026-11-17)
 source_url: https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra
@@ -13,6 +13,8 @@ tags: [prompting, model-specific, openai, gpt-6-2, migration, prompt-caching, re
 ---
 
 # OpenAI: Using GPT-6.2 — prompting and migration
+
+> **Partly legacy (checked 2026-12-22).** OpenAI's models overview still features GPT-6.2 Sol, so this page stays the current guide for `gpt-6.2-sol`. GPT-6.2 Astra is no longer featured. For the current Astra model, see [[openai-prompting-gpt-6-3-astra]].
 
 > OpenAI's model guide for GPT-6.2 Astra and GPT-6.2 Sol. It covers two
 > Responses API changes that affect caching and reasoning, prompts for four

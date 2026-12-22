@@ -2,17 +2,21 @@
 title: "OpenAI (Developer blog): Building Security Review into Your SDLC with Codex Security"
 type: source
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 author: Vanessa Sauter (Cyber Deployment Engineer, OpenAI)
 date: 2026-11-23
 source_url: https://developers.openai.com/blog/building-security-review-into-your-sdlc-with-codex-security
 source_path: raw/openai-codex-security-review-sdlc.md
 models: [gpt-6.1-sol, gpt-5.6-sol]
 as_of: 2026-11-24
+status: legacy
+superseded_by: [openai-prompting-gpt-6-2]
 tags: [security, codex, codex-security, code-review, threat-model, sdlc, ci, supply-chain, primary-source]
 ---
 
 # OpenAI (Developer blog): Building Security Review into Your SDLC with Codex Security
+
+> **Legacy (checked 2026-12-22).** OpenAI's models page features GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna. GPT-6.1 Sol and GPT-5.6 Sol, the models in `models:`, appear only in the full catalog. The models are example settings in this post, and no newer post replaces its security advice. For the current Sol model, see [[openai-prompting-gpt-6-2]].
 
 > A how-to for Codex Security: four principles for agentic security review,
 > how to seed a threat model, `SECURITY.md`, and knowledge base, and how to run

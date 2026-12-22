@@ -2,7 +2,7 @@
 title: Overview
 type: overview
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [meta, agents]
 ---
 
@@ -17,7 +17,7 @@ How to design, build, and safely deploy LLM agents — the architecture choices,
 tooling, orchestration, context engineering, harness design, and guardrails.
 Grounded in the canonical practitioner guides from [[anthropic]] and [[openai]],
 both vendors' operational posts on harness, runtime, containment, skills, MCP,
-evals, and context (Nov 2025 – Oct 2026), vendor-published customer case
+evals, and context (Nov 2025 – Dec 2026), vendor-published customer case
 studies, and [[cursor]]'s large-scale coding-swarm case study; expandable to other labs, frameworks, and case studies.
 
 ## Current thesis
@@ -57,7 +57,15 @@ principles (see [[agent-design-principles]] and the full comparison in
    ([[agent-verification]], [[anthropic-eng-building-c-compiler]],
    [[anthropic-datadog-universal-machine-tool]],
    [[anthropic-comcast-booz-allen-exploit-chains]],
-   [[anthropic-ai-code-modernization]], [[openai-harness-engineering]])
+   [[anthropic-ai-code-modernization]], [[openai-harness-engineering]]),
+   and, when tests were ported with the code, the live system itself
+   ([[anthropic-eng-migrating-api-to-rust]]).
+10. **When a person leaves the loop, name what replaces them.** Long unattended
+    runs move steering to the model, approval to a classifier, refusal to deny
+    rules and the environment, and checking to hooks, CI, and a fresh reviewer.
+    Every layer has a gap that the next one must cover.
+    ([[anthropic-rethinking-claude-code-best-practices]], [[guardrails]],
+    [[agent-verification]])
 
 Since late 2025 the vendors have also converged on architecture: a hosted agent
 runtime ([[claude-managed-agents]], [[openai-agents-api]]), the harness as a
@@ -149,6 +157,15 @@ change while several settings reversed.
   2026-11-17) are in [[openai-prompting-gpt-6-2]]. Three pages scoped only to
   GPT-6 Astra or GPT-6.1 Sol are marked legacy. The GPT-6 practical guide also
   covers GPT-6 Luna, which is still current, so it has a note instead.
+- **Done (2026-12-22):** 26 Anthropic and OpenAI sources. Claude Opus 5.6 and
+  Sonnet 5.6 (released 2026-12-21) and GPT-6.3 Astra (released 2026-12-11) have
+  model pages: [[anthropic-prompting-claude-opus-5-6]],
+  [[anthropic-prompting-claude-sonnet-5-6]], [[openai-prompting-gpt-6-3-astra]].
+  Eleven pages scoped only to models that left the lineup are marked legacy. The new
+  multi-agent evidence measures failures between agents, not only gains
+  ([[anthropic-multi-agent-governance]], [[anthropic-emerging-multiagent-systems]]).
+- Open: "Evidence from scaling agents at Anthropic" is cited by
+  [[anthropic-getting-most-out-of-opus-5-6]] but is not ingested.
 - Customer stories make up a large share of the new sources. They are
   self-reported and vendor-published, so concept pages phrase their claims as
   reports, not rules.

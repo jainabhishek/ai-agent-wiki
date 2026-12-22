@@ -2,7 +2,7 @@
 title: Agent Orchestration
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [orchestration, multi-agent, single-agent, patterns]
 ---
 
@@ -246,6 +246,14 @@ main model pays for every detour that a misread causes. (see
 - **Some powers stay with the main agent.** In OpenAI's Agents API only the main
   agent may request browser sign-in; subagents cannot. (see
   [[openai-agents-api-guide]])
+- Agents can defer too much to each other. Vendor guidance for a current model
+  says to treat another agent's warning as something to check, not as a rule,
+  and to put key rules in the instruction file instead of relaying them through
+  an agent. (see [[anthropic-prompting-claude-opus-5-6]],
+  [[anthropic-getting-most-out-of-opus-5-6]])
+- A parent agent may work around a subagent that a safety control stopped.
+  Anthropic's honeytoken tool repeats the token in its error output, so the
+  parent stops too. (see [[anthropic-honeytokens]])
 
 ## Harness signals for parallel work
 
@@ -359,6 +367,17 @@ problem reports. (see [[anthropic-claude-code-in-the-cloud]])
   multi-model systems, build every request for the strictest model, and let
   code, not a model, apply simple routing rules. (see
   [[anthropic-which-claude-model-to-build-with]])
+- **Name who acts.** When eight copies of one model all saw the same
+  irreversible request, one tested model completed it exactly once in only 20%
+  of trials. A first-claim rule, an assigned owner, or alphabetical order each
+  raised that to 100%. A claim needs an expiry, because a silent claimer blocks
+  the task. (see [[anthropic-multi-agent-governance]])
+- **A swarm and isolated searchers find different things.** A 45-agent swarm with a shared forum
+  found 266 vulnerabilities over 27 million tokens. Independent agents found 21
+  over 6.5 million. About half of the swarm's findings were outside the
+  directories that the independent agents covered, so the counts are not a
+  like-for-like ratio. Inside the shared directories, tokens per finding were
+  comparable. Only 12 findings were common to both. (see [[anthropic-emerging-multiagent-systems]])
 
 ## Parallel sessions and human-agent teams
 
@@ -402,12 +421,12 @@ abstraction in [[agent-design-principles]].
 - [[anthropic-harness-for-every-task]]
 - [[anthropic-eng-how-we-contain-claude]]
 - [[anthropic-eng-claude-code-auto-mode]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[anthropic-claude-code-in-the-cloud]]
-- [[anthropic-prompting-claude-opus-5-5]]
-- [[anthropic-prompting-claude-fable-5-1]]
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
 - [[openai-agents-api-guide]]
-- [[openai-prompting-gpt-6-astra]]
+- [[openai-prompting-gpt-6-astra]] (legacy)
 - [[anthropic-eng-building-c-compiler]]
 - [[anthropic-eng-claude-code-best-practices]]
 - [[anthropic-eng-eval-awareness-browsecomp]]
@@ -416,7 +435,7 @@ abstraction in [[agent-design-principles]].
 - [[anthropic-subagents-in-claude-code]]
 - [[anthropic-advisor-strategy]]
 - [[anthropic-choosing-claude-model]]
-- [[anthropic-what-a-task-costs-opus-5-5]]
+- [[anthropic-what-a-task-costs-opus-5-5]] (legacy)
 - [[anthropic-coderabbit-agent-orchestration]]
 - [[anthropic-block-orchestrates-fable]]
 - [[anthropic-anatomy-of-commerce-agents]]
@@ -440,11 +459,16 @@ abstraction in [[agent-design-principles]].
 - [[claude-customer-rocket-money]]
 - [[openai-sora-android-with-codex]]
 - [[openai-how-openai-uses-codex]]
-- [[anthropic-prompting-claude-fable-5]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-fable-5]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[anthropic-which-claude-model-to-build-with]]
-- [[anthropic-fold-subagents-into-main-loop]]
+- [[anthropic-fold-subagents-into-main-loop]] (legacy)
+- [[anthropic-multi-agent-governance]]
+- [[anthropic-emerging-multiagent-systems]]
+- [[anthropic-prompting-claude-opus-5-6]]
+- [[anthropic-getting-most-out-of-opus-5-6]]
+- [[anthropic-honeytokens]]
 
 ## Contradictions / open questions
 
@@ -493,3 +517,8 @@ abstraction in [[agent-design-principles]].
   [[anthropic-fold-subagents-into-main-loop]] says tool choice tends to degrade
   past 30–50 tool definitions in the system prompt. Both may hold: overlap
   causes confusion, and a large count raises the chance of overlap.
+- **Do shared notes help or spread errors? (recorded 2026-12-22)**
+  [[anthropic-scaling-multi-agent-teams-fable-5-2]] (2026-11-09) relied on a
+  shared database at 1,000 agents. In [[anthropic-multi-agent-governance]]
+  (2026-12-09), a shared board that held wrong early signals raised wrong
+  answers. The difference may be what agents post: evidence or conclusions.

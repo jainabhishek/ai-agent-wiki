@@ -2,17 +2,21 @@
 title: "Anthropic: What a Task Costs on Opus 5.5"
 type: source
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-22
 author: Addy Osmani (Anthropic)
 date: 2026-09-25
 source_url: https://claude.dev/blog/what-a-task-costs-on-opus-5-5/
 source_path: raw/anthropic-what-a-task-costs-opus-5-5.md
 models: [claude-opus-5-5]
 as_of: 2026-10-12
+status: legacy
+superseded_by: [anthropic-prompting-claude-opus-5-6, anthropic-getting-most-out-of-opus-5-6]
 tags: [model-specific, opus-5-5, claude-code, token-cost, pricing, prompt-caching, effort, compaction, subagents]
 ---
 
 # Anthropic: What a Task Costs on Opus 5.5
+
+> **Legacy (checked 2026-12-22).** Anthropic's models overview lists Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 as current; Claude Opus 5.5 appears only in the "All models" table. Its cost figures were measured on Opus 5.5 and have no published Opus 5.6 update. The cost model (turns, cache reads, output, model) does not depend on the version. For the current model, see [[anthropic-prompting-claude-opus-5-6]].
 
 > A cost model for one [[claude-code]] task on Claude Opus 5.5: what sets the bill
 > (turns, cache reads, output, model), what changed from Opus 5, and which

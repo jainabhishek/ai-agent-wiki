@@ -2,7 +2,7 @@
 title: Context Engineering
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [context, memory, caching, agents, best-practices, token-cost, sessions]
 ---
 
@@ -239,6 +239,14 @@ iterative work; multi-agent for complex parallel research.
   learning. Loading memory into every session is a form of context injection,
   with the same token and adherence costs as other always-loaded context. (see
   [[anthropic-eng-components-of-agent-memory]])
+- **Write the compaction prompt for what must survive.** A coding summary must
+  keep file paths verbatim; a chat summary must keep the user's facts and
+  decisions. In Anthropic's test on one model, the chat prompt could drop file
+  paths, so use a separate prompt for coding. Leave enough output room for the
+  summary, because a low limit can fail with no error. Summaries can also leak
+  confidential system prompt text, so do not show them to end users. (see
+  [[anthropic-prompting-claude-sonnet-5-6]],
+  [[anthropic-prompting-claude-opus-5-6]])
 
 ## Session management
 
@@ -330,6 +338,9 @@ drops as incidents (see [[anthropic-prompt-caching-is-everything]],
   repeats work. Change settings between turns without rewriting earlier items,
   and keep reusable instructions in the stable front of the request. (see
   [[openai-prompting-gpt-6-2]])
+- Match the cache duration to the longest tool call. A cache can expire while a
+  long command runs, so a longer duration can cost less in total even though
+  its writes cost more. (see [[anthropic-prompting-claude-opus-5-6]])
 
 ## Legibility: what the agent can see
 
@@ -398,23 +409,23 @@ curated artifact beats re-retrieving raw context every turn.
 - [[openai-one-year-of-responses]]
 - [[anthropic-eng-advanced-tool-use]]
 - [[anthropic-eng-code-execution-with-mcp]]
-- [[openai-rethinking-skills-prompts-gpt-6-astra]]
+- [[openai-rethinking-skills-prompts-gpt-6-astra]] (legacy)
 - [[openai-shell-skills-compaction]]
 - [[anthropic-eng-scaling-managed-agents]]
 - [[anthropic-building-effective-agent-automations]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[openai-automating-repetitive-work-codex]]
 - [[anthropic-prompt-caching-is-everything]]
-- [[anthropic-prompting-claude-fable-5-1]]
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
 - [[anthropic-eng-harness-design-long-running-apps]]
 - [[anthropic-harness-for-every-task]]
 - [[anthropic-prompting-claude-haiku-5-5]]
-- [[anthropic-building-with-sonnet-5-5]]
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
 - [[anthropic-eng-claude-code-best-practices]]
 - [[anthropic-claude-code-session-cost]]
 - [[anthropic-claude-code-session-management]]
-- [[anthropic-opus-5-5-long-coding-sessions]]
-- [[anthropic-what-a-task-costs-opus-5-5]]
+- [[anthropic-opus-5-5-long-coding-sessions]] (legacy)
+- [[anthropic-what-a-task-costs-opus-5-5]] (legacy)
 - [[anthropic-choosing-claude-model]]
 - [[anthropic-fable-field-guide-unknowns]]
 - [[anthropic-unreasonable-effectiveness-of-html]]
@@ -445,6 +456,8 @@ curated artifact beats re-retrieving raw context every turn.
 - [[openai-time-awareness-async-input-agents]]
 - [[anthropic-eng-components-of-agent-memory]]
 - [[openai-prompting-gpt-6-2]]
+- [[anthropic-prompting-claude-sonnet-5-6]]
+- [[anthropic-prompting-claude-opus-5-6]]
 
 ## Contradictions / open questions
 

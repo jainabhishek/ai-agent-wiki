@@ -2,7 +2,7 @@
 title: Tool Design
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [tools, aci, best-practices, agents]
 ---
 
@@ -65,6 +65,11 @@ in [[agent-skills]] or a docs-search subagent that returns only the answer (see
   [[openai-in-house-data-agent]]). Caylent reports that each stage agent in its
   migration pipeline gets only the tools that its stage needs (see
   [[claude-customer-caylent]]).
+- **A narrow tool can become a ceiling.** A capable model given general tools
+  can design its own coordination. In Anthropic's Fermat formalization, agents
+  got a shared SQL database and no messaging tool, and the lead agent designed
+  the tables. Keep narrow tools that enforce a boundary. (see
+  [[anthropic-unhobbling-agent-harnesses]])
 
 ## Use what the model already knows
 
@@ -254,6 +259,15 @@ results.
   including a timeout result, and must listen for the question in the event
   stream, not only in the list of blocking actions. (see
   [[openai-time-awareness-async-input-agents]])
+- **Async tools.** Both vendors let the model do other work while a slow tool
+  runs. With Anthropic, the application tells Claude that the result comes later.
+  With OpenAI, the developer marks the tool as async in its definition, and the
+  model continues before the application returns output. Both vendors
+  also describe a wait tool, so the model can pause when it needs a result.
+  Anthropic supplies the wait tool, and with OpenAI the application defines it.
+  OpenAI's guide says to return each result on its original call first, then the
+  wait status. (see
+  [[anthropic-async-tools]], [[openai-async-tool-calling]])
 
 ## Anthropic engineering specifics
 
@@ -315,7 +329,7 @@ capability. Investing here pays off before any orchestration complexity. See
 - [[anthropic-seeing-like-an-agent]]
 - [[anthropic-prompt-caching-is-everything]]
 - [[anthropic-eng-how-we-contain-claude]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[openai-one-year-of-responses]]
 - [[openai-agents-api-guide]]
 - [[openai-skills-for-oss-maintenance]]
@@ -341,7 +355,10 @@ capability. Investing here pays off before any orchestration complexity. See
 - [[anthropic-zero-trust-for-ai-agents]]
 - [[anthropic-claude-tag-analytics-in-slack]]
 - [[openai-time-awareness-async-input-agents]]
-- [[anthropic-fold-subagents-into-main-loop]]
+- [[anthropic-fold-subagents-into-main-loop]] (legacy)
+- [[anthropic-async-tools]]
+- [[openai-async-tool-calling]]
+- [[anthropic-unhobbling-agent-harnesses]] (legacy)
 
 ## Contradictions / open questions
 

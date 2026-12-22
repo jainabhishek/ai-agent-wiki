@@ -2,7 +2,7 @@
 title: Prompt Tuning Axes
 type: concept
 created: 2026-08-06
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [prompting, migration, model-specific, checklist]
 ---
 
@@ -26,9 +26,13 @@ This is the prompt-layer instance of the pruning principle in
 [[agent-harness]]: scaffolding built for an older model becomes dead weight, and
 sometimes worse than dead weight.
 
-Citations below pair each legacy page (2026-08-06 generation) with the current page
-for the same model line. The legacy citations stay because the axis was first
-observed there; the current pages hold the settings to use now.
+Citations below are evidence that each axis exists. Most of them point to legacy
+pages from August to November 2026, because the axis was observed there. "Current"
+in the axis text means current when that page was written. Do not take settings from
+a page marked `status: legacy`. The settings to use now (2026-12-22) are on
+[[anthropic-prompting-claude-opus-5-6]], [[anthropic-prompting-claude-sonnet-5-6]],
+[[anthropic-prompting-claude-fable-5-2]], [[anthropic-prompting-claude-haiku-5-5]],
+[[openai-prompting-gpt-6-2]] (Sol), and [[openai-prompting-gpt-6-3-astra]].
 
 ## The axes
 
@@ -170,8 +174,8 @@ current instances. (see [[anthropic-prompting-claude-fable-5-1]],
 
 ## The meta-axis: subtraction
 
-Across every current model page, the most common instruction is to *delete*
-something rather than add it — verification steps, forced status summaries,
+Across the model pages from August to October 2026, the most common instruction is
+to *delete* something rather than add it — verification steps, forced status summaries,
 exhaustive rule enumeration, over-thorough context gathering, obsolete tools. The
 strongest form of the claim is that legacy prompt scaffolding does not merely
 waste tokens but degrades output quality. Treat a model migration as a deletion
@@ -207,6 +211,14 @@ prompt text. (see [[anthropic-prompting-claude-opus-5-5]])
 - **The direction of a fix.** An instruction that pushed a behavior one way on the
   previous model can be the cause of the opposite failure on the next (see the
   reversals below).
+- **Direction of over- and under-doing.** In one model line, three behaviors
+  reversed within one minor version: how much the model explores, whether it
+  stops too early or asks too often, and whether progress notes arrive as text.
+  Look for the behavior before you carry a fix over. (see
+  [[anthropic-prompting-claude-opus-5-6]])
+- **Default settings.** A new version can change the default reasoning setting,
+  so a request that sets none changes behavior with no error. Set it
+  explicitly. (see [[anthropic-prompting-claude-sonnet-5-6]])
 
 ## How to migrate
 
@@ -231,6 +243,11 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
   absolute rules, visible budgets, and lines that exist only to correct an older
   model. Then add one fix at a time and measure its token cost as well as its
   effect. (see [[anthropic-prompting-claude-fable-5-2]])
+- Re-test every effort level when a new model lands. Three companies report
+  that a newer model at lower effort matched or beat an older one at higher
+  effort. (see [[anthropic-how-teams-evaluate-new-models]])
+- Reasoning depth can also be set as a deadline instead of an effort level.
+  (see [[openai-persistent-reasoning]])
 
 ## Related concepts
 
@@ -248,17 +265,17 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
 - [[anthropic-prompting-claude-sonnet-5]] (legacy)
 - [[anthropic-prompting-claude-fable-5]] (legacy)
 - [[openai-prompt-guidance-gpt-5-6]] (legacy)
-- [[anthropic-prompting-claude-opus-5-5]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[anthropic-prompting-claude-haiku-5-5]]
-- [[anthropic-prompting-claude-fable-5-1]]
-- [[openai-prompting-gpt-6-astra]]
-- [[openai-rethinking-skills-prompts-gpt-6-astra]]
-- [[anthropic-building-with-sonnet-5-5]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
+- [[openai-prompting-gpt-6-astra]] (legacy)
+- [[openai-rethinking-skills-prompts-gpt-6-astra]] (legacy)
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[anthropic-automating-eval-design-hillclimbing]]
-- [[anthropic-spending-your-effort]]
-- [[anthropic-what-a-task-costs-opus-5-5]]
+- [[anthropic-spending-your-effort]] (legacy)
+- [[anthropic-what-a-task-costs-opus-5-5]] (legacy)
 - [[anthropic-block-orchestrates-fable]]
 - [[anthropic-anatomy-of-commerce-agents]]
 - [[anthropic-choosing-claude-model]]
@@ -268,6 +285,11 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
 - [[claude-customer-n8n]]
 - [[anthropic-prompting-claude-fable-5-2]]
 - [[openai-prompting-gpt-6-2]]
+- [[anthropic-prompting-claude-opus-5-6]]
+- [[anthropic-prompting-claude-sonnet-5-6]]
+- [[openai-prompting-gpt-6-3-astra]]
+- [[anthropic-how-teams-evaluate-new-models]]
+- [[openai-persistent-reasoning]]
 
 ## Contradictions / open questions
 
@@ -308,12 +330,18 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
   (2026-08-06, legacy), which says effort controls how much the model thinks,
   not how much it says. [[anthropic-what-a-task-costs-opus-5-5]] (2026-09-25)
   says effort shapes all output: thinking, written text, and tool calls, with
-  fewer and shorter tool calls at low effort. The current
+  fewer and shorter tool calls at low effort. The legacy
   [[anthropic-prompting-claude-opus-5-5]] page removed the "thinks, not says"
   claim with no counterpart. Each claim may hold for the model it describes,
   but the trap is unconfirmed for current models. Whether lower effort shortens
   visible output on a current model is open: test it rather than assume either
   claim.
+- **Can a prompt reduce thinking? (axis 2, third trap).** The third trap says that
+  prompt lines are less reliable than the reasoning setting. It comes from legacy
+  pages. The Sonnet 5.6 page (2026-12-21) gives a prompt that cut thinking tokens
+  by more than half in Anthropic's test, with some loss of thoroughness and
+  accuracy. The page pairs the prompt with a lower reasoning setting, so both
+  claims can hold. (see [[anthropic-prompting-claude-sonnet-5-6]])
 - **Initiative is folded into axis 8, not a tenth axis.** The GPT-6 Astra page
   treats "initiative and follow-through" as its own behavior (see
   [[openai-prompting-gpt-6-astra]]). Its content — persist versus stop to ask,

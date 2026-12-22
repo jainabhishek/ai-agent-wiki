@@ -3,7 +3,7 @@ title: OpenAI Codex
 type: entity
 subtype: product
 created: 2026-10-12
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [openai, codex, coding-agent, harness]
 ---
 
@@ -57,6 +57,9 @@ written against Codex. (see [[openai-shell-skills-compaction]],
   runs one Codex App Server session per active Linear ticket. OpenAI says it
   will not maintain Symphony as a product. (see
   [[openai-symphony-codex-orchestration]])
+- The GPT-6.3 guide takes its prompt excerpts from the Codex system prompt, and
+  `$openai-docs` migrates a project to the new model. (see
+  [[openai-prompting-gpt-6-3-astra]])
 
 ### Agent loop internals (Codex CLI, January 2026)
 
@@ -132,6 +135,9 @@ written against Codex. (see [[openai-shell-skills-compaction]],
   [[openai-practical-guide-building-with-gpt-6]])
 - OpenAI ships an `$openai-docs` skill for migrating prompts to GPT-6. (see
   [[openai-prompting-gpt-6-astra]])
+- OpenAI's incident workflow starts Codex on an alert with read-only access. It
+  requires citations for each judgment and a named approver for each action.
+  (see [[openai-production-monitoring-codex]])
 
 ### Harness engineering and case studies (self-reported)
 
@@ -196,10 +202,12 @@ written against Codex. (see [[openai-shell-skills-compaction]],
   [[openai-symphony-codex-orchestration]], [[openai-sora-android-with-codex]],
   [[openai-self-improving-tax-agents-codex]], [[openai-in-house-data-agent]],
   [[openai-skyscanner-codex-jetbrains-mcp]]
-- [[openai-maintaining-software-gpt-6-family]]
+- [[openai-maintaining-software-gpt-6-family]] (legacy)
 - [[openai-inside-the-codex-sandbox]]
 - [[openai-securing-persistent-agents-openclaw]]
-- [[openai-codex-security-review-sdlc]]
+- [[openai-codex-security-review-sdlc]] (legacy)
+- [[openai-production-monitoring-codex]]
+- [[openai-prompting-gpt-6-3-astra]]
 
 ## Contradictions / open questions
 

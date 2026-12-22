@@ -69,31 +69,79 @@ Per-model contracts, not general theory. Each carries `models:` + `as_of:`. When
 vendor stops listing a model as current, its page moves to "Legacy" below with
 `status: legacy` and a pointer to its replacement (see `CLAUDE.md`).
 
+- [[anthropic-prompting-claude-opus-5-6]] — Opus 5.6: over-reading, over-caution, slow commands, compaction room; prompts with measured trade-offs, eight breaking changes (as of Dec 2026)
+- [[anthropic-prompting-claude-sonnet-5-6]] — Sonnet 5.6: default effort drops to `medium`, no thinking-off, memory and compaction prompts, nine breaking changes (as of Dec 2026)
+- [[anthropic-getting-most-out-of-opus-5-6]] — Opus 5.6 playbook: give the problem and the score, cap the checking, which model to start with (2026-12)
+- [[openai-prompting-gpt-6-3-astra]] — GPT-6.3 Astra: delete broad style rules, five Codex prompt excerpts, migration from GPT-6.2 Astra (as of Dec 2026)
+- [[openai-persistent-reasoning]] — GPT-6.3 Astra works up to 24 hours on one task under an API-tracked deadline, which replaces fixed effort (2026-12)
 - [[anthropic-prompting-claude-fable-5-2]] — Fable 5.2 / Mythos 5.2: mostly a migration audit (stale cautions, "never" rules, visible budgets), plus finishing-work and code-ownership prompts with measured token costs (as of Nov 2026)
-- [[anthropic-prompting-claude-opus-5-5]] — Opus 5.5: effort-only thinking control, unattended early stops, pasted-text tags, time budgets (as of Oct 2026)
-- [[anthropic-prompting-claude-sonnet-5-5]] — Sonnet 5.5: initiative and scope vary with effort, `between_tools`, mid-turn messages, refusals (as of Oct 2026)
 - [[anthropic-prompting-claude-haiku-5-5]] — Haiku 5.5: first Haiku with effort, date-grounded search, JSON with tools, chatbot adherence (as of Oct 2026)
-- [[anthropic-building-with-sonnet-5-5]] — Sonnet 5.5 launch playbook: choosing vs. Opus, migration steps, effort re-sweep (Sep 2026)
-- [[anthropic-getting-most-out-of-opus-5-5]] — Opus 5.5 in Claude apps and Claude Code: define done, name the stops; differs from docs in four places (Sep 2026)
-- [[openai-prompting-gpt-6-2]] — GPT-6.2 Astra/Sol: prefix edits drop reasoning, `instructions` after `input`, self-contained final answers, finish-the-work and readable-code prompts (as of Nov 2026)
+- [[openai-prompting-gpt-6-2]] — GPT-6.2 Sol (current) and Astra (replaced by GPT-6.3): prefix edits drop reasoning, `instructions` after `input`, self-contained final answers, finish-the-work and readable-code prompts (as of Nov 2026)
 
-- [[anthropic-opus-5-5-long-coding-sessions]] — longer sessions; Opus 5.5 pricing + harness caching changes (2026-09)
-- [[anthropic-spending-your-effort]] — what effort changes in Claude Code; Terminal-Bench 3.0 evidence (2026-09)
-- [[anthropic-what-a-task-costs-opus-5-5]] — cost of a Claude Code task (turns, cache reads, output, model); effort + routing rules (2026-09)
-- [[anthropic-which-claude-model-to-build-with]] — Nov 2026 model choice: start on Opus 5.5 at medium, move down to Sonnet/Haiku or up to Fable 5.2; prices, thinking-block compatibility, migration checks (2026-11)
+- [[anthropic-which-claude-model-to-build-with]] — Nov 2026 model choice, before the 5.6 release: start on Opus 5.5 at medium, move down to Sonnet/Haiku or up to Fable 5.2; prices, thinking-block compatibility, migration checks (2026-11)
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]] — 1,000 agents on an early Fable 5.2 coordinate through Git and a shared Postgres database, under sandboxes plus real-time and offline monitors (2026-11)
 - [[openai-practical-guide-building-with-gpt-6]] — GPT-6 model choice, prompts, long tasks, computer use, production readiness (2026-10)
 
 #### Legacy (vendor no longer lists the model as current)
 
+- [[anthropic-prompting-claude-opus-5-5]] — Opus 5.5: effort-only thinking control, unattended early stops, pasted-text tags, time budgets (as of Oct 2026; legacy since Dec 2026)
+- [[anthropic-prompting-claude-sonnet-5-5]] — Sonnet 5.5: initiative and scope vary with effort, `between_tools`, mid-turn messages, refusals (as of Oct 2026; legacy since Dec 2026)
+- [[anthropic-building-with-sonnet-5-5]] — Sonnet 5.5 launch playbook: choosing vs. Opus, migration steps, effort re-sweep (Sep 2026; legacy since Dec 2026)
+- [[anthropic-getting-most-out-of-opus-5-5]] — Opus 5.5 in Claude apps and Claude Code: define done, name the stops (Sep 2026; legacy since Dec 2026)
+- [[anthropic-opus-5-5-long-coding-sessions]] — longer sessions; Opus 5.5 pricing + harness caching changes (2026-09; legacy since Dec 2026)
+- [[anthropic-spending-your-effort]] — what effort changes in Claude Code; Terminal-Bench 3.0 evidence on Opus 5.5 and Fable 5.1 (2026-09; legacy since Dec 2026)
+- [[anthropic-what-a-task-costs-opus-5-5]] — cost of a Claude Code task (turns, cache reads, output, model); effort + routing rules (2026-09; legacy since Dec 2026)
+- [[anthropic-unhobbling-agent-harnesses]] — harness structure that now costs more than it helps, with measured costs, a checklist, and two audit commands (2026-12; legacy since Dec 2026)
+- [[anthropic-building-always-on-agents]] — reference design for stateful, proactive agents: event inbox, timers, memory, permissions, outbox (2026-11; legacy since Dec 2026)
+- [[anthropic-fold-subagents-into-main-loop]] — Applied AI: fold routers, planners, and domain subagents into one loop with skills and tool search; staged, eval-gated migration (2026-10; legacy since Dec 2026)
 - [[openai-prompting-gpt-6-astra]] — GPT-6 family (observed on Astra): initiative, instruction precedence, style, delegation, testing; migration checklist (as of Oct 2026; legacy since Nov 2026)
 - [[openai-rethinking-skills-prompts-gpt-6-astra]] — audit skills, `AGENTS.md`, and boundary language for GPT-6 Astra (Sep 2026; legacy since Nov 2026)
 - [[openai-maintaining-software-gpt-6-family]] — Codex cleanup campaign on GPT-6 Astra / GPT-6.1 Sol: 1,400+ PRs, 800k+ lines removed, cost per validated finding (2026-10; legacy since Nov 2026)
+- [[openai-codex-security-review-sdlc]] — Codex Security in the SDLC: threat model, `SECURITY.md`, knowledge base; reviews in GitHub, Desktop, CLI, Actions (2026-11; legacy since Dec 2026)
 - [[anthropic-prompting-claude-fable-5-1]] — Fable 5.1 / Mythos 5.1: append-only history, call batching, finish-whole-task, compaction (as of Oct 2026; legacy since Nov 2026)
 - [[anthropic-prompting-claude-opus-5]] — Opus 5: verbosity, over-verification, subagent caps (as of Aug 2026; legacy since Oct 2026)
 - [[anthropic-prompting-claude-sonnet-5]] — Sonnet 5: literal instruction following, effort remapping, new tokenizer (as of Aug 2026; legacy since Oct 2026)
 - [[anthropic-prompting-claude-fable-5]] — Fable 5 / Mythos 5: long-horizon autonomy, memory, `reasoning_extraction` refusals (as of Aug 2026; legacy since Oct 2026)
 - [[openai-prompt-guidance-gpt-5-6]] — GPT-5.6 Sol/Terra/Luna: outcome-first prompts, staged migration (as of Aug 2026; legacy since Oct 2026)
+
+### Batch of 2026-12-22: Anthropic and OpenAI guidance, Nov–Dec 2026
+
+Posts published after the 2026-11-24 sweep, plus older posts that it missed.
+Model-scoped pages from this batch are listed above under "Model-scoped
+prompting guidance", except [[anthropic-how-teams-evaluate-new-models]], which is
+about method.
+
+#### Anthropic: coding agents and harness
+
+- [[anthropic-rethinking-claude-code-best-practices]] — setup for long unattended sessions: auto mode, deny rules, sandbox, cloud, stop hooks, CI, and the gap in each layer (2026-12)
+- [[anthropic-prs-doubled-every-45-days]] — Claude Approvals, outcome-based evals, and a daily outer loop: 96% of changes with one human or fewer (2026-12)
+- [[anthropic-work-after-you-open-a-pr]] — Claude Ship setup: `/code-review`, `/ship`, `/steward`, repo rule files, and an observe-mode approval policy (2026-11)
+- [[anthropic-chaos-loop-claude-docs]] — Claude broke and fixed a staging service for two weeks before a launch; about $125,000 of inference (2026-11)
+- [[anthropic-eng-migrating-api-to-rust]] — the live Python API as verifier for its Rust port: shadow traffic, fingerprints, and three agent loops (2026-11)
+- [[anthropic-eng-redesigning-source-control]] — Scion, a server-centered version control system that replaced git for Anthropic's monorepo in five months (2026-10)
+- [[anthropic-path-to-ai-native-sdlc]] — adoption guide: six prerequisites, one speed and one quality target, fix the longest wait with one team (2026-12)
+
+#### Anthropic: building and evaluating agents
+
+- [[anthropic-ideas-into-ai-agents]] — deployed engineers' playbook, idea to production: five phases, 13 steps, acceptance criteria before the build, shadow mode (2026-12)
+- [[anthropic-agent-build-infrastructure]] — infrastructure for enterprise agents: MCP gateway, shared runtime, transcripts, eval harness, week-one requests (2026-12)
+- [[anthropic-how-teams-evaluate-new-models]] — six companies test new Claude models: real-work evals, effort sweeps, consistency and cost scoring (2026-12)
+- [[anthropic-async-tools]] — Claude keeps working while slow tool results are pending; GA in the Messages API (2026-12)
+- [[anthropic-skills-over-mcp]] — MCP servers ship skills, run background Tasks, and ask users mid-call (2026-11)
+
+#### Anthropic: multi-agent behavior and security
+
+- [[anthropic-multi-agent-governance]] — five collective failures in agent teams, with tested fixes; rules that name who acts beat money and peer sanctions (2026-12)
+- [[anthropic-emerging-multiagent-systems]] — red-team experiments on agent groups: vulnerability swarm, conformity, misplaced trust, sabotage under conflicting orders (2026-08)
+- [[anthropic-honeytokens]] — bait strings that abort the model when read; replay test says about 93% of sandbox escapes stopped (2026-12)
+- [[anthropic-workload-authorization-grant]] — WAG: an OAuth-based open standard that gives each agent a short-lived, scoped credential (2026-12)
+
+#### OpenAI
+
+- [[openai-async-tool-calling]] — Responses API guide to non-blocking tools: `call_id` matching, a wait tool, asking the user while work continues (accessed 2026-12)
+- [[openai-agents-api-outcomes]] — a separate evaluator checks each finished turn and sends the agent back to revise, up to 10 evaluations (2026-12)
+- [[openai-production-monitoring-codex]] — incident workflow for Codex: read-only evidence, cited hypotheses, reversible fix, named approver, verified recovery (2026-11)
+- [[openai-webmcp-with-dots]] — a customer's assistant and a website's agent complete a booking over two visits through one WebMCP tool (2026-12)
 
 ### Batch of 2026-11-24: Anthropic and OpenAI guidance, Oct–Nov 2026
 
@@ -106,11 +154,8 @@ are listed above under "Model-scoped prompting guidance".
 - [[anthropic-solving-code-review]] — how the Claude Code team reviews ~90% Claude-written code: layered checks, risk-tiered human approval, incident replay eval, capped review rounds (2026-10)
 - [[openai-inside-the-codex-sandbox]] — Codex sandbox: permission profiles, layered and managed config, a domain-filtering proxy, Seatbelt / bubblewrap+seccomp / MXC (2026-11)
 - [[openai-securing-persistent-agents-openclaw]] — OpenAI's internal persistent agents: trusted gateway, untrusted harness, locked Codex sandbox, auto-review, one identity per agent (2026-11)
-- [[openai-codex-security-review-sdlc]] — Codex Security in the SDLC: threat model, `SECURITY.md`, knowledge base; reviews in GitHub, Desktop, CLI, Actions (2026-11)
 - [[openai-time-awareness-async-input-agents]] — a personal agent with a deadline asks the user, keeps working, and delivers on time with or without an answer (2026-11)
 - [[openai-failover-across-model-providers]] — routing critical workloads between the OpenAI API and cloud providers: which requests may fail over, one retry controller, recovery ownership (2026-10)
-- [[anthropic-fold-subagents-into-main-loop]] — Applied AI: fold routers, planners, and domain subagents into one loop with skills and tool search; staged, eval-gated migration (2026-10)
-- [[anthropic-building-always-on-agents]] — reference design for stateful, proactive agents: event inbox, timers, memory, permissions, outbox (2026-11)
 - [[anthropic-self-hosted-managed-agents]] — fully self-hosted Claude Managed Agents (private beta) and four security principles for every deployment mode (2026-11)
 - [[anthropic-securing-coding-agents-enterprise]] — enterprise guide to Claude Code security: vendor questions, four agent risks, managed-settings baseline vs. locked, two-week pilot (2026-11)
 - [[anthropic-agent-observability-claude-platform]] — OpenTelemetry GenAI traces from Managed Agents, the Messages API, and SDKs to any OTLP tool (public beta) (2026-10)
@@ -253,7 +298,7 @@ self-reported by the company that wrote them.
 - [[openai-agents-sdk]] — OpenAI's code-first agent library (run loop, handoffs, guardrails)
 - [[openai-agents-api]] — OpenAI's hosted agent runtime on the Codex harness (beta Sep 2026)
 - [[openai-codex]] — OpenAI's coding agent and open-source agent harness
-- [[claude]] — Anthropic's LLM family; current: Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5
+- [[claude]] — Anthropic's LLM family; current: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5
 - [[claude-code]] — Anthropic's agentic coding tool (steering + skills example)
 - [[claude-agent-sdk]] — Anthropic's tuned agent harness (2025)
 - [[claude-managed-agents]] — Anthropic's managed agent platform (2026)
@@ -288,6 +333,6 @@ self-reported by the company that wrote them.
 ## Synthesis
 
 - [[agent-building-best-practices-anthropic-vs-openai]] — where the two guides
-  agree/differ + a distilled best-practices checklist; updated 2026-11-24 with
-  containment and operations for long-running agents
+  agree/differ + a distilled best-practices checklist; updated 2026-12-22 with
+  async tools, hosted evaluators, and fixed history
 - [[obsidian-graph-analysis]] — wiki graph health: 204 pages, 3,830 links, one component, no orphans; hubs, changes since Oct, and recommended Obsidian filters (refreshed 2026-11-24)

@@ -3,7 +3,7 @@ title: Anthropic
 type: entity
 subtype: org
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [anthropic, agents]
 ---
 
@@ -54,7 +54,7 @@ patterns over heavy frameworks.
   - Claude authors about 80% of merged code, and more than half of all code is
     merged by the internal version of Claude Tag. (see
     [[anthropic-securing-ai-native-sdlc]], 2026-07-21)
-- Current model lineup as of 2026-11-24: Claude Fable 5.2, Opus 5.5, Sonnet 5.5,
+- Model lineup as of 2026-11-24 (superseded by the 2026-12-22 entry below): Claude Fable 5.2, Opus 5.5, Sonnet 5.5,
   and Haiku 5.5. Fable 5.1 is now legacy. (see
   [[anthropic-prompting-claude-fable-5-2]],
   [[anthropic-which-claude-model-to-build-with]])
@@ -62,6 +62,15 @@ patterns over heavy frameworks.
   `anthropic.com/engineering/`; the Engineering index links both. (see
   [[anthropic-eng-building-strong-safety-evaluations]],
   [[anthropic-eng-components-of-agent-memory]])
+- **Current model lineup as of 2026-12-22:** Claude Fable 5.2, Opus 5.6, Sonnet
+  5.6, and Haiku 5.5. Opus 5.6 and Sonnet 5.6 were released on 2026-12-21; Opus
+  5.5 and Sonnet 5.5 are now legacy. (see
+  [[anthropic-prompting-claude-opus-5-6]],
+  [[anthropic-prompting-claude-sonnet-5-6]])
+- Merged changes at Anthropic rose from around 2,500 per day in May 2026 to
+  over 30,000 in September. The company moved its monorepo from git to Scion,
+  an in-house version control system, in five months. (see
+  [[anthropic-eng-redesigning-source-control]])
 
 ## Relationships
 
@@ -84,10 +93,10 @@ patterns over heavy frameworks.
 - [[anthropic-prompting-claude-opus-5]] (legacy)
 - [[anthropic-prompting-claude-sonnet-5]] (legacy)
 - [[anthropic-prompting-claude-fable-5]] (legacy)
-- [[anthropic-prompting-claude-opus-5-5]]
-- [[anthropic-prompting-claude-sonnet-5-5]]
+- [[anthropic-prompting-claude-opus-5-5]] (legacy)
+- [[anthropic-prompting-claude-sonnet-5-5]] (legacy)
 - [[anthropic-prompting-claude-haiku-5-5]]
-- [[anthropic-prompting-claude-fable-5-1]]
+- [[anthropic-prompting-claude-fable-5-1]] (legacy)
 - [[anthropic-eng-how-we-contain-claude]]
 - [[anthropic-eng-scaling-managed-agents]]
 - [[anthropic-eng-claude-code-auto-mode]]
@@ -102,8 +111,8 @@ patterns over heavy frameworks.
 - [[anthropic-building-effective-agent-automations]]
 - [[anthropic-claude-code-in-the-cloud]]
 - [[anthropic-automating-eval-design-hillclimbing]]
-- [[anthropic-building-with-sonnet-5-5]]
-- [[anthropic-getting-most-out-of-opus-5-5]]
+- [[anthropic-building-with-sonnet-5-5]] (legacy)
+- [[anthropic-getting-most-out-of-opus-5-5]] (legacy)
 - [[anthropic-eng-claude-code-sandboxing]]
 - [[anthropic-eng-claude-code-best-practices]]
 - [[anthropic-eng-think-tool]]
@@ -175,12 +184,15 @@ patterns over heavy frameworks.
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[anthropic-claude-code-team-verification]]
 - [[anthropic-solving-code-review]]
-- [[anthropic-fold-subagents-into-main-loop]]
-- [[anthropic-building-always-on-agents]]
+- [[anthropic-fold-subagents-into-main-loop]] (legacy)
+- [[anthropic-building-always-on-agents]] (legacy)
 - [[anthropic-self-hosted-managed-agents]]
 - [[anthropic-securing-coding-agents-enterprise]]
 - [[anthropic-agent-observability-claude-platform]]
 - [[anthropic-uber-ciso-insider-threat-ai]]
+- [[anthropic-prompting-claude-opus-5-6]]
+- [[anthropic-prompting-claude-sonnet-5-6]]
+- [[anthropic-eng-redesigning-source-control]]
 
 ## Contradictions / open questions
 

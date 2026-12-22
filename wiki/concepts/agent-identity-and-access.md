@@ -2,7 +2,7 @@
 title: Agent Identity and Access
 type: concept
 created: 2026-10-13
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [identity, access-control, least-agency, credentials, rbac, security, guardrails]
 ---
 
@@ -178,6 +178,14 @@ the agent. (see [[openai-agent-security-enterprise]])
   credentials in their own secrets manager. (see
   [[anthropic-building-always-on-agents]],
   [[anthropic-self-hosted-managed-agents]])
+- **Workload Authorization Grant (WAG).** A proposed IETF draft by engineers
+  from Anthropic, Defakto, Okta, OpenAI, and Ping Identity, built on OAuth. The
+  platform gives each agent a short-lived credential; the target's
+  authorization server checks the issuer and returns a scoped access token.
+  (see [[anthropic-workload-authorization-grant]])
+- A conversation ID is not a credential. When a customer's assistant returns to
+  a site, the site must verify that the assistant may open the saved request
+  and that the customer authorized the terms. (see [[openai-webmcp-with-dots]])
 
 ## Why it matters
 
@@ -229,9 +237,11 @@ survive model upgrades (see [[guardrails]], [[anthropic-ciso-guide-agentic-ai]])
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[openai-inside-the-codex-sandbox]]
 - [[openai-securing-persistent-agents-openclaw]]
-- [[anthropic-building-always-on-agents]]
+- [[anthropic-building-always-on-agents]] (legacy)
 - [[anthropic-self-hosted-managed-agents]]
 - [[anthropic-securing-coding-agents-enterprise]]
+- [[anthropic-workload-authorization-grant]]
+- [[openai-webmcp-with-dots]]
 
 ## Contradictions / open questions
 

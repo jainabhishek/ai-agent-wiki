@@ -2,7 +2,7 @@
 title: "Agent-Building Best Practices: Anthropic vs. OpenAI"
 type: synthesis
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [agents, best-practices, comparison, synthesis]
 ---
 
@@ -170,6 +170,23 @@ reviews only higher-risk actions with classifiers, and asks the user about the
 most important decisions ([[anthropic-building-always-on-agents]]). Neither
 source measures the cost or the miss rate of its choice.
 
+## Update: async work, hosted checks, and a fixed history (2026-12-22)
+
+Sources from Nov–Dec 2026 show four more points where both vendors reached the
+same design. This section compares **architecture only**.
+
+| Point | Anthropic | OpenAI |
+|-------|-----------|--------|
+| **Slow tools do not block the agent** | Async tools in the Messages API and Managed Agents: the application says that a result will come later. Anthropic supplies a wait tool ([[anthropic-async-tools]]) | Async tool calls in the Responses API. The application defines its own wait tool ([[openai-async-tool-calling]]) |
+| **History before a reasoning block is fixed** | Opus 5.6 and Sonnet 5.6 return an error by default when earlier turns, tools, or the system prompt change ([[anthropic-prompting-claude-opus-5-6]]) | The Responses API drops the stored reasoning after such an edit ([[openai-prompting-gpt-6-2]]) |
+| **A separate evaluator can send the agent back** | Rubrics in Managed Agents use a separate grader agent ([[claude-managed-agents]], [[anthropic-verification-loops-with-skills]]). `/goal` in Claude Code has a model check the goal after every turn ([[anthropic-rethinking-claude-code-best-practices]]) | Outcomes in the Agents API: a hosted evaluator gives a verdict and feedback ([[openai-agents-api-outcomes]]) |
+| **Agents get their own scoped credential** | Workload Authorization Grant in Claude Tag and Managed Agents ([[anthropic-workload-authorization-grant]]) | OpenAI engineers co-author the same draft standard ([[anthropic-workload-authorization-grant]]) |
+
+One emphasis differs. Anthropic published controlled measurements of **failures
+between agents**: duplicate work, overuse of a shared limit, rule growth, and
+errors that spread through a shared board ([[anthropic-multi-agent-governance]],
+[[anthropic-emerging-multiagent-systems]]). The wiki has no OpenAI counterpart.
+
 ## Caveats & open questions
 
 - Anthropic's *Building Effective Agents* piece is condensed in our raw capture;
@@ -187,6 +204,11 @@ source measures the cost or the miss rate of its choice.
   safety-eval method ([[anthropic-eng-building-strong-safety-evaluations]]).
   Anthropic has no counterpart to OpenAI's time-aware, asynchronous agent loop
   ([[openai-time-awareness-async-input-agents]]).
+  Partly resolved on 2026-12-22: Anthropic now ships async tools
+  ([[anthropic-async-tools]]), and it describes an advisory elapsed-time
+  budget ([[anthropic-prompting-claude-opus-5-5]],
+  [[anthropic-unhobbling-agent-harnesses]]). No Anthropic source combines the two
+  in one loop.
 
 ## Sources & pages drawn on
 
@@ -207,6 +229,11 @@ source measures the cost or the miss rate of its choice.
   [[openai-codex-as-a-platform]], [[openai-shell-skills-compaction]],
   [[openai-rethinking-skills-prompts-gpt-6-astra]],
   [[openai-testing-agent-skills-with-evals]]
+- 2026-12-22 update: [[anthropic-async-tools]], [[openai-async-tool-calling]],
+  [[openai-agents-api-outcomes]], [[anthropic-workload-authorization-grant]],
+  [[anthropic-rethinking-claude-code-best-practices]],
+  [[anthropic-prompting-claude-opus-5-6]], [[anthropic-multi-agent-governance]],
+  [[anthropic-emerging-multiagent-systems]]
 - 2026-11-24 update: [[anthropic-eng-claude-code-sandboxing]],
   [[openai-inside-the-codex-sandbox]], [[anthropic-securing-coding-agents-enterprise]],
   [[anthropic-building-always-on-agents]], [[anthropic-self-hosted-managed-agents]],
