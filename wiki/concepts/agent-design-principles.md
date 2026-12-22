@@ -2,7 +2,7 @@
 title: Agent Design Principles
 type: concept
 created: 2026-06-21
-updated: 2026-10-13
+updated: 2026-12-22
 tags: [agents, best-practices, principles, evals]
 ---
 
@@ -131,6 +131,11 @@ These principles are the through-line connecting every other best practice:
 [[agents-vs-workflows]] (don't over-reach), [[agent-orchestration]] (single
 before multi), and [[tool-design]] (clarity over count).
 
+- Plan the infrastructure early. 14 of 15 Anthropic deployed engineers said
+  that needed infrastructure was missing when work began, and one project
+  waited about five months for data access. (see
+  [[anthropic-agent-build-infrastructure]])
+
 ## Related concepts
 
 - [[agents-vs-workflows]], [[agent-orchestration]], [[tool-design]],
@@ -162,6 +167,7 @@ before multi), and [[tool-design]] (clarity over count).
 - [[anthropic-agentic-coding-ci-test-impact]]
 - [[anthropic-prompting-claude-fable-5]]
 - [[openai-prompt-guidance-gpt-5-6]]
+- [[anthropic-agent-build-infrastructure]]
 
 ## Contradictions / open questions
 

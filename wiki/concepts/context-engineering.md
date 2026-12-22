@@ -2,7 +2,7 @@
 title: Context Engineering
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [context, memory, caching, agents, best-practices, token-cost, sessions]
 ---
 
@@ -239,6 +239,13 @@ iterative work; multi-agent for complex parallel research.
   learning. Loading memory into every session is a form of context injection,
   with the same token and adherence costs as other always-loaded context. (see
   [[anthropic-eng-components-of-agent-memory]])
+- **Write the compaction prompt for what must survive.** A coding summary must
+  keep file paths verbatim; a chat summary must keep the user's facts and
+  decisions. One prompt does not do both. Leave enough output room for the
+  summary, because a low limit can fail with no error. Summaries can also leak
+  confidential system prompt text, so do not show them to end users. (see
+  [[anthropic-prompting-claude-sonnet-5-6]],
+  [[anthropic-prompting-claude-opus-5-6]])
 
 ## Session management
 
@@ -330,6 +337,9 @@ drops as incidents (see [[anthropic-prompt-caching-is-everything]],
   repeats work. Change settings between turns without rewriting earlier items,
   and keep reusable instructions in the stable front of the request. (see
   [[openai-prompting-gpt-6-2]])
+- Match the cache duration to the longest tool call. A cache can expire while a
+  long command runs, so a longer duration can cost less in total even though
+  its writes cost more. (see [[anthropic-prompting-claude-opus-5-6]])
 
 ## Legibility: what the agent can see
 
@@ -445,6 +455,8 @@ curated artifact beats re-retrieving raw context every turn.
 - [[openai-time-awareness-async-input-agents]]
 - [[anthropic-eng-components-of-agent-memory]]
 - [[openai-prompting-gpt-6-2]]
+- [[anthropic-prompting-claude-sonnet-5-6]]
+- [[anthropic-prompting-claude-opus-5-6]]
 
 ## Contradictions / open questions
 

@@ -2,7 +2,7 @@
 title: Agent Steering & Configuration
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [steering, configuration, agents, claude-code, best-practices]
 ---
 
@@ -129,6 +129,10 @@ such as the test command, must live in repo `CLAUDE.md`. (see
   ("you own this codebase") changes how much the agent restructures. A
   scope-limiting rule does not fully cancel it. (see
   [[anthropic-prompting-claude-fable-5-2]])
+- **When a person leaves the loop, something else must take over.** Steering
+  moves to the model, approving to auto mode, refusing to deny rules and the
+  environment, and checking to tests, hooks, CI, and a fresh reviewer. (see
+  [[anthropic-rethinking-claude-code-best-practices]])
 
 ## Closing the loop: config as a maintained artifact
 
@@ -213,6 +217,7 @@ analogue to OpenAI's [[agent-instructions]] guidance.
 - [[anthropic-prompting-claude-fable-5-2]]
 - [[anthropic-solving-code-review]]
 - [[anthropic-claude-code-team-verification]]
+- [[anthropic-rethinking-claude-code-best-practices]]
 
 ## Contradictions / open questions
 

@@ -2,17 +2,21 @@
 title: "Anthropic: Building with Claude Sonnet 5.5"
 type: source
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-22
 author: Addy Osmani (Anthropic, claude.dev blog)
 date: 2026-09-28
 source_url: https://claude.dev/blog/building-with-claude-sonnet-5-5/
 source_path: raw/anthropic-building-with-sonnet-5-5.md
 models: [claude-sonnet-5-5]
 as_of: 2026-10-12
+status: legacy
+superseded_by: [anthropic-prompting-claude-sonnet-5-6]
 tags: [model-specific, anthropic, sonnet-5-5, migration, effort, thinking, pricing, refusals]
 ---
 
 # Anthropic: Building with Claude Sonnet 5.5
+
+> **Legacy (checked 2026-12-22).** Anthropic's models overview lists Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 as current; Claude Sonnet 5.5 appears only in the "All models" table. The claims below stay true of the legacy model; for the current model, see [[anthropic-prompting-claude-sonnet-5-6]].
 
 > Anthropic's launch playbook for building on Claude Sonnet 5.5. It covers model
 > choice against Opus 5.5, pricing, model specs, six migration steps from Sonnet 5,

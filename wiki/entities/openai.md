@@ -3,7 +3,7 @@ title: OpenAI
 type: entity
 subtype: org
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [openai, agents]
 ---
 
@@ -50,11 +50,20 @@ and a layered guardrails model.
   additions include a hosted computer environment and a WebSocket mode. (see
   [[openai-responses-api-computer-environment]],
   [[openai-websockets-agentic-workflows]])
-- Current model lineup as of 2026-11-24: GPT-6.2 Astra (`gpt-6.2-astra`),
+- Model lineup as of 2026-11-24 (superseded by the 2026-12-22 entry below): GPT-6.2 Astra (`gpt-6.2-astra`),
   GPT-6.2 Sol (`gpt-6.2-sol`), GPT-6.1 Terra, and GPT-6 Luna. The two GPT-6.2
   models were released on 2026-11-17. GPT-6 Astra and GPT-6.1 Sol moved to "More models"; their
   prompting pages are marked `status: legacy`. (see
   [[openai-prompting-gpt-6-2]], [[openai-prompting-gpt-6-astra]])
+- **Current model lineup as of 2026-12-22:** GPT-6.3 Astra (`gpt-6.3-astra`,
+  released 2026-12-11), GPT-6.2 Sol (`gpt-6.2-sol`), GPT-6.1 Terra, and GPT-6
+  Luna. GPT-6.2 Astra is no longer featured. (see
+  [[openai-prompting-gpt-6-3-astra]], [[openai-prompting-gpt-6-2]])
+- GPT-6.3 Astra adds persistent reasoning (beta), audio input, and video input.
+  (see [[openai-persistent-reasoning]])
+- The Responses API supports async tool calls, and the Agents API supports
+  outcomes with a separate evaluator. (see [[openai-async-tool-calling]],
+  [[openai-agents-api-outcomes]])
 
 ### Guidance sources on openai.com
 
@@ -152,6 +161,10 @@ and a layered guardrails model.
 - [[openai-codex-security-review-sdlc]]
 - [[openai-failover-across-model-providers]]
 - [[openai-prompting-gpt-6-2]]
+- [[openai-prompting-gpt-6-3-astra]]
+- [[openai-persistent-reasoning]]
+- [[openai-async-tool-calling]]
+- [[openai-agents-api-outcomes]]
 
 ## Contradictions / open questions
 

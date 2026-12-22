@@ -579,3 +579,47 @@ Event types: `ingest`, `query`, `lint`, `schema`.
 - the human decided that both pages in each of the 3 pairs stay.
 - updated: dedup-ignore.txt
 - result: `tools/lint.py` runs 11 checks, and each one finds 0 problems.
+
+## [2026-12-22] ingest | Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra, and Nov–Dec 2026 vendor guidance
+- trigger: the human asked for new pages, with the Claude 5.6 and new GPT models.
+- model pages: [[anthropic-prompting-claude-opus-5-6]],
+  [[anthropic-prompting-claude-sonnet-5-6]],
+  [[anthropic-getting-most-out-of-opus-5-6]],
+  [[openai-prompting-gpt-6-3-astra]], [[openai-persistent-reasoning]]
+- other new sources (21): [[anthropic-rethinking-claude-code-best-practices]],
+  [[anthropic-unhobbling-agent-harnesses]],
+  [[anthropic-prs-doubled-every-45-days]],
+  [[anthropic-work-after-you-open-a-pr]], [[anthropic-chaos-loop-claude-docs]],
+  [[anthropic-eng-migrating-api-to-rust]],
+  [[anthropic-eng-redesigning-source-control]],
+  [[anthropic-path-to-ai-native-sdlc]], [[anthropic-ideas-into-ai-agents]],
+  [[anthropic-agent-build-infrastructure]],
+  [[anthropic-how-teams-evaluate-new-models]], [[anthropic-async-tools]],
+  [[anthropic-skills-over-mcp]], [[anthropic-workload-authorization-grant]],
+  [[anthropic-honeytokens]], [[anthropic-multi-agent-governance]],
+  [[anthropic-emerging-multiagent-systems]], [[openai-async-tool-calling]],
+  [[openai-agents-api-outcomes]], [[openai-production-monitoring-codex]],
+  [[openai-webmcp-with-dots]]
+- marked legacy (Opus 5.5 and Sonnet 5.5 left Anthropic's current lineup):
+  [[anthropic-prompting-claude-opus-5-5]],
+  [[anthropic-prompting-claude-sonnet-5-5]],
+  [[anthropic-building-with-sonnet-5-5]],
+  [[anthropic-getting-most-out-of-opus-5-5]],
+  [[anthropic-opus-5-5-long-coding-sessions]],
+  [[anthropic-what-a-task-costs-opus-5-5]], [[anthropic-spending-your-effort]]
+- noted, not legacy: [[openai-prompting-gpt-6-2]] (GPT-6.2 Sol is still
+  featured), [[anthropic-which-claude-model-to-build-with]],
+  [[anthropic-fold-subagents-into-main-loop]],
+  [[anthropic-building-always-on-agents]],
+  [[anthropic-how-teams-evaluate-new-models]],
+  [[anthropic-unhobbling-agent-harnesses]].
+- touched: 19 concept pages, 7 entity pages, overview, index, and
+  [[agent-building-best-practices-anthropic-vs-openai]].
+- dedup: two candidate pairs; the human kept both as separate pages (recorded in
+  `dedup-ignore.txt`).
+- checked: a script compared every raw capture and source page with the
+  downloaded text for runs of 12 matching words and for numbers with no source.
+- skipped as product news: the model router, the Claude Ship launch post, Codex
+  Ultrafast, the artifacts post, the Salesforce interview, and the
+  security-projects list for defenders.
+- open: "Evidence from scaling agents at Anthropic" is cited but not ingested.

@@ -2,7 +2,7 @@
 title: "Anthropic: Building always-on agents"
 type: source
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 author: William Hu (Anthropic)
 date: 2026-11-13
 source_url: https://claude.com/resources/articles/building-always-on-agents
@@ -13,6 +13,8 @@ tags: [always-on, proactive-agents, event-driven, memory, permissions, harness, 
 ---
 
 # Anthropic: Building always-on agents
+
+> **Model note (checked 2026-12-22).** The models that this post names are no longer in Anthropic's current lineup; Claude Opus 5.6 replaced Opus 5.5 ([[anthropic-prompting-claude-opus-5-6]]). The architecture advice does not depend on the model version, but the measured figures do.
 
 > Anthropic's reference architecture for stateful, proactive agents: five primitives (event inbox, timers, memory, permissions, outbox) around an ordinary agent loop.
 

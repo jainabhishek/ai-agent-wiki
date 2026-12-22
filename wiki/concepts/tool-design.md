@@ -2,7 +2,7 @@
 title: Tool Design
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [tools, aci, best-practices, agents]
 ---
 
@@ -65,6 +65,11 @@ in [[agent-skills]] or a docs-search subagent that returns only the answer (see
   [[openai-in-house-data-agent]]). Caylent reports that each stage agent in its
   migration pipeline gets only the tools that its stage needs (see
   [[claude-customer-caylent]]).
+- **A narrow tool can become a ceiling.** A capable model given general tools
+  can design its own coordination. In Anthropic's Fermat formalization, agents
+  got a shared SQL database and no messaging tool, and the lead agent designed
+  the tables. Keep narrow tools that enforce a boundary. (see
+  [[anthropic-unhobbling-agent-harnesses]])
 
 ## Use what the model already knows
 
@@ -254,6 +259,11 @@ results.
   including a timeout result, and must listen for the question in the event
   stream, not only in the list of blocking actions. (see
   [[openai-time-awareness-async-input-agents]])
+- **Async tools.** Both vendors let the application answer a slow tool call at
+  once and send the result later, so the model does other work. A separate wait
+  tool lets the model pause when it has nothing else to do. OpenAI's guide says
+  to return each result on its original call first, then the wait status. (see
+  [[anthropic-async-tools]], [[openai-async-tool-calling]])
 
 ## Anthropic engineering specifics
 
@@ -342,6 +352,9 @@ capability. Investing here pays off before any orchestration complexity. See
 - [[anthropic-claude-tag-analytics-in-slack]]
 - [[openai-time-awareness-async-input-agents]]
 - [[anthropic-fold-subagents-into-main-loop]]
+- [[anthropic-async-tools]]
+- [[openai-async-tool-calling]]
+- [[anthropic-unhobbling-agent-harnesses]]
 
 ## Contradictions / open questions
 

@@ -2,17 +2,21 @@
 title: "Anthropic: Getting the Most Out of Opus 5.5 in Claude and Claude Code"
 type: source
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-22
 author: Addy Osmani (Anthropic, claude.dev blog)
 date: 2026-09-22
 source_url: https://claude.dev/blog/getting-the-most-out-of-opus-5-5/
 source_path: raw/anthropic-getting-most-out-of-opus-5-5.md
 models: [claude-opus-5-5]
 as_of: 2026-10-12
+status: legacy
+superseded_by: [anthropic-getting-most-out-of-opus-5-6, anthropic-prompting-claude-opus-5-6]
 tags: [model-specific, anthropic, opus-5-5, claude-code, long-running-agents, prompting, safeguards]
 ---
 
 # Anthropic: Getting the Most Out of Opus 5.5 in Claude and Claude Code
+
+> **Legacy (checked 2026-12-22).** Anthropic's models overview lists Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 as current; Claude Opus 5.5 appears only in the "All models" table. The claims below stay true of the legacy model; for the current model, see [[anthropic-getting-most-out-of-opus-5-6]].
 
 > A user-facing playbook for Claude Opus 5.5 in the Claude apps and [[claude-code]].
 > It covers how to ask, how to steer long runs, how to check results, and what

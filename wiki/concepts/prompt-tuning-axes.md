@@ -2,7 +2,7 @@
 title: Prompt Tuning Axes
 type: concept
 created: 2026-08-06
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [prompting, migration, model-specific, checklist]
 ---
 
@@ -207,6 +207,15 @@ prompt text. (see [[anthropic-prompting-claude-opus-5-5]])
 - **The direction of a fix.** An instruction that pushed a behavior one way on the
   previous model can be the cause of the opposite failure on the next (see the
   reversals below).
+- **Direction of over- and under-doing.** Three behaviors reversed within one
+  minor version of the same model line: how much the model explores, whether it
+  stops too early or asks too often, and whether progress notes arrive as text.
+  Look for the behavior before you carry a fix over. (see
+  [[anthropic-prompting-claude-opus-5-6]],
+  [[anthropic-prompting-claude-sonnet-5-6]])
+- **Default settings.** A new version can change the default reasoning setting,
+  so a request that sets none changes behavior with no error. Set it
+  explicitly. (see [[anthropic-prompting-claude-sonnet-5-6]])
 
 ## How to migrate
 
@@ -231,6 +240,16 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
   absolute rules, visible budgets, and lines that exist only to correct an older
   model. Then add one fix at a time and measure its token cost as well as its
   effect. (see [[anthropic-prompting-claude-fable-5-2]])
+- The December 2026 guides from both vendors share one method: run the existing
+  prompt first, add or remove one thing at a time, and compare on the same
+  tasks. Each added prompt is a trade, so measure its side effect as well as
+  its benefit. (see [[anthropic-prompting-claude-opus-5-6]],
+  [[openai-prompting-gpt-6-3-astra]])
+- Re-test every effort level when a new model lands. Three companies report
+  that a newer model at lower effort matched or beat an older one at higher
+  effort. (see [[anthropic-how-teams-evaluate-new-models]])
+- Reasoning depth can also be set as a deadline instead of an effort level.
+  (see [[openai-persistent-reasoning]])
 
 ## Related concepts
 
@@ -268,6 +287,11 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
 - [[claude-customer-n8n]]
 - [[anthropic-prompting-claude-fable-5-2]]
 - [[openai-prompting-gpt-6-2]]
+- [[anthropic-prompting-claude-opus-5-6]]
+- [[anthropic-prompting-claude-sonnet-5-6]]
+- [[openai-prompting-gpt-6-3-astra]]
+- [[anthropic-how-teams-evaluate-new-models]]
+- [[openai-persistent-reasoning]]
 
 ## Contradictions / open questions
 

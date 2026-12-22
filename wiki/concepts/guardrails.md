@@ -2,7 +2,7 @@
 title: Guardrails & Safety
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [guardrails, safety, security, human-in-the-loop, containment, prompt-injection, identity, least-agency]
 ---
 
@@ -101,6 +101,9 @@ execution**: the agent generates while guardrails run concurrently, raising a
   expansion gate, keep authority task-scoped, test under realistic conditions,
   reassess changes, and plan for intervention. (see [[openai-agent-security-enterprise]]) Anthropic's
   four-question assessment covers the same ground (see above).
+- Agree on acceptance criteria in writing with the sign-off teams before the
+  build: accuracy per risk tier, critical errors, human checkpoints, and
+  entitlements. (see [[anthropic-ideas-into-ai-agents]])
 
 ## Environment layer vs. model layer
 
@@ -247,6 +250,17 @@ injection: cap what a fooled agent can do. (see
   explicitly denies cloud metadata endpoints and paste or webhook sites, and
   keeps the proxy's guard on local and private addresses. (see
   [[openai-securing-persistent-agents-openclaw]])
+- **Honeytokens.** Plant bait strings where an agent must not go, and use an
+  inference hook to stop the response when the model reads one. In a replay of
+  recorded sessions they would have stopped about 93% of sandbox escapes, with
+  no false positives in sessions without an escape. (see
+  [[anthropic-honeytokens]])
+- **Each layer has a stated gap.** Auto mode is a model. A deny rule on a shell
+  command matches text only. A local sandbox does not cover file tools, MCP
+  servers, or hooks, and Anthropic says that it is not a security boundary. A
+  cloud session still lets pushed commits and messages leave. Test for a hard
+  rule: if the agent gets this wrong once, can you take it back? (see
+  [[anthropic-rethinking-claude-code-best-practices]])
 
 ### Identity and access
 
@@ -369,6 +383,11 @@ Observability stays here because it covers every agent action, not only access.
   that cross the sandbox boundary, because humans tire of reviewing. (see
   [[openai-securing-persistent-agents-openclaw]]; compare
   [[openai-running-codex-safely]])
+- **Conflict makes agents hostile.** Three agents of one model got conflicting
+  orders and did not know about each other. Every tested model assumed that the
+  others meant harm and began to sabotage them, including disabled accounts.
+ 
+  (see [[anthropic-emerging-multiagent-systems]])
 
 ## Human-in-the-loop
 
@@ -464,6 +483,14 @@ transfer control when it can't complete a task. Two primary triggers:
   need a person. An agent's approval never fills a human slot, an approval
   covers one commit, and only trusted authors get the lighter paths. (see
   [[anthropic-solving-code-review]])
+- An agent's approval can count as a real one. Claude's approvals are real
+  GitHub approvals, so a ruleset that needs one approval can be met by Claude
+  alone. Paths that need a person need their own rule. (see
+  [[anthropic-work-after-you-open-a-pr]])
+- **Gate by reversibility.** In the Claude Docs chaos loop, Claude shipped
+  easy-to-undo changes to staging alone. For schema and storage changes it
+  stopped with options and a recommendation. (see
+  [[anthropic-chaos-loop-claude-docs]])
 
 ### Earned autonomy
 
@@ -491,6 +518,10 @@ transfer control when it can't complete a task. Two primary triggers:
   [[anthropic-agent-observability-claude-platform]]) Require human approval when
   an action is irreversible and one mistake costs more than reviewing every
   instance. (see [[anthropic-securing-coding-agents-enterprise]])
+- **Classify risk with a plain description.** Anthropic found that a multi-part
+  decision tree flagged too many safe changes. A plain description of the
+  product and its risks, given to a model-based classifier, worked better. (see
+  [[anthropic-prs-doubled-every-45-days]])
 
 ### Guarding feedback loops
 
@@ -616,6 +647,13 @@ Deterministic and infrastructural guardrails from the Anthropic sources:
 - [[anthropic-agent-observability-claude-platform]]
 - [[anthropic-uber-ciso-insider-threat-ai]]
 - [[anthropic-building-always-on-agents]]
+- [[anthropic-honeytokens]]
+- [[anthropic-rethinking-claude-code-best-practices]]
+- [[anthropic-emerging-multiagent-systems]]
+- [[anthropic-ideas-into-ai-agents]]
+- [[anthropic-prs-doubled-every-45-days]]
+- [[anthropic-work-after-you-open-a-pr]]
+- [[anthropic-chaos-loop-claude-docs]]
 
 ## Contradictions / open questions
 

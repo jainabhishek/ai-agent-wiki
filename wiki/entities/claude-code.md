@@ -3,7 +3,7 @@ title: Claude Code
 type: entity
 subtype: product
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [anthropic, claude-code, agents, tooling]
 ---
 
@@ -140,6 +140,10 @@ the subject of several ingested sources on agent best practices:
   auto mode is the default for interactive sessions on every plan; `claude -p`,
   the Agent SDK, and the HIPAA configuration stay manual. (see
   [[anthropic-securing-coding-agents-enterprise]])
+- **Layer gaps (Dec 2026).** Auto mode asks the user after 3 blocks in a row or
+  20 in total. A specific old allow rule skips the classifier: `Bash(git push
+  *)` also allows `--force`. Cloud Project threads do not load the repo's deny
+  rules or hooks. (see [[anthropic-rethinking-claude-code-best-practices]])
 
 ### Cloud sessions
 - One task = one disposable VM = one branch (about 4 vCPU, 16 GB RAM, 30 GB
@@ -187,6 +191,9 @@ the subject of several ingested sources on agent best practices:
   `/code-review` nor `/verify`; it has off, observe, and enforce modes. (see
   [[anthropic-solving-code-review]],
   [[anthropic-claude-code-team-verification]])
+- `/ship` opens a PR, reviews it, and watches it for up to seven days. A Bash
+  `PreToolUse` or `PermissionRequest` hook in the repo settings prevents the
+  watch. (see [[anthropic-work-after-you-open-a-pr]])
 
 ### Sessions and cost
 - Each finished turn offers five options: continue, rewind (Esc Esc or
@@ -247,6 +254,9 @@ the subject of several ingested sources on agent best practices:
 - In current Claude Code, the Explore subagent runs on the session's model,
   capped at Opus on the API. (see
   [[anthropic-which-claude-model-to-build-with]])
+- Steering advice for the current Opus model, such as a `CLAUDE.md` text that
+  caps test runs, is on [[anthropic-getting-most-out-of-opus-5-6]]. The alias
+  notes above date from the 5.5 models.
 
 ### Team norms and reported use
 - Anthropic's Claude Code engineering director reports that every commit on
@@ -322,6 +332,9 @@ the subject of several ingested sources on agent best practices:
 - [[anthropic-which-claude-model-to-build-with]]
 - [[anthropic-eng-components-of-agent-memory]]
 - [[anthropic-securing-coding-agents-enterprise]]
+- [[anthropic-rethinking-claude-code-best-practices]]
+- [[anthropic-work-after-you-open-a-pr]]
+- [[anthropic-getting-most-out-of-opus-5-6]]
 
 ## Contradictions / open questions
 

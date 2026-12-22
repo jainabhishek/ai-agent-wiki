@@ -2,17 +2,21 @@
 title: "Anthropic: Prompting Claude Sonnet 5.5"
 type: source
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-22
 author: Anthropic
 date: accessed 2026-10-12
 source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
 source_path: raw/anthropic-prompting-claude-sonnet-5-5.md
 models: [claude-sonnet-5-5]
 as_of: 2026-10-12
+status: legacy
+superseded_by: [anthropic-prompting-claude-sonnet-5-6]
 tags: [prompting, model-specific, anthropic, sonnet-5-5, harness, structured-output]
 ---
 
 # Anthropic: Prompting Claude Sonnet 5.5
+
+> **Legacy (checked 2026-12-22).** Anthropic's models overview lists Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 as current; Claude Sonnet 5.5 appears only in the "All models" table. The claims below stay true of the legacy model; for the current model, see [[anthropic-prompting-claude-sonnet-5-6]].
 
 > Anthropic's model-specific prompting page for Claude Sonnet 5.5 — effort,
 > initiative and scope, the `between_tools` thinking mode, JSON output on reasoning

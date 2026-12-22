@@ -2,7 +2,7 @@
 title: "Anthropic: Building agents — when to fold subagents into your main agent loop"
 type: source
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 author: Diane Sarkis (Anthropic)
 date: 2026-10-22
 source_url: https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
@@ -13,6 +13,8 @@ tags: [orchestration, subagents, single-agent, skills, tool-search, evals, migra
 ---
 
 # Anthropic: Building agents — when to fold subagents into your main agent loop
+
+> **Model note (checked 2026-12-22).** The models that this post names are no longer in Anthropic's current lineup; Claude Opus 5.6 replaced Opus 5.5 ([[anthropic-prompting-claude-opus-5-6]]). The architecture advice does not depend on the model version, but the measured figures do.
 
 > **Note (checked 2026-11-24).** Claude Fable 5.1, one of the two models in `models:`, is now legacy; the current Fable model is Claude Fable 5.2 (see [[anthropic-prompting-claude-fable-5-2]]). Opus 5.5 is still current.
 

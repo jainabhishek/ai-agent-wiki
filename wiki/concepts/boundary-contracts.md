@@ -2,7 +2,7 @@
 title: Boundary Contracts
 type: concept
 created: 2026-07-17
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [implementation, testing, integration, boundaries, process, evals]
 ---
 
@@ -122,6 +122,11 @@ Definition of done for boundary work must include a check the implementer
 Run this *before* merge. The Robinhood incident's acceptance run was exactly the
 right check — the only failure was that it ran *after* the branch landed. Same
 work, moved earlier, and the bug never ships.
+
+- Anthropic measured this gap at scale: a Rust port passed about 98% of its
+  ported tests while about a quarter of production inputs matched. Tests that
+  were ported with the code shared its assumptions, so the team compared both
+  systems on real traffic. (see [[anthropic-eng-migrating-api-to-rust]])
 
 ### 3. Fail loud — prevent masquerade, not bugs
 
@@ -244,6 +249,7 @@ the rule above that it supports.
 - [[openai-codex-code-review-rules]]
 - [[anthropic-eng-building-strong-safety-evaluations]]
 - [[openai-failover-across-model-providers]]
+- [[anthropic-eng-migrating-api-to-rust]]
 
 ## Contradictions / open questions
 

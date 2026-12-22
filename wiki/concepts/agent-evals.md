@@ -2,7 +2,7 @@
 title: Agent Evals
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [evals, measurement, agents, best-practices, verification]
 ---
 
@@ -183,6 +183,18 @@ screenshots, LLM-as-judge) are ordered by robustness on [[agent-verification]].
   the score rises. Noise is measured from how authors respond to each comment
   and from runs on PRs known to be clean. (see
   [[anthropic-solving-code-review]])
+- Rogo reports a benchmark of 928 open-ended finance tasks with 15,656
+  criteria, written by 52 professionals and audited by 12 senior reviewers. It
+  scores the derivation, not only the answer. (see
+  [[anthropic-how-teams-evaluate-new-models]])
+- Anthropic's deployed engineers build the golden dataset from snapshots of the
+  systems that the agent reads, then run the agent in production shadow mode,
+  where experts grade it and the current process on one rubric. (see
+  [[anthropic-ideas-into-ai-agents]])
+- Build a code-reviewer eval from outcomes (incidents, reverts, failed
+  canaries), not from review comments, which are subjective and incomplete.
+  Anthropic's reviewer caught close to 80% of the real incidents in such a set.
+  (see [[anthropic-prs-doubled-every-45-days]])
 
 ## What to measure
 
@@ -206,6 +218,10 @@ screenshots, LLM-as-judge) are ordered by robustness on [[agent-verification]].
   exceptions stay quiet), retention (ordinary bugs are still caught), and
   actionability (each finding names guidance, location, and priority). (see
   [[openai-codex-code-review-rules]])
+- Measure consistency when customers run one task over many documents (Box).
+  Count misses and false alarms together, because either count alone rewards a
+  noisy or a silent model (Deloitte). (see
+  [[anthropic-how-teams-evaluate-new-models]])
 
 ### Grading: trace, outcome, and stage
 
@@ -561,6 +577,9 @@ because the eval rewards OCR). Mitigations:
 - [[anthropic-claude-code-team-verification]]
 - [[openai-failover-across-model-providers]]
 - [[anthropic-agent-observability-claude-platform]]
+- [[anthropic-how-teams-evaluate-new-models]]
+- [[anthropic-ideas-into-ai-agents]]
+- [[anthropic-prs-doubled-every-45-days]]
 
 ## Contradictions / open questions
 

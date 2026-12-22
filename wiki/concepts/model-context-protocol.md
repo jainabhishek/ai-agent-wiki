@@ -2,7 +2,7 @@
 title: Model Context Protocol (MCP)
 type: concept
 created: 2026-10-12
-updated: 2026-10-13
+updated: 2026-12-22
 tags: [mcp, tools, context-engineering, security, connectivity]
 ---
 
@@ -102,6 +102,14 @@ MCP runs in both directions, and an agent can itself be a tool:
 The sources address three problems that grow with the number of MCP servers:
 context cost, data flow, and the security boundary.
 
+- **Servers can ship more than tools.** An MCP server can publish skills next
+  to its tools, run slow work as Tasks while the agent continues, and ask the
+  user a question mid-call (Elicitation). Skills load only when needed and
+  update with the server. (see [[anthropic-skills-over-mcp]])
+- **WebMCP can front an agent.** OpenAI's example site exposes one tool,
+  `message_agent`, and the site's own agent chooses its internal tools. (see
+  [[openai-webmcp-with-dots]])
+
 ## Context cost: do not load every tool up front
 
 - **Deferred loading and tool search.** Loading every tool definition from
@@ -179,6 +187,10 @@ running a secure sandbox for agent-written code. (see
   update that adds a write action or destination as security-relevant and gate
   it until reviewed; test capabilities in combination (a sensitive read plus an
   external send is a disclosure path). (see [[openai-agent-security-enterprise]])
+- **An MCP gateway** puts one authenticated endpoint in front of all servers.
+  It checks identity, authorizes each tool, and logs each call. It can route to
+  a frozen copy or to production by credential, so the agent does not change
+  between eval and production. (see [[anthropic-agent-build-infrastructure]])
 
 ## Alternatives to an MCP server
 
@@ -240,6 +252,9 @@ reach. (see [[tool-design]], [[context-engineering]], [[guardrails]])
 - [[openai-running-codex-safely]]
 - [[openai-why-we-built-responses-api]]
 - [[openai-agent-security-enterprise]]
+- [[anthropic-skills-over-mcp]]
+- [[openai-webmcp-with-dots]]
+- [[anthropic-agent-build-infrastructure]]
 
 ## Contradictions / open questions
 

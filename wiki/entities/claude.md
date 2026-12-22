@@ -3,14 +3,14 @@ title: Claude
 type: entity
 subtype: product
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [anthropic, model, llm]
 ---
 
 # Claude
 
-> Anthropic's family of large language models (current as of 2026-11-24: Fable
-> 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) — the reasoning engine that the agent
+> Anthropic's family of large language models (current as of 2026-12-22: Fable
+> 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5) — the reasoning engine that the agent
 > harnesses and surfaces in this wiki are built around.
 
 ## Overview
@@ -50,7 +50,8 @@ the model has outgrown (see [[harnessing-claudes-intelligence]],
   Claude Code the `default` model stays Opus 5.5. (see
   [[anthropic-building-with-sonnet-5-5]],
   [[anthropic-prompting-claude-sonnet-5-5]])
-- **Model lineup (as of 2026-11-24).** Current models: Claude Fable 5.2
+- **Model lineup (as of 2026-11-24; superseded by the 2026-12-22 entry
+  below).** Models then current: Claude Fable 5.2
   (`claude-fable-5-2`; the page metadata also names Claude Mythos 5.2, available
   only through verification programs), Claude Opus 5.5 (`claude-opus-5-5`),
   Claude Sonnet 5.5 (`claude-sonnet-5-5`), and Claude Haiku 5.5
@@ -63,6 +64,22 @@ the model has outgrown (see [[harnessing-claudes-intelligence]],
   5.5 at its default effort, move down to Sonnet or Haiku, and move up to Fable
   5.2 for the hardest technical work, long unattended runs, and leading many
   subagents. (see [[anthropic-which-claude-model-to-build-with]])
+- **Model lineup (as of 2026-12-22).** Current models: Claude Fable 5.2
+  (`claude-fable-5-2`; also Claude Mythos 5.2, limited availability), Claude
+  Opus 5.6 (`claude-opus-5-6`), Claude Sonnet 5.6 (`claude-sonnet-5-6`), and
+  Claude Haiku 5.5 (`claude-haiku-5-5`). Opus 5.5 and Sonnet 5.5 moved to the
+  older-models table, and their pages are marked `status: legacy`. (see
+  [[anthropic-prompting-claude-opus-5-6]],
+  [[anthropic-prompting-claude-sonnet-5-6]])
+- **Where to start (Dec 2026).** Anthropic's models overview says to start with
+  Opus 5.6 for most workloads, and to move to Fable 5.2 for the hardest
+  reasoning and long agentic runs. Fable 5.2 stays the suggested lead for large
+  agent teams. (see [[anthropic-prompting-claude-opus-5-6]],
+  [[anthropic-getting-most-out-of-opus-5-6]])
+- **Reasoning does not move freely between models.** Opus 5.6 thinking blocks
+  do not carry over to any other model. Sonnet 5.6 blocks carry over only to
+  Opus 5.6. (see [[anthropic-prompting-claude-opus-5-6]],
+  [[anthropic-prompting-claude-sonnet-5-6]])
 
 ## Relationships
 
@@ -98,6 +115,9 @@ the model has outgrown (see [[harnessing-claudes-intelligence]],
 - [[anthropic-prompting-claude-fable-5-2]]
 - [[anthropic-which-claude-model-to-build-with]]
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
+- [[anthropic-prompting-claude-opus-5-6]]
+- [[anthropic-prompting-claude-sonnet-5-6]]
+- [[anthropic-getting-most-out-of-opus-5-6]]
 
 ## Contradictions / open questions
 

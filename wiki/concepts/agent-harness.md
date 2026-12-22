@@ -2,7 +2,7 @@
 title: Agent Harness
 type: concept
 created: 2026-06-21
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [harness, architecture, agents, sessions, best-practices, agent-loop]
 ---
 
@@ -127,6 +127,12 @@ The harness moves scores as much as the model does: on one fixed optimization
 task, the same model scored from 1790 down to 1363 cycles (lower is better)
 depending on the harness and the time budget. (see [[anthropic-eng-ai-resistant-evaluations]])
 
+- **Structure can cost more than it helps.** Anthropic's 2026-12 checklist
+  covers three families: patches for gaps that no longer exist, instructions on how
+  to solve a problem, and hidden or distorted resource signals. It recommends
+  an audit at each model change, and it keeps structure that enforces a real
+  boundary. (see [[anthropic-unhobbling-agent-harnesses]])
+
 ## Harness as a reusable runtime
 
 - **The agent loop is the reusable part; the product is separate.** OpenAI
@@ -245,6 +251,14 @@ depending on the harness and the time budget. (see [[anthropic-eng-ai-resistant-
   sandbox API with a permission profile. The model may ask for more access for
   one command; the harness grants or refuses it, by asking the user or by
   routing to auto-review. (see [[openai-inside-the-codex-sandbox]])
+- **The history before a reasoning block is now fixed.** On the newest models,
+  one vendor returns an error when an earlier message, tool list, or system
+  prompt changes; another vendor drops the stored reasoning. Append new
+  instructions, and never rewrite old ones. (see
+  [[anthropic-prompting-claude-opus-5-6]], [[openai-prompting-gpt-6-2]])
+- Run evals and production on the same runtime, with a pinned harness,
+  container, network policy, and resource limits. (see
+  [[anthropic-agent-build-infrastructure]])
 
 ## Concrete long-running patterns
 
@@ -304,6 +318,14 @@ From the case study in [[anthropic-eng-effective-harnesses-long-running-agents]]
   worker per inbox, timers that a scheduler polls, durable file memory,
   permissions, and an outbox. Each run is short; the cycle of runs is what makes
   the agent feel always on. (see [[anthropic-building-always-on-agents]])
+- **Chaos loop.** Claude broke and fixed a staging service in a loop before a
+  launch. It added missing telemetry in each iteration, and the capacity
+  estimate fell from more than 500 pods to about 50. The author reports roughly
+  $125,000 of inference at list price. (see
+  [[anthropic-chaos-loop-claude-docs]])
+- **Deadline instead of effort.** OpenAI's persistent reasoning gives a model a
+  tracked deadline of up to 24 hours. It suits tasks where the model can
+  evaluate its own progress. (see [[openai-persistent-reasoning]])
 
 ## Coordination-bearing harnesses
 
@@ -382,6 +404,12 @@ system, including downstream worker behavior. (see
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[anthropic-prompting-claude-fable-5-2]]
 - [[anthropic-building-always-on-agents]]
+- [[anthropic-unhobbling-agent-harnesses]]
+- [[anthropic-prompting-claude-opus-5-6]]
+- [[openai-prompting-gpt-6-2]]
+- [[anthropic-agent-build-infrastructure]]
+- [[anthropic-chaos-loop-claude-docs]]
+- [[openai-persistent-reasoning]]
 
 ## Contradictions / open questions
 

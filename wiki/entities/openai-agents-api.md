@@ -3,7 +3,7 @@ title: OpenAI Agents API
 type: entity
 subtype: product
 created: 2026-10-12
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [openai, api, agents, managed-agents, harness]
 ---
 
@@ -48,6 +48,13 @@ and let the developer choose where the sandbox runs. (see
   agent can request browser sign-in. (see [[openai-agents-api-guide]])
 - AWS Bedrock Managed Agents is built on the Agents API. (see
   [[openai-agents-api-guide]])
+- **Outcomes (public beta, 2026-12-14)** add a hosted evaluator loop.
+  `max_iterations` runs from 1 to 10 and counts the first check. The evaluator
+  reads the workspace but not the conversation. (see
+  [[openai-agents-api-outcomes]])
+- To move a saved agent off the `ultrafast` tier, change the tier in the same
+  request as the model, or the update fails. (see
+  [[openai-prompting-gpt-6-3-astra]])
 
 ### Responses API runtime features (the layer below)
 
@@ -97,6 +104,8 @@ API reuses these mechanisms.
 - [[openai-practical-guide-building-with-gpt-6]]
 - [[openai-time-awareness-async-input-agents]]
 - [[openai-failover-across-model-providers]]
+- [[openai-agents-api-outcomes]]
+- [[openai-prompting-gpt-6-3-astra]]
 
 ## Contradictions / open questions
 

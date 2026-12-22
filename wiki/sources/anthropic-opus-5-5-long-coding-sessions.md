@@ -2,17 +2,21 @@
 title: "Anthropic: Claude Opus 5.5 Is Built for Longer, Context-Heavy Coding Sessions"
 type: source
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-22
 author: Michael Segner (Anthropic)
 date: 2026-09-24
 source_url: https://claude.com/resources/articles/claude-opus-5-5-built-for-coding-sessions-that-use-more-context
 source_path: raw/anthropic-opus-5-5-long-coding-sessions.md
 models: [claude-opus-5-5]
 as_of: 2026-10-12
+status: legacy
+superseded_by: [anthropic-prompting-claude-opus-5-6, anthropic-getting-most-out-of-opus-5-6]
 tags: [model-specific, opus-5-5, claude-code, prompt-caching, token-cost, pricing, usage-trends]
 ---
 
 # Anthropic: Claude Opus 5.5 Is Built for Longer, Context-Heavy Coding Sessions
+
+> **Legacy (checked 2026-12-22).** Anthropic's models overview lists Claude Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5 as current; Claude Opus 5.5 appears only in the "All models" table. The claims below stay true of the legacy model; for the current model, see [[anthropic-prompting-claude-opus-5-6]].
 
 > An Anthropic post that links Claude Code usage trends (longer runs, more context
 > per request) to the pricing and harness changes behind Claude Opus 5.5's lower

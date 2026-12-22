@@ -2,7 +2,7 @@
 title: Agents vs. Workflows
 type: concept
 created: 2026-06-21
-updated: 2026-10-12
+updated: 2026-12-22
 tags: [agents, workflows, architecture]
 ---
 
@@ -37,6 +37,9 @@ Both guides converge: reach for an agent only when simpler approaches fall short
   **complex decision-making** (nuanced judgment/exceptions), **hard-to-maintain
   rules** (unwieldy rulesets), and **heavy reliance on unstructured data**. If a
   deterministic solution suffices, use it.
+- Judge each step of a process, not the whole. Anthropic's deployed engineers
+  report a common failure: an agent built for work that is fully deterministic
+  once the rules are written down. (see [[anthropic-ideas-into-ai-agents]])
 
 ## Migrations from fixed workflows to agent loops
 
@@ -146,6 +149,7 @@ common anti-pattern both guides warn against. See [[agent-design-principles]].
 - [[claude-customer-caylent]]
 - [[claude-customer-rocket-money]]
 - [[anthropic-building-multi-agent-systems]]
+- [[anthropic-ideas-into-ai-agents]]
 
 ## Contradictions / open questions
 

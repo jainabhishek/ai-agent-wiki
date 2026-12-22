@@ -2,7 +2,7 @@
 title: Human-Agent Teams
 type: concept
 created: 2026-10-13
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [orchestration, human-in-the-loop, teams, parallel-sessions, delegation, organizational-practice, feedback-loop]
 ---
 
@@ -62,6 +62,14 @@ them more costly. (see [[anthropic-building-effective-human-agent-teams]])
   keep the decisions on whether to build, risky code, pattern-setting
   architecture, reading the evidence, and ownership. Claude writes about 90% of
   Claude Code's code. (see [[anthropic-solving-code-review]])
+- By early November 2026, 96% of changes in Anthropic's Claude Code and Claude
+  app repos merged with one human or fewer, and about a third with no human
+  review, where policy allows. Reverts per 1,000 changes fell from 4.9 in June
+  to 1.6 in October. (see [[anthropic-prs-doubled-every-45-days]])
+- Split review into three jobs: a fresh agent finds problems, the working agent
+  fixes them, and rules written before the PR decide the merge. The author does
+  not choose the risk tier. (see
+  [[anthropic-rethinking-claude-code-best-practices]])
 
 ## Units of delegated work
 
@@ -211,6 +219,12 @@ already exist in the team's system of record.
   60 statements infeasible, and the team proved most of them. Encouragement at
   those moments, by a human or a script, helps. (see
   [[anthropic-scaling-multi-agent-teams-fable-5-2]])
+- Treat a question to the user as a slow tool call: the agent continues other
+  work, the result is the user's answer, and a timeout returns an explicit "no
+  answer". (see [[openai-async-tool-calling]])
+- For incidents, OpenAI's Codex workflow starts read-only, cites evidence for
+  each judgment, and needs a named approver for each action. (see
+  [[openai-production-monitoring-codex]])
 
 ## Earned autonomy per task type
 
@@ -291,6 +305,11 @@ on [[guardrails]] (Human-in-the-loop, Earned autonomy).
   much as on capability. (see [[anthropic-monday-agent-first-platform]]) ABC
   Legal reports that its main hurdle was teaching business users git, not AI.
   (see [[anthropic-abc-legal-managed-agents]])
+- Measure waiting time per stage, fix the longest wait with one team, and then
+  expand. (see [[anthropic-path-to-ai-native-sdlc]])
+- "Superfan" agents each watch the telemetry of one component in its own Slack
+  channel, and find issues that alerts miss. (see
+  [[anthropic-eng-redesigning-source-control]])
 
 ## Coaching agents: feedback into the agent
 
@@ -389,6 +408,12 @@ cite the details.
 - [[anthropic-scaling-multi-agent-teams-fable-5-2]]
 - [[anthropic-solving-code-review]]
 - [[anthropic-claude-code-team-verification]]
+- [[anthropic-prs-doubled-every-45-days]]
+- [[anthropic-rethinking-claude-code-best-practices]]
+- [[anthropic-path-to-ai-native-sdlc]]
+- [[anthropic-eng-redesigning-source-control]]
+- [[openai-async-tool-calling]]
+- [[openai-production-monitoring-codex]]
 
 ## Contradictions / open questions
 

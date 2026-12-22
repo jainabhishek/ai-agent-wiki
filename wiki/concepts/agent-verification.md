@@ -2,7 +2,7 @@
 title: Agent Verification
 type: concept
 created: 2026-10-13
-updated: 2026-11-24
+updated: 2026-12-22
 tags: [verification, agents, best-practices, testing, multi-agent]
 ---
 
@@ -29,6 +29,11 @@ but verification runs per task, inside the loop, and gates the result.
   costs more than writing. (see [[anthropic-ai-code-modernization]]) Spotify
   reports that Boris Cherny calls under-investing in the verification loop a
   common mistake. (see [[claude-customer-spotify-boris-office-hours]])
+- **Ported tests share the port's blind spots.** Anthropic's Rust API passed
+  about 98% of its tests while only about a quarter of production inputs
+  matched. An audit found more than 100 weakened assertions in the ported
+  tests. The live Python system, fed with shadow traffic, became the verifier.
+  (see [[anthropic-eng-migrating-api-to-rust]])
 
 ## Give the agent a command that proves done
 
@@ -146,6 +151,11 @@ but verification runs per task, inside the loop, and gates the result.
   The fixes were a 3-round cap, re-review of the new diff only, flagging the
   whole bug class at once, and no repeated findings. One-round passes went from
   65% to 78% of PRs. (see [[anthropic-solving-code-review]])
+- **Hosted evaluators.** Claude Managed Agents and OpenAI's Agents API both
+  offer a separate grader that sends the agent back to revise. OpenAI's
+  evaluator can read the workspace but not the conversation, so put the facts
+  to check in the criteria. A failed or interrupted evaluation gives no
+  verdict; do not read it as a pass. (see [[openai-agents-api-outcomes]])
 
 ### Running the verification layer as a system
 
@@ -161,6 +171,15 @@ but verification runs per task, inside the loop, and gates the result.
 - Measure recall separately for raw findings, findings after verification, and
   the final review, so you can see where found bugs are lost. (see
   [[anthropic-claude-code-team-verification]])
+- **Make the check unavoidable and uneditable.** Run it from a stop hook, run
+  the same script in CI, deny edits to the tests and the hook, and put them
+  under code-owner review. In Claude Code a stop hook must exit with 2 to send
+  the agent back; a plain failing test exits with 1 and lets it finish. (see
+  [[anthropic-rethinking-claude-code-best-practices]])
+- **Match the amount of checking to the risk.** A current model can check more
+  than a small change needs. Cap test runs for small changes, and allow full
+  checks for migrations. (see [[anthropic-getting-most-out-of-opus-5-6]],
+  [[anthropic-unhobbling-agent-harnesses]])
 
 ## Related concepts
 
@@ -204,6 +223,11 @@ but verification runs per task, inside the loop, and gates the result.
 - [[anthropic-claude-code-team-verification]]
 - [[anthropic-solving-code-review]]
 - [[openai-codex-security-review-sdlc]]
+- [[anthropic-eng-migrating-api-to-rust]]
+- [[openai-agents-api-outcomes]]
+- [[anthropic-rethinking-claude-code-best-practices]]
+- [[anthropic-getting-most-out-of-opus-5-6]]
+- [[anthropic-unhobbling-agent-harnesses]]
 
 ## Contradictions / open questions
 

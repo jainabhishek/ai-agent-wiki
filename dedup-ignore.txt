@@ -6,3 +6,5 @@
 anthropic-prompting-claude-opus-5-5 anthropic-prompting-claude-haiku-5-5  # different models
 openai-prompting-gpt-6-2 openai-prompting-gpt-6-astra  # different models
 anthropic-building-effective-agent-automations anthropic-building-effective-agents  # different posts
+openai-prompting-gpt-6-3-astra openai-prompting-gpt-6-2  # different models; human decided 2026-12-22
+anthropic-rethinking-claude-code-best-practices anthropic-eng-claude-code-best-practices  # different posts, Dec 2026 and Apr 2025; human decided 2026-12-22
