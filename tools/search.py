@@ -27,7 +27,7 @@ import re
 import sys
 from collections import Counter
 
-from wikilib import load, load_wiki, source_map, tokenize
+from wikilib import lines as split_lines, load, load_wiki, source_map, tokenize
 
 # BM25 parameters
 K1 = 1.5
@@ -78,7 +78,7 @@ def best_line(doc: dict, query: str, width: int = 160) -> tuple[int, str]:
     number matches the file on disk.
     """
     q_terms = set(tokenize(query))
-    lines = doc["text"].splitlines()
+    lines = split_lines(doc["text"])
     skip = len(doc["text"]) - len(doc["body"])  # characters of frontmatter
     start_line = doc["text"][:skip].count("\n")
     best_no, best_hits = start_line + 1, 0
@@ -170,6 +170,12 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0
     args = ap.parse_args(argv[1:])
+    if args.list and args.orphans:
+        ap.error("--list and --orphans cannot be used together")
+    if (args.list or args.orphans) and args.query:
+        ap.error("--list and --orphans take no query")
+    if args.orphans and args.scope != "all":
+        ap.error("--orphans checks wiki pages only; it takes no --scope")
     if args.list:
         return cmd_list(args.scope)
     if args.orphans:

@@ -50,6 +50,10 @@ back-reference sweep.
 - Every page starts with **YAML frontmatter** (see `templates/`). At minimum:
   `title`, `type`, `created`, `updated`, `tags`. Source pages also carry
   `source_url`/`source_path` and `author`/`date`.
+- **Every source page names its raw file** in `source_path: raw/<file>`. If no
+  capture exists in `raw/` (for example, the source could not be fetched), set
+  `source_path: external` and keep `source_url`. Claims from an `external` page
+  cannot be confirmed in `raw/`: Query step 3 says so in the answer.
 - **Wikilinks**: link with Obsidian-style double-bracket links using the target
   page slug, with no `.md` and no path. Cross-reference aggressively — a fact
   about an entity that appears in a source should link both ways.
@@ -107,6 +111,8 @@ Rules for these pages:
    `python3 tools/dedup.py check <slug> --title "<title>"`, and for a source
    page add `--url <source_url> --path raw/<file>`. The tool compares the slug,
    the title, and the source with every existing page, near matches included.
+   It normalizes URLs (scheme, `www.`, trailing `/`, `#fragment`, `utm_*`)
+   and paths. Exit 2 means a usage error, such as a `--path` outside `raw/`.
    - Exit 0: no candidates. Create the page.
    - Exit 1: candidates found. Do not create the page. Show the human each
      proposed merge and wait. The tool never merges, and neither do you
@@ -156,8 +162,9 @@ exact facts come from the raw source.
      `[[source-slug]] (raw/source-slug.md:42)`.
    - If the raw source disagrees with the wiki page, the raw source wins. Answer
      from the raw source, fix the wiki page, and record the fix in `log.md`.
-   - If no raw source supports the claim, say so in the answer. Do not present
-     it as a sourced fact.
+   - If no raw source supports the claim, or the source page has
+     `source_path: external`, say so in the answer. Do not present the claim as
+     a fact confirmed in `raw/`.
 4. Run `python3 tools/search.py "<query>" --scope raw` once more for detail
    that no wiki page summarizes. A strong raw match with no matching wiki
    page is a gap: mention it, and offer to update the wiki.
@@ -182,8 +189,9 @@ problems it found, so "0 found" means "checked and found none". The checks:
 | `orphans` | pages with no inbound wikilink from another page |
 | `not-in-index` | pages that `index.md` does not link to |
 | `no-citation` | non-source pages that link to no source page |
-| `source-file` | source pages whose `source_path` is missing from `raw/` |
+| `source-file` | source pages with no `source_path`, or one missing from `raw/`; counts `external` pages |
 | `uncited-raw` | raw files that no source page names in `source_path` |
+| `unsearchable-raw` | raw files that `tools/search.py` cannot read (not `.md` or `.txt`); add a text capture |
 | `model-scope` | `models:` with no `as_of:`; `status: legacy` with no `superseded_by:` |
 | `duplicates` | possible duplicate pages, from `tools/dedup.py --all` |
 
@@ -233,6 +241,10 @@ another wiki with the same layout can copy `tools/` unchanged.
   human must decide. Pairs judged distinct go in `dedup-ignore.txt`.
 - **`tools/lint.py`** — the mechanical lint checks, with counts for each.
   Exit 1 if any check found a problem.
+
+Every tool exits 2 if `raw/`, `wiki/`, or `index.md` is missing, so a wrong
+folder never reports "0 found". Line numbers count `\n` only, so they match
+`sed -n Np` and the editor.
 - **`tools/sync_agents.py`** — regenerates `AGENTS.md` from this file.
   `--check` exits 1 if `AGENTS.md` is stale.
 - **`tools/wikilib.py`** — shared loaders for the tools above; not run directly.

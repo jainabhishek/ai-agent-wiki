@@ -3,16 +3,23 @@
 `search.py`, `dedup.py`, and `lint.py` import this module. It knows the
 repository layout from `CLAUDE.md` and nothing about the wiki's subject:
 
-    raw/     immutable source documents (.md, .txt); raw/assets/ is skipped
-    wiki/    LLM-written pages with YAML frontmatter and [[wikilinks]]
-    index.md the catalog
+    raw/              immutable source documents; raw/assets/ is skipped
+    wiki/             LLM-written pages with YAML frontmatter and [[wikilinks]]
+    index.md          the catalog
+    dedup-ignore.txt  optional; page pairs a human judged "not duplicates"
 
 Every path is resolved from this file's location, so a copy of `tools/` works
-in any wiki that uses the same layout.
+in any wiki that uses the same layout. A missing `raw/`, `wiki/`, or
+`index.md` is an error (exit 2), never an empty result.
+
+Line numbers: the tools split text on "\\n" only. Python's `splitlines()` also
+splits on characters such as U+2028, which would make a `path:line` citation
+disagree with the file on disk.
 """
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,39 +29,81 @@ INDEX_FILE = ROOT / "index.md"
 
 # Raw files with these suffixes are text the tools can read and search.
 RAW_TEXT_SUFFIXES = {".md", ".txt"}
-# Raw subfolders that hold binary attachments, not sources.
+# Raw subfolders that hold attachments for other sources, not sources.
 RAW_SKIP_DIRS = {"assets"}
 
 WORD_RE = re.compile(r"[a-z0-9]+")
-# [[slug]], [[slug|alias]], [[slug#section]] -> slug
+# [[slug]], [[slug|alias]], [[slug\|alias]] (in tables), [[slug#section]] -> slug
 WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)")
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 FENCED_CODE_RE = re.compile(r"^(```|~~~).*?^\1", re.DOTALL | re.MULTILINE)
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+KEY_RE = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
+LIST_ITEM_RE = re.compile(r"^\s+-\s+(.*)$")
+
+
+def require(*paths: Path) -> None:
+    """Exit 2 with a message if a path the layout needs does not exist."""
+    missing = [p for p in paths if not p.exists()]
+    if missing:
+        names = ", ".join(p.relative_to(ROOT).as_posix() for p in missing)
+        print(f"error: {names} not found under {ROOT}. "
+              "These tools expect the raw/, wiki/, index.md layout.", file=sys.stderr)
+        raise SystemExit(2)
 
 
 def tokenize(text: str) -> list[str]:
     return WORD_RE.findall(text.lower())
 
 
-def parse_frontmatter(text: str) -> dict[str, str]:
-    """Return top-level `key: value` pairs as raw strings.
+def lines(text: str) -> list[str]:
+    """Split on "\\n" only, so line numbers match `sed -n Np` and editors."""
+    return text.split("\n")
 
-    This is not a YAML parser. It reads the flat keys that the templates use
-    (title, type, source_path, ...) and keeps list values as their literal
-    text, for example "[a, b]".
+
+def _scalar(value: str) -> str:
+    """Strip quotes, or a trailing ` # comment` from an unquoted value."""
+    value = value.strip()
+    if value and value[0] in "\"'" and value[0] in value[1:]:
+        return value[1 : value.index(value[0], 1)]
+    return value.split(" #", 1)[0].strip()
+
+
+def parse_frontmatter(text: str) -> dict[str, str]:
+    """Return top-level frontmatter keys as strings.
+
+    This is not a full YAML parser. It reads flat `key: value` lines, and a
+    block list (`key:` then indented `- item` lines) becomes "[item, item]".
+    Quotes and trailing ` # comments` are removed.
     """
     m = FRONTMATTER_RE.match(text)
     if not m:
         return {}
     fields: dict[str, str] = {}
-    for line in m.group(1).splitlines():
-        if not line or line[0] in " \t#-":
+    key = None
+    items: list[str] = []
+    for line in m.group(1).split("\n"):
+        item = LIST_ITEM_RE.match(line)
+        if key is not None and item:
+            items.append(_scalar(item.group(1)))
             continue
-        key, sep, value = line.partition(":")
-        if sep:
-            fields[key.strip()] = value.strip().strip("\"'")
+        if key is not None and items:
+            fields[key] = "[" + ", ".join(items) + "]"
+        key, items = None, []
+        km = KEY_RE.match(line)
+        if not km:
+            continue
+        value = _scalar(km.group(2))
+        fields[km.group(1)] = value
+        if not value:
+            key = km.group(1)  # may be followed by a block list
+    if key is not None and items:
+        fields[key] = "[" + ", ".join(items) + "]"
     return fields
+
+
+def is_empty(value: str) -> bool:
+    return value.strip() in ("", "[]", "''", '""', "null", "~")
 
 
 def strip_code(text: str) -> str:
@@ -63,12 +112,17 @@ def strip_code(text: str) -> str:
 
 
 def extract_links(text: str) -> list[str]:
-    """Return wikilink targets in order, lowercased, code excluded."""
-    return [m.strip().lower() for m in WIKILINK_RE.findall(strip_code(text))]
+    """Return wikilink targets in order, lowercased, code excluded.
+
+    The `#section` part is dropped, so a link to a missing section of an
+    existing page counts as a good link.
+    """
+    return [m.strip().rstrip("\\").strip().lower()
+            for m in WIKILINK_RE.findall(strip_code(text))]
 
 
 def first_heading(text: str) -> str | None:
-    for line in text.splitlines():
+    for line in lines(text):
         if line.startswith("# "):
             return line[2:].strip()
     return None
@@ -93,25 +147,38 @@ def _doc(path: Path, scope: str, text: str) -> dict:
 
 
 def load_wiki() -> list[dict]:
-    if not WIKI_DIR.exists():
-        return []
+    require(WIKI_DIR)
     return [
         _doc(p, "wiki", p.read_text(encoding="utf-8", errors="replace"))
         for p in sorted(WIKI_DIR.rglob("*.md"))
     ]
 
 
-def load_raw() -> list[dict]:
-    if not RAW_DIR.exists():
-        return []
-    docs = []
+def raw_files() -> list[Path]:
+    """Every source file in raw/: dotfiles and raw/assets/ are skipped."""
+    require(RAW_DIR)
+    out = []
     for p in sorted(RAW_DIR.rglob("*")):
-        if not p.is_file() or p.suffix.lower() not in RAW_TEXT_SUFFIXES:
+        parts = p.relative_to(RAW_DIR).parts
+        if not p.is_file() or any(x.startswith(".") for x in parts):
             continue
-        if RAW_SKIP_DIRS & set(p.relative_to(RAW_DIR).parts[:-1]):
+        if RAW_SKIP_DIRS & set(parts[:-1]):
             continue
-        docs.append(_doc(p, "raw", p.read_text(encoding="utf-8", errors="replace")))
-    return docs
+        out.append(p)
+    return out
+
+
+def unreadable_raw() -> list[Path]:
+    """Raw source files that the tools cannot search (not .md or .txt)."""
+    return [p for p in raw_files() if p.suffix.lower() not in RAW_TEXT_SUFFIXES]
+
+
+def load_raw() -> list[dict]:
+    return [
+        _doc(p, "raw", p.read_text(encoding="utf-8", errors="replace"))
+        for p in raw_files()
+        if p.suffix.lower() in RAW_TEXT_SUFFIXES
+    ]
 
 
 def load(scope: str = "all") -> list[dict]:

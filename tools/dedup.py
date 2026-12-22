@@ -20,15 +20,25 @@ What counts as a candidate:
     near-title    title similarity >= TITLE_RATIO  (difflib ratio)
     shared-words  word overlap (Jaccard, stopwords removed) >= JACCARD
 
-Pairs whose slugs differ only in numbers (for example a model version or an
-identifier such as `x-5` and `x-5-5`) count as distinct versions and are not
-near matches. Exact slug, title, and source matches still apply to them.
+Source URLs are compared after normalization: scheme, `www.`, letter case of
+the host, trailing `/`, `#fragment`, and `utm_*` query parameters are ignored.
+Source paths are compared relative to the repository root.
+
+Pairs whose slugs both contain numbers and differ only in those numbers (for
+example the model versions `x-5` and `x-5-5`, or two identifiers) count as
+distinct versions, and the near-match tests skip them. Exact slug, title, and
+source matches still apply. The output counts the pairs that were skipped.
+A pair such as `x` and `x-2` is still compared, because only one slug has a
+number.
 
 Pairs a human has already judged "not duplicates" go in `dedup-ignore.txt` at
 the repository root, one pair per line: `slug-a slug-b  # reason`.
 
+Matching is a heuristic. "No candidates" does not prove that no duplicate
+exists; read index.md as well.
+
 Exit status: 0 = no candidates, 1 = candidates found (a human must decide),
-2 = usage error.
+2 = usage error or missing layout.
 """
 from __future__ import annotations
 
@@ -37,8 +47,10 @@ import itertools
 import re
 import sys
 from difflib import SequenceMatcher
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from wikilib import ROOT, load_wiki, tokenize
+from wikilib import RAW_DIR, ROOT, load_wiki, require, tokenize
 
 SLUG_RATIO = 0.90
 TITLE_RATIO = 0.90
@@ -56,14 +68,47 @@ def norm_title(title: str) -> str:
     return " ".join(tokenize(title))
 
 
+def fold(word: str) -> str:
+    """Fold a simple English plural, so "agents" matches "agent"."""
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
 def words(slug: str, title: str) -> set[str]:
-    return {w for w in tokenize(slug.replace("-", " ") + " " + title) if w not in STOPWORDS}
+    return {fold(w) for w in tokenize(slug.replace("-", " ") + " " + title)
+            if w not in STOPWORDS}
+
+
+def norm_url(url: str) -> str:
+    if not url or url == "external":
+        return url
+    s = urlsplit(url.strip())
+    host = s.netloc.lower().removeprefix("www.")
+    query = urlencode([(k, v) for k, v in parse_qsl(s.query) if not k.startswith("utm_")])
+    return f"{host}{s.path.rstrip('/')}" + (f"?{query}" if query else "")
+
+
+def norm_path(path: str) -> str:
+    """Return the path relative to the root, e.g. "raw/x.md"."""
+    if not path or path == "external":
+        return path
+    p = Path(path)
+    p = (p if p.is_absolute() else ROOT / p).resolve()
+    try:
+        return p.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path
 
 
 def version_siblings(a: str, b: str) -> bool:
-    """True if the slugs differ, but only in numeric tokens."""
+    """True if both slugs have numeric tokens and differ only in those."""
     ta, tb = a.split("-"), b.split("-")
     if ta == tb:
+        return False
+    if not any(t.isdigit() for t in ta) or not any(t.isdigit() for t in tb):
         return False
     strip = lambda ts: [t for t in ts if not t.isdigit()]
     return strip(ta) == strip(tb)
@@ -84,10 +129,12 @@ def load_ignore() -> set[frozenset[str]]:
     return pairs
 
 
-def compare(a: dict, b: dict) -> list[str]:
+def compare(a: dict, b: dict) -> list[str] | None:
     """Return the reasons that page `a` and page `b` may be duplicates.
 
-    `a` and `b` are dicts with keys slug, title, url, path.
+    `a` and `b` are dicts with keys slug, title, url, path; url and path are
+    already normalized. Returns None when the pair is version siblings with
+    no exact match, so callers can count the skipped near-match tests.
     """
     reasons = []
     if a["slug"] == b["slug"]:
@@ -98,8 +145,10 @@ def compare(a: dict, b: dict) -> list[str]:
     ta, tb = norm_title(a["title"]), norm_title(b["title"])
     if ta and ta == tb:
         reasons.append("same-title")
-    if reasons or version_siblings(a["slug"], b["slug"]):
+    if reasons:
         return reasons
+    if version_siblings(a["slug"], b["slug"]):
+        return None
     r = SequenceMatcher(None, a["slug"], b["slug"]).ratio()
     if r >= SLUG_RATIO:
         reasons.append(f"near-slug ({r:.2f})")
@@ -118,21 +167,34 @@ def as_candidate(page: dict) -> dict:
     return {
         "slug": page["slug"],
         "title": page["title"],
-        "url": page["fm"].get("source_url", ""),
-        "path": page["fm"].get("source_path", ""),
+        "url": norm_url(page["fm"].get("source_url", "")),
+        "path": norm_path(page["fm"].get("source_path", "")),
         "rel": page["rel"],
         "created": page["fm"].get("created", ""),
     }
 
 
 def cmd_check(slug: str, title: str, url: str, path: str) -> int:
+    require(ROOT / "index.md")
     pages = [as_candidate(p) for p in load_wiki()]
-    new = {"slug": slug, "title": title or slug.replace("-", " "), "url": url, "path": path}
-    hits = [(p, compare(new, p)) for p in pages]
-    hits = [(p, r) for p, r in hits if r]
-    print(f"Checked proposed page `{slug}` against {len(pages)} wiki page(s).")
+    ignore = load_ignore()
+    new = {"slug": slug, "title": title or slug.replace("-", " "),
+           "url": norm_url(url), "path": norm_path(path)}
+    hits, judged, siblings = [], [], 0
+    for p in pages:
+        reasons = compare(new, p)
+        if reasons is None:
+            siblings += 1
+        elif reasons and frozenset((slug, p["slug"])) in ignore:
+            judged.append(p)
+        elif reasons:
+            hits.append((p, reasons))
+    print(f"Checked proposed page `{slug}` against {len(pages)} wiki page(s); "
+          f"{siblings} version sibling(s) skipped the near-match tests.")
+    for p in judged:
+        print(f"  already judged distinct in dedup-ignore.txt: [[{p['slug']}]]")
     if not hits:
-        print("0 possible duplicates. Safe to create the page.")
+        print("No candidates found. You may create the page.")
         return 0
     print(f"{len(hits)} possible duplicate(s). Do not create the page until the human decides:\n")
     for p, reasons in hits:
@@ -144,29 +206,40 @@ def cmd_check(slug: str, title: str, url: str, path: str) -> int:
     return 1
 
 
-def all_pairs() -> tuple[int, int, int, list[tuple[dict, dict, list[str]]]]:
-    """Return (pages, pairs compared, pairs ignored, candidate pairs)."""
+def all_pairs() -> dict:
+    """Compare every pair of wiki pages.
+
+    Returns a dict with keys pages, compared, ignored, siblings, and found.
+    `found` is a list of (keep, fold, reasons) tuples.
+    """
     pages = [as_candidate(p) for p in load_wiki()]
     ignore = load_ignore()
-    compared = ignored = 0
-    found = []
+    out = {"pages": len(pages), "compared": 0, "ignored": 0, "siblings": 0, "found": []}
     for a, b in itertools.combinations(pages, 2):
         if frozenset((a["slug"], b["slug"])) in ignore:
-            ignored += 1
+            out["ignored"] += 1
             continue
-        compared += 1
+        out["compared"] += 1
         reasons = compare(a, b)
-        if reasons:
+        if reasons is None:
+            out["siblings"] += 1
+        elif reasons:
             # Propose keeping the older page; ties keep the first by path.
             keep, fold = (a, b) if (a["created"] or "9") <= (b["created"] or "9") else (b, a)
-            found.append((keep, fold, reasons))
-    return len(pages), compared, ignored, found
+            out["found"].append((keep, fold, reasons))
+    return out
+
+
+def describe(r: dict) -> str:
+    return (f"{r['compared']} page pair(s) across {r['pages']} wiki page(s); "
+            f"{r['siblings']} version sibling pair(s) skipped the near-match tests; "
+            f"{r['ignored']} pair(s) skipped by dedup-ignore.txt")
 
 
 def cmd_all() -> int:
-    n_pages, compared, ignored, found = all_pairs()
-    print(f"Checked {compared} page pair(s) across {n_pages} wiki page(s); "
-          f"{ignored} pair(s) skipped by dedup-ignore.txt.")
+    r = all_pairs()
+    found = r["found"]
+    print(f"Checked {describe(r)}.")
     print(f"{len(found)} possible duplicate pair(s).")
     for keep, fold, reasons in found:
         print(f"\n  {fold['rel']}  <->  {keep['rel']}")
@@ -200,6 +273,11 @@ def main(argv: list[str]) -> int:
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
         print(f"error: slug {slug!r} is not lowercase kebab-case", file=sys.stderr)
         return 2
+    if args.path:
+        rel = norm_path(args.path)
+        if not (ROOT / rel).is_file() or not (ROOT / rel).resolve().is_relative_to(RAW_DIR.resolve()):
+            print(f"error: --path {args.path!r} is not a file under raw/", file=sys.stderr)
+            return 2
     return cmd_check(slug, args.title, args.url, args.path)
 
 

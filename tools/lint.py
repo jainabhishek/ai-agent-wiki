@@ -11,11 +11,15 @@ Usage:
 Checks:
     frontmatter        wiki pages missing title, type, created, updated, or tags
     broken-links       [[wikilinks]] in wiki/ and index.md with no target page
+                       (the #section part is not checked)
     orphans            wiki pages with no inbound [[wikilink]] from another page
     not-in-index       wiki pages that index.md does not link to
     no-citation        non-source pages that link to no source page
-    source-file        source pages whose source_path is missing from raw/
+    source-file        source pages with no source_path, or whose source_path
+                       is missing from raw/ (`source_path: external` is allowed
+                       and counted)
     uncited-raw        raw files that no source page names in source_path
+    unsearchable-raw   raw files that search.py cannot read (not .md or .txt)
     model-scope        pages with `models:` but no `as_of:`, and legacy pages
                        with no `superseded_by:`
     duplicates         possible duplicate pages (same logic as tools/dedup.py)
@@ -23,7 +27,8 @@ Checks:
 Not checked here: contradictions, stale claims, missing concept pages, and data
 gaps. The agent finds those by reading pages, as CLAUDE.md describes.
 
-Exit status: 0 = every check found 0 problems, 1 = at least one problem.
+Exit status: 0 = every check found 0 problems, 1 = at least one problem,
+2 = the raw/, wiki/, or index.md layout is missing.
 """
 from __future__ import annotations
 
@@ -31,7 +36,8 @@ import sys
 
 from dedup import all_pairs
 from search import find_orphans
-from wikilib import INDEX_FILE, ROOT, extract_links, load_raw, load_wiki
+from wikilib import (INDEX_FILE, RAW_DIR, ROOT, WIKI_DIR, extract_links, is_empty,
+                     load_raw, load_wiki, raw_files, require, unreadable_raw)
 
 REQUIRED_FIELDS = ("title", "type", "created", "updated", "tags")
 
@@ -39,7 +45,7 @@ REQUIRED_FIELDS = ("title", "type", "created", "updated", "tags")
 def check_frontmatter(pages):
     found = []
     for p in pages:
-        missing = [f for f in REQUIRED_FIELDS if not p["fm"].get(f)]
+        missing = [f for f in REQUIRED_FIELDS if is_empty(p["fm"].get(f, ""))]
         if missing:
             found.append(f"{p['rel']}: missing {', '.join(missing)}")
     return f"{len(pages)} wiki page(s)", found
@@ -81,46 +87,61 @@ def check_no_citation(pages, source_slugs):
 
 
 def check_source_file(source_pages):
-    found = []
+    found, external = [], 0
     for p in source_pages:
-        sp, url = p["fm"].get("source_path", ""), p["fm"].get("source_url", "")
-        if not sp and not url:
-            found.append(f"{p['rel']}: no source_path and no source_url")
-        elif sp and sp != "external" and not (ROOT / sp).is_file():
+        sp = p["fm"].get("source_path", "")
+        if sp == "external":
+            external += 1
+        elif is_empty(sp):
+            found.append(f"{p['rel']}: no source_path")
+        elif not (ROOT / sp).is_file():
             found.append(f"{p['rel']}: source_path {sp} does not exist")
-    return f"{len(source_pages)} source page(s)", found
+    return f"{len(source_pages)} source page(s); {external} marked external", found
 
 
-def check_uncited_raw(raw, source_pages):
+def check_uncited_raw(raw_paths, source_pages):
     cited = {p["fm"].get("source_path", "") for p in source_pages}
-    return f"{len(raw)} raw file(s)", [d["rel"] for d in raw if d["rel"] not in cited]
+    rels = [r.relative_to(ROOT).as_posix() for r in raw_paths]
+    return f"{len(rels)} raw file(s)", [r for r in rels if r not in cited]
+
+
+def check_unsearchable_raw(raw_paths):
+    return f"{len(raw_paths)} raw file(s)", [
+        r.relative_to(ROOT).as_posix() for r in unreadable_raw()
+    ]
 
 
 def check_model_scope(pages):
-    scoped = [p for p in pages if p["fm"].get("models") or p["fm"].get("status") == "legacy"]
+    def has(p, key):
+        return not is_empty(p["fm"].get(key, ""))
+
+    scoped = [p for p in pages if has(p, "models") or p["fm"].get("status") == "legacy"]
     found = []
     for p in scoped:
-        if p["fm"].get("models") and not p["fm"].get("as_of"):
+        if has(p, "models") and not has(p, "as_of"):
             found.append(f"{p['rel']}: has models: but no as_of:")
-        if p["fm"].get("status") == "legacy" and not p["fm"].get("superseded_by"):
+        if p["fm"].get("status") == "legacy" and not has(p, "superseded_by"):
             found.append(f"{p['rel']}: status legacy but no superseded_by:")
     return f"{len(scoped)} model-scoped or legacy page(s)", found
 
 
 def check_duplicates():
-    n_pages, compared, ignored, pairs = all_pairs()
+    r = all_pairs()
     found = [
         f"{fold['rel']} <-> {keep['rel']}: {', '.join(reasons)}"
-        for keep, fold, reasons in pairs
+        for keep, fold, reasons in r["found"]
     ]
-    what = f"{compared} page pair(s) ({ignored} skipped by dedup-ignore.txt)"
+    what = (f"{r['compared']} page pair(s); {r['siblings']} version siblings, "
+            f"{r['ignored']} in dedup-ignore.txt")
     return what, found
 
 
 def main() -> int:
+    require(WIKI_DIR, RAW_DIR, INDEX_FILE)
     pages = load_wiki()
     raw = load_raw()
-    index_text = INDEX_FILE.read_text(encoding="utf-8") if INDEX_FILE.exists() else ""
+    raw_paths = raw_files()
+    index_text = INDEX_FILE.read_text(encoding="utf-8")
     slugs = {p["slug"].lower() for p in pages}
     source_pages = [p for p in pages if p["fm"].get("type") == "source"]
     source_slugs = {p["slug"].lower() for p in source_pages}
@@ -132,12 +153,17 @@ def main() -> int:
         ("not-in-index", check_not_in_index(pages, index_text)),
         ("no-citation", check_no_citation(pages, source_slugs)),
         ("source-file", check_source_file(source_pages)),
-        ("uncited-raw", check_uncited_raw(raw, source_pages)),
+        ("uncited-raw", check_uncited_raw(raw_paths, source_pages)),
+        ("unsearchable-raw", check_unsearchable_raw(raw_paths)),
         ("model-scope", check_model_scope(pages)),
         ("duplicates", check_duplicates()),
     ]
 
-    print(f"Lint: {len(pages)} wiki page(s), {len(raw)} raw file(s).\n")
+    print(f"Lint: {len(pages)} wiki page(s), {len(raw_paths)} raw file(s) "
+          f"({len(raw)} searchable).\n")
+    if not pages and not raw_paths:
+        print("The wiki is empty: nothing to check.")
+        return 0
     width = max(len(name) for name, _ in checks)
     for name, (what, found) in checks:
         print(f"  {name:<{width}}  {len(found):>3} found   (checked {what})")
