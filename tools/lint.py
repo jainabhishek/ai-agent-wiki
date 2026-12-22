@@ -25,8 +25,9 @@ Checks:
     uncited-raw        raw files that no source page names in source_path
     unsearchable-raw   raw files that search.py cannot read (not .md or .txt)
     model-scope        pages with `models:` but no `as_of:`, and legacy pages
-                       with no `superseded_by:`
-    duplicates         possible duplicate pages (same logic as tools/dedup.py)
+                       whose `superseded_by:` is empty or names no page
+    duplicates         possible duplicate pages (same logic as tools/dedup.py),
+                       and dedup-ignore.txt entries that name no page
 
 Not checked here: contradictions, stale claims, missing concept pages, and data
 gaps. The agent finds those by reading pages, as CLAUDE.md describes.
@@ -38,7 +39,7 @@ from __future__ import annotations
 
 import sys
 
-from dedup import all_pairs
+from dedup import all_pairs, load_ignore
 from search import find_orphans
 from wikilib import (FOLDER_TYPES, INDEX_FILE, ROOT, WIKI_DIR, extract_links,
                      is_empty, load_raw, load_wiki, norm_path, raw_files,
@@ -143,13 +144,22 @@ def check_model_scope(pages):
     def has(p, key):
         return not is_empty(p["fm"].get(key, ""))
 
-    scoped = [p for p in pages if has(p, "models") or p["fm"].get("status") == "legacy"]
+    def legacy(p):
+        return p["fm"].get("status", "").lower() == "legacy"
+
+    slugs = {p["slug"].lower() for p in pages}
+    scoped = [p for p in pages if has(p, "models") or legacy(p)]
     found = []
     for p in scoped:
         if has(p, "models") and not has(p, "as_of"):
             found.append(f"{p['rel']}: has models: but no as_of:")
-        if p["fm"].get("status") == "legacy" and not has(p, "superseded_by"):
+        if legacy(p) and not has(p, "superseded_by"):
             found.append(f"{p['rel']}: status legacy but no superseded_by:")
+        elif legacy(p):
+            for slug in p["fm"]["superseded_by"].strip("[]").split(","):
+                slug = slug.strip().strip("\"'").lower()
+                if slug and slug not in slugs:
+                    found.append(f"{p['rel']}: superseded_by names no page: {slug}")
     return f"{len(scoped)} model-scoped or legacy page(s)", found
 
 
@@ -158,6 +168,11 @@ def check_duplicates():
     found = [
         f"{fold['rel']} <-> {keep['rel']}: {', '.join(reasons)}"
         for keep, fold, reasons in r["found"]
+    ]
+    slugs = {p["slug"] for p in load_wiki()}
+    found += [
+        f"dedup-ignore.txt names no page: {slug}"
+        for slug in sorted(set().union(*load_ignore()) - slugs)
     ]
     what = (f"{r['compared']} page pair(s); {r['siblings']} version siblings, "
             f"{r['ignored']} in dedup-ignore.txt")

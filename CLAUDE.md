@@ -198,8 +198,8 @@ problems it found, so "0 found" means "checked and found none". The checks:
 | `source-file` | source pages with no `source_path`, or one that is not a file under `raw/`; counts `external` pages |
 | `uncited-raw` | raw files that no source page names in `source_path` |
 | `unsearchable-raw` | raw files that `tools/search.py` cannot read (not `.md` or `.txt`); add a text capture |
-| `model-scope` | `models:` with no `as_of:`; `status: legacy` with no `superseded_by:` |
-| `duplicates` | possible duplicate pages, from `tools/dedup.py --all` |
+| `model-scope` | `models:` with no `as_of:`; `status: legacy` whose `superseded_by:` is empty or names no page |
+| `duplicates` | possible duplicate pages, from `tools/dedup.py --all`; `dedup-ignore.txt` entries that name no page |
 
 For each duplicate pair, propose a merge and let the human decide, as in
 Ingest step 3.

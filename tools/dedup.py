@@ -21,7 +21,9 @@ What counts as a candidate:
     shared-words  word overlap (Jaccard, stopwords removed) >= JACCARD
 
 Source URLs are compared after normalization: scheme, `www.`, letter case of
-the host, trailing `/`, `#fragment`, and `utm_*` query parameters are ignored.
+the host, trailing `/`, `#fragment`, `utm_*` query parameters, and the order
+of the other parameters are ignored. Different URLs for one document, such as
+an arXiv `/abs/` and `/pdf/` link, do not match.
 Source paths are compared relative to the repository root.
 
 Pairs whose slugs both contain numbers and differ only in those numbers (for
@@ -85,9 +87,11 @@ def words(slug: str, title: str) -> set[str]:
 def norm_url(url: str) -> str:
     if not url or url == "external":
         return url
-    s = urlsplit(url.strip())
+    url = url.strip()
+    s = urlsplit(url if "://" in url else f"https://{url}")
     host = s.netloc.lower().removeprefix("www.")
-    query = urlencode([(k, v) for k, v in parse_qsl(s.query) if not k.startswith("utm_")])
+    query = urlencode(sorted((k, v) for k, v in parse_qsl(s.query)
+                             if not k.startswith("utm_")))
     return f"{host}{s.path.rstrip('/')}" + (f"?{query}" if query else "")
 
 
