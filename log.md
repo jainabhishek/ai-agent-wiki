@@ -542,3 +542,40 @@ Event types: `ingest`, `query`, `lint`, `schema`.
 - open questions: no OpenAI counterpart to Anthropic's eval-noise and
   safety-eval posts; no Anthropic counterpart to OpenAI's time-aware async
   agent loop.
+
+## [2026-12-16] schema | hybrid search over raw/, duplicate check, counted lint
+- updated: CLAUDE.md (and generated AGENTS.md), README.md, tools/search.py
+- added: tools/wikilib.py, tools/dedup.py, tools/lint.py, dedup-ignore.txt
+- why: the wiki has 204 pages and 167 raw files, past the size where the index
+  alone is enough. `tools/search.py` searched `wiki/` only, so details that the
+  summaries dropped were not searchable. Outside evidence, not yet ingested
+  into `raw/`: a commenter on Karpathy's LLM Wiki gist
+  (https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) compiled
+  1,914 source pages into a 403-page wiki and asked 77 questions. The wiki
+  alone scored 0.64, hybrid chunk RAG 0.72, the wiki plus its five most cited
+  source pages 0.79, and the best retrieval pipeline 0.89.
+  arXiv 2605.18490 (v3) found that a wiki connects findings across papers
+  better, at about 21 times the tokens per query. A decomposition-retrieval
+  variant of RAG closed most of that gap at lower cost, and the paper did not
+  establish a citation-support advantage for the wiki.
+- summary: `tools/search.py` now searches `wiki/` and `raw/`, labels each
+  result `[wiki]` or `[raw]` with `path:line`, and takes `--scope
+  wiki|raw|all`. Query now confirms exact numbers, quotes, and specific claims
+  in the cited raw file before answering; raw wins on disagreement. Ingest
+  runs `tools/dedup.py check` before creating any page; the tool proposes
+  merges and the human approves them. `tools/lint.py` runs 11 mechanical
+  checks and prints a count for each. `source_path: external` is now a
+  documented value.
+- lint result: 10 checks found 0 problems. `duplicates` found 3 pairs that wait
+  for the human's decision; `dedup-ignore.txt` is empty:
+  [[anthropic-prompting-claude-opus-5-5]] / [[anthropic-prompting-claude-haiku-5-5]],
+  [[openai-prompting-gpt-6-2]] / [[openai-prompting-gpt-6-astra]] (different
+  models), and [[anthropic-building-effective-agent-automations]] /
+  [[anthropic-building-effective-agents]] (different posts).
+- open question: the gist test and arXiv 2605.18490 are cited from outside the
+  wiki. Ingest them so these numbers can be confirmed in `raw/`.
+
+## [2026-12-22] lint | three duplicate pairs judged distinct
+- the human decided that both pages in each of the 3 pairs stay.
+- updated: dedup-ignore.txt
+- result: `tools/lint.py` runs 11 checks, and each one finds 0 problems.

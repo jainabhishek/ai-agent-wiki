@@ -73,17 +73,22 @@ Excerpt from [`wiki/concepts/agents-vs-workflows.md`](wiki/concepts/agents-vs-wo
 - Read [`index.md`](index.md) to find candidate pages before reading anything
   else; run `tools/search.py "<query>"` for what isn't obvious from the index.
 - Prefer citing an existing `wiki/` page over re-deriving an answer from
-  `raw/` — the synthesis and cross-references already exist.
+  `raw/` — the synthesis and cross-references already exist. But confirm exact
+  numbers, quotes, and other specific claims in the cited `raw/` file before
+  you answer: the wiki is the map, and `raw/` is the record.
 - If you're building an agent yourself, the principles in
   [`wiki/overview.md`](wiki/overview.md) and [`wiki/concepts/`](wiki/concepts/)
   are a reasonable starting checklist: scope, tool design, orchestration,
   context engineering, guardrails.
 
 ```
-python3 tools/search.py "your query"     # ranked results across wiki/
-python3 tools/search.py --orphans        # pages with no inbound links
-python3 tools/search.py --list           # every page with its title
-python3 tools/sync_agents.py             # regenerate AGENTS.md from CLAUDE.md
+python3 tools/search.py "your query"              # ranked results across wiki/ and raw/
+python3 tools/search.py "your query" --scope raw  # only raw sources (or --scope wiki)
+python3 tools/search.py --orphans                 # pages with no inbound links
+python3 tools/search.py --list                    # every document with its title
+python3 tools/dedup.py check <slug> --title "T"   # duplicate check before a new page
+python3 tools/lint.py                             # mechanical lint, with counts per check
+python3 tools/sync_agents.py                      # regenerate AGENTS.md from CLAUDE.md
 ```
 
 Pure stdlib — no install step.
@@ -102,10 +107,13 @@ Three operations:
 
 - **Ingest** — drop a source in `raw/`, ask the agent to process it. It reads,
   summarizes, updates 10–15 entity/concept pages, refreshes the index, logs it.
-- **Query** — ask questions; the agent searches the wiki, answers with
-  citations, and files durable answers back into `wiki/synthesis/`.
-- **Lint** — periodically ask the agent to health-check: contradictions, stale
-  claims, orphans, missing pages, data gaps.
+- **Query** — ask questions; the agent finds pages through the wiki, confirms
+  exact facts in the cited `raw/` sources, answers with citations, and files
+  durable answers back into `wiki/synthesis/`.
+- **Lint** — periodically ask the agent to health-check. `tools/lint.py` runs
+  the mechanical checks (broken links, orphans, missing citations, possible
+  duplicates, and more) and prints a count for each; the agent reads pages for
+  contradictions, stale claims, missing pages, and data gaps.
 
 Two conventions matter for a wiki about fast-moving models:
 
@@ -129,7 +137,8 @@ wiki/
 index.md        # content catalog, by category
 log.md          # append-only timeline of ingests/queries/lints
 templates/      # page templates the LLM copies from
-tools/search.py # local BM25 search over the wiki (no dependencies)
+tools/          # search.py (wiki + raw), dedup.py, lint.py — no dependencies
+dedup-ignore.txt # page pairs a human judged "not duplicates"
 CLAUDE.md       # the schema — read by the agent every session
 AGENTS.md       # generated copy of CLAUDE.md (tools/sync_agents.py)
 ```
