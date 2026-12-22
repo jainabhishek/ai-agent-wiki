@@ -9,8 +9,9 @@ repository layout from `CLAUDE.md` and nothing about the wiki's subject:
     dedup-ignore.txt  optional; page pairs a human judged "not duplicates"
 
 Every path is resolved from this file's location, so a copy of `tools/` works
-in any wiki that uses the same layout. A missing `raw/`, `wiki/`, or
-`index.md` is an error (exit 2), never an empty result.
+in any wiki that uses the same layout. `search.py`, `dedup.py`, and `lint.py`
+call `require_layout()` first: a missing `raw/`, `wiki/`, or `index.md` is an
+error (exit 2), never an empty result.
 
 Line numbers: the tools split text on "\\n" only. Python's `splitlines()` also
 splits on characters such as U+2028, which would make a `path:line` citation
@@ -36,10 +37,16 @@ WORD_RE = re.compile(r"[a-z0-9]+")
 # [[slug]], [[slug|alias]], [[slug\|alias]] (in tables), [[slug#section]] -> slug
 WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)")
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
-FENCED_CODE_RE = re.compile(r"^(```|~~~).*?^\1", re.DOTALL | re.MULTILINE)
+# A fence line: up to 3 spaces, then 3+ backticks or tildes, then an info
+# string. A backtick fence's info string has no backtick (CommonMark).
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 KEY_RE = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
-LIST_ITEM_RE = re.compile(r"^\s+-\s+(.*)$")
+LIST_ITEM_RE = re.compile(r"^\s*-\s+(.*)$")
+
+# The page type that each wiki/ folder holds; "" is wiki/ itself.
+FOLDER_TYPES = {"sources": "source", "entities": "entity", "concepts": "concept",
+                "synthesis": "synthesis", "": "overview"}
 
 
 def require(*paths: Path) -> None:
@@ -50,6 +57,17 @@ def require(*paths: Path) -> None:
         print(f"error: {names} not found under {ROOT}. "
               "These tools expect the raw/, wiki/, index.md layout.", file=sys.stderr)
         raise SystemExit(2)
+
+
+def require_layout() -> None:
+    require(WIKI_DIR, RAW_DIR, INDEX_FILE)
+
+
+def under_raw(path: str) -> bool:
+    """True if `path` (relative to the root, or absolute) is a file in raw/."""
+    p = Path(path)
+    p = (p if p.is_absolute() else ROOT / p).resolve()
+    return p.is_file() and p.is_relative_to(RAW_DIR.resolve())
 
 
 def tokenize(text: str) -> list[str]:
@@ -107,8 +125,26 @@ def is_empty(value: str) -> bool:
 
 
 def strip_code(text: str) -> str:
-    """Remove fenced and inline code so `[[example]]` in code is not a link."""
-    return INLINE_CODE_RE.sub("", FENCED_CODE_RE.sub("", text))
+    """Remove fenced and inline code so `[[example]]` in code is not a link.
+
+    Fences are found line by line. A line such as ```x``` is inline code, not
+    a fence, because a backtick fence's info string has no backtick. A fence
+    closes only on a line that holds the same fence character, at least as
+    many times, and nothing else.
+    """
+    kept: list[str] = []
+    fence = None  # (char, length) while inside a fenced block
+    for line in lines(text):
+        m = FENCE_RE.match(line)
+        if fence is None:
+            if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+                fence = (m.group(1)[0], len(m.group(1)))
+                continue
+            kept.append(line)
+        elif m and m.group(1)[0] == fence[0] and len(m.group(1)) >= fence[1] \
+                and not m.group(2).strip():
+            fence = None
+    return INLINE_CODE_RE.sub("", "\n".join(kept))
 
 
 def extract_links(text: str) -> list[str]:

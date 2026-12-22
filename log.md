@@ -560,10 +560,10 @@ Event types: `ingest`, `query`, `lint`, `schema`.
   wiki|raw|all`. Query now confirms exact numbers, quotes, and specific claims
   in the cited raw file before answering; raw wins on disagreement. Ingest
   runs `tools/dedup.py check` before creating any page; the tool proposes
-  merges and the human approves them. `tools/lint.py` runs 10 mechanical
+  merges and the human approves them. `tools/lint.py` runs 11 mechanical
   checks and prints a count for each. `source_path: external` is now a
   documented value.
-- lint result: 9 checks found 0 problems. `duplicates` found 3 pairs that wait
+- lint result: 10 checks found 0 problems. `duplicates` found 3 pairs that wait
   for the human's decision; `dedup-ignore.txt` is empty:
   [[anthropic-prompting-claude-opus-5-5]] / [[anthropic-prompting-claude-haiku-5-5]],
   [[openai-prompting-gpt-6-2]] / [[openai-prompting-gpt-6-astra]] (different

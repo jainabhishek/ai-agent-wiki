@@ -185,11 +185,12 @@ problems it found, so "0 found" means "checked and found none". The checks:
 | Check | What it finds |
 |-------|---------------|
 | `frontmatter` | pages missing `title`, `type`, `created`, `updated`, or `tags` |
+| `page-type` | pages whose `type` does not match their folder (`wiki/sources/` holds `type: source`) |
 | `broken-links` | `[[wikilinks]]` in `wiki/` and `index.md` with no target page |
 | `orphans` | pages with no inbound wikilink from another page |
 | `not-in-index` | pages that `index.md` does not link to |
 | `no-citation` | non-source pages that link to no source page |
-| `source-file` | source pages with no `source_path`, or one missing from `raw/`; counts `external` pages |
+| `source-file` | source pages with no `source_path`, or one that is not a file under `raw/`; counts `external` pages |
 | `uncited-raw` | raw files that no source page names in `source_path` |
 | `unsearchable-raw` | raw files that `tools/search.py` cannot read (not `.md` or `.txt`); add a text capture |
 | `model-scope` | `models:` with no `as_of:`; `status: legacy` with no `superseded_by:` |
@@ -227,8 +228,10 @@ Use the event types: `ingest`, `query`, `lint`, `schema` (changes to this file).
 ## Tools
 
 All tools are pure stdlib Python with no install step. They resolve paths from
-their own location and know only the layout (`raw/`, `wiki/`, `index.md`), so
-another wiki with the same layout can copy `tools/` unchanged.
+their own location. `search.py`, `dedup.py`, and `lint.py` know only the layout
+(`raw/`, `wiki/` with the folders above, `index.md`, and an optional
+`dedup-ignore.txt`), so another wiki with the same layout can copy `tools/`
+unchanged. `sync_agents.py` also needs a `AGENTS.md` with a sync-note block.
 
 - **`tools/search.py "<query>"`** — local BM25 search over `wiki/` and `raw/`.
   Each result is labeled `[wiki]` or `[raw]` and gives `path:line` for the best
@@ -241,13 +244,14 @@ another wiki with the same layout can copy `tools/` unchanged.
   human must decide. Pairs judged distinct go in `dedup-ignore.txt`.
 - **`tools/lint.py`** — the mechanical lint checks, with counts for each.
   Exit 1 if any check found a problem.
-
-Every tool exits 2 if `raw/`, `wiki/`, or `index.md` is missing, so a wrong
-folder never reports "0 found". Line numbers count `\n` only, so they match
-`sed -n Np` and the editor.
 - **`tools/sync_agents.py`** — regenerates `AGENTS.md` from this file.
   `--check` exits 1 if `AGENTS.md` is stale.
 - **`tools/wikilib.py`** — shared loaders for the tools above; not run directly.
+
+`search.py`, `dedup.py`, and `lint.py` exit 2 if `raw/`, `wiki/`, or
+`index.md` is missing, or on a usage error such as a malformed
+`dedup-ignore.txt`. So a wrong folder never reports "0 found". Line numbers
+count `\n` only, so they match `sed -n Np` and the editor.
 
 ---
 

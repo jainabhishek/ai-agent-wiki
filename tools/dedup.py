@@ -50,7 +50,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from wikilib import RAW_DIR, ROOT, load_wiki, require, tokenize
+from wikilib import ROOT, load_wiki, require_layout, tokenize, under_raw
 
 SLUG_RATIO = 0.90
 TITLE_RATIO = 0.90
@@ -124,7 +124,9 @@ def load_ignore() -> set[frozenset[str]]:
             continue
         parts = line.split()
         if len(parts) != 2:
-            raise SystemExit(f"{IGNORE_FILE.name}:{n}: expected two slugs, got {line!r}")
+            print(f"error: {IGNORE_FILE.name}:{n}: expected two slugs, got {line!r}",
+                  file=sys.stderr)
+            raise SystemExit(2)
         pairs.add(frozenset(parts))
     return pairs
 
@@ -175,22 +177,23 @@ def as_candidate(page: dict) -> dict:
 
 
 def cmd_check(slug: str, title: str, url: str, path: str) -> int:
-    require(ROOT / "index.md")
     pages = [as_candidate(p) for p in load_wiki()]
     ignore = load_ignore()
     new = {"slug": slug, "title": title or slug.replace("-", " "),
            "url": norm_url(url), "path": norm_path(path)}
-    hits, judged, siblings = [], [], 0
+    hits, judged, siblings = [], [], []
     for p in pages:
         reasons = compare(new, p)
         if reasons is None:
-            siblings += 1
+            siblings.append(p["slug"])
         elif reasons and frozenset((slug, p["slug"])) in ignore:
             judged.append(p)
         elif reasons:
             hits.append((p, reasons))
     print(f"Checked proposed page `{slug}` against {len(pages)} wiki page(s); "
-          f"{siblings} version sibling(s) skipped the near-match tests.")
+          f"{len(siblings)} version sibling(s) skipped the near-match tests.")
+    for s in siblings:
+        print(f"  version sibling (look at it): [[{s}]]")
     for p in judged:
         print(f"  already judged distinct in dedup-ignore.txt: [[{p['slug']}]]")
     if not hits:
@@ -255,6 +258,7 @@ def main(argv: list[str]) -> int:
     if len(argv) <= 1 or argv[1] in ("-h", "--help"):
         print(__doc__)
         return 0
+    require_layout()
     if argv[1] == "--all":
         if len(argv) > 2:
             print("error: --all takes no other arguments", file=sys.stderr)
@@ -274,8 +278,7 @@ def main(argv: list[str]) -> int:
         print(f"error: slug {slug!r} is not lowercase kebab-case", file=sys.stderr)
         return 2
     if args.path:
-        rel = norm_path(args.path)
-        if not (ROOT / rel).is_file() or not (ROOT / rel).resolve().is_relative_to(RAW_DIR.resolve()):
+        if not under_raw(args.path):
             print(f"error: --path {args.path!r} is not a file under raw/", file=sys.stderr)
             return 2
     return cmd_check(slug, args.title, args.url, args.path)

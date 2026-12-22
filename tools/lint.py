@@ -10,14 +10,17 @@ Usage:
 
 Checks:
     frontmatter        wiki pages missing title, type, created, updated, or tags
+    page-type          pages whose type does not match their folder (for
+                       example a page in wiki/sources/ without type: source)
     broken-links       [[wikilinks]] in wiki/ and index.md with no target page
                        (the #section part is not checked)
     orphans            wiki pages with no inbound [[wikilink]] from another page
     not-in-index       wiki pages that index.md does not link to
     no-citation        non-source pages that link to no source page
     source-file        source pages with no source_path, or whose source_path
-                       is missing from raw/ (`source_path: external` is allowed
-                       and counted)
+                       is not a file under raw/ (`source_path: external` is
+                       allowed and counted). A source page is any page in
+                       wiki/sources/ or with type: source.
     uncited-raw        raw files that no source page names in source_path
     unsearchable-raw   raw files that search.py cannot read (not .md or .txt)
     model-scope        pages with `models:` but no `as_of:`, and legacy pages
@@ -36,8 +39,9 @@ import sys
 
 from dedup import all_pairs
 from search import find_orphans
-from wikilib import (INDEX_FILE, RAW_DIR, ROOT, WIKI_DIR, extract_links, is_empty,
-                     load_raw, load_wiki, raw_files, require, unreadable_raw)
+from wikilib import (FOLDER_TYPES, INDEX_FILE, ROOT, WIKI_DIR, extract_links,
+                     is_empty, load_raw, load_wiki, raw_files, require_layout,
+                     under_raw, unreadable_raw)
 
 REQUIRED_FIELDS = ("title", "type", "created", "updated", "tags")
 
@@ -48,6 +52,23 @@ def check_frontmatter(pages):
         missing = [f for f in REQUIRED_FIELDS if is_empty(p["fm"].get(f, ""))]
         if missing:
             found.append(f"{p['rel']}: missing {', '.join(missing)}")
+    return f"{len(pages)} wiki page(s)", found
+
+
+def folder_of(page) -> str:
+    parts = page["path"].relative_to(WIKI_DIR).parts
+    return parts[0] if len(parts) > 1 else ""
+
+
+def check_page_type(pages):
+    found = []
+    for p in pages:
+        folder, ptype = folder_of(p), p["fm"].get("type", "")
+        want = FOLDER_TYPES.get(folder)
+        if want is None:
+            found.append(f"{p['rel']}: folder wiki/{folder}/ is not in the schema")
+        elif ptype != want:
+            found.append(f"{p['rel']}: type {ptype!r}, but wiki/{folder or ''} holds type {want!r}")
     return f"{len(pages)} wiki page(s)", found
 
 
@@ -94,8 +115,8 @@ def check_source_file(source_pages):
             external += 1
         elif is_empty(sp):
             found.append(f"{p['rel']}: no source_path")
-        elif not (ROOT / sp).is_file():
-            found.append(f"{p['rel']}: source_path {sp} does not exist")
+        elif not under_raw(sp):
+            found.append(f"{p['rel']}: source_path {sp} is not a file under raw/")
     return f"{len(source_pages)} source page(s); {external} marked external", found
 
 
@@ -137,17 +158,19 @@ def check_duplicates():
 
 
 def main() -> int:
-    require(WIKI_DIR, RAW_DIR, INDEX_FILE)
+    require_layout()
     pages = load_wiki()
     raw = load_raw()
     raw_paths = raw_files()
     index_text = INDEX_FILE.read_text(encoding="utf-8")
     slugs = {p["slug"].lower() for p in pages}
-    source_pages = [p for p in pages if p["fm"].get("type") == "source"]
+    source_pages = [p for p in pages
+                    if p["fm"].get("type") == "source" or folder_of(p) == "sources"]
     source_slugs = {p["slug"].lower() for p in source_pages}
 
     checks = [
         ("frontmatter", check_frontmatter(pages)),
+        ("page-type", check_page_type(pages)),
         ("broken-links", check_broken_links(pages, slugs, index_text)),
         ("orphans", check_orphans(pages)),
         ("not-in-index", check_not_in_index(pages, index_text)),

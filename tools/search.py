@@ -27,7 +27,7 @@ import re
 import sys
 from collections import Counter
 
-from wikilib import lines as split_lines, load, load_wiki, source_map, tokenize
+from wikilib import lines as split_lines, load, load_wiki, require_layout, source_map, tokenize
 
 # BM25 parameters
 K1 = 1.5
@@ -61,7 +61,7 @@ def bm25_search(query: str, docs: list[dict], limit: int) -> list[tuple[float, d
             idf = math.log(1 + (n - df[term] + 0.5) / (df[term] + 0.5))
             tf = counts[term]
             score += idf * (tf * (K1 + 1)) / (tf + K1 * (1 - B + B * dl / avgdl))
-        slug_title = (d["slug"] + " " + d["title"]).lower()
+        slug_title = set(tokenize(d["slug"] + " " + d["title"]))
         score += TITLE_BOOST * sum(1 for t in q_terms if t in slug_title)
         if score > 0:
             scored.append((score, d))
@@ -170,6 +170,7 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0
     args = ap.parse_args(argv[1:])
+    require_layout()
     if args.list and args.orphans:
         ap.error("--list and --orphans cannot be used together")
     if (args.list or args.orphans) and args.query:
@@ -183,6 +184,8 @@ def main(argv: list[str]) -> int:
     query = " ".join(args.query).strip()
     if not query:
         ap.error("empty query")
+    if not tokenize(query):
+        ap.error("query has no searchable terms (the tokenizer keeps a-z and 0-9)")
     if args.n < 1:
         ap.error("-n must be at least 1")
     return cmd_search(query, args.scope, args.n)
