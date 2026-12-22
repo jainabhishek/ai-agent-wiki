@@ -37,10 +37,12 @@ WORD_RE = re.compile(r"[a-z0-9]+")
 # [[slug]], [[slug|alias]], [[slug\|alias]] (in tables), [[slug#section]] -> slug
 WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)")
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
-# A fence line: up to 3 spaces, then 3+ backticks or tildes, then an info
-# string. A backtick fence's info string has no backtick (CommonMark).
-FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+# An opening fence may follow list markers or `>`. A closing fence is alone.
+FENCE_OPEN_RE = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s+|>\s*)*(`{3,}|~{3,})(.*)$")
+FENCE_CLOSE_RE = re.compile(r"^\s*(?:>\s*)*(`{3,}|~{3,})\s*$")
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+DOUBLE_QUOTED_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
+SINGLE_QUOTED_RE = re.compile(r"'((?:[^']|'')*)'")
 KEY_RE = re.compile(r"^([A-Za-z_][\w-]*):(.*)$")
 LIST_ITEM_RE = re.compile(r"^\s*-\s+(.*)$")
 
@@ -80,10 +82,21 @@ def lines(text: str) -> list[str]:
 
 
 def _scalar(value: str) -> str:
-    """Strip quotes, or a trailing ` # comment` from an unquoted value."""
+    """Return a scalar without its quotes or its ` # comment`.
+
+    A double-quoted value may hold \\" and \\\\ escapes, and a single-quoted
+    value may hold '' for one quote. A quoted value that does not close, or
+    that has other text after it, returns "", so lint reports the field.
+    """
     value = value.strip()
-    if value and value[0] in "\"'" and value[0] in value[1:]:
-        return value[1 : value.index(value[0], 1)]
+    if value[:1] in ('"', "'"):
+        m = (DOUBLE_QUOTED_RE if value[0] == '"' else SINGLE_QUOTED_RE).match(value)
+        rest = value[m.end():].strip() if m else ""
+        if not m or (rest and not rest.startswith("#")):
+            return ""
+        if value[0] == '"':
+            return re.sub(r'\\(["\\])', r"\1", m.group(1))
+        return m.group(1).replace("''", "'")
     return re.split(r"(?:^|\s)#", value, maxsplit=1)[0].strip()
 
 
@@ -129,27 +142,46 @@ def is_empty(value: str) -> bool:
     return v in ("", "[]", "''", '""', "null", "~") or bool(re.fullmatch(r"<[^<>]*>", v))
 
 
-def strip_code(text: str) -> str:
-    """Remove fenced and inline code so `[[example]]` in code is not a link.
+def split_fences(text: str) -> tuple[list[str], int | None]:
+    """Return (lines outside fenced code, line number of an unclosed fence).
 
-    Fences are found line by line. A line such as ```x``` is inline code, not
-    a fence, because a backtick fence's info string has no backtick. A fence
-    closes only on a line that holds the same fence character, at least as
-    many times, and nothing else.
+    A fence may open after a list marker or `>`. A line such as ```x``` is
+    inline code, not a fence, because a backtick fence's info string has no
+    backtick. A fence closes on a line that holds the same fence character, at
+    least as many times, and nothing else. An unclosed fence hides the rest of
+    the file, so lint reports its line number.
     """
     kept: list[str] = []
-    fence = None  # (char, length) while inside a fenced block
-    for line in lines(text):
-        m = FENCE_RE.match(line)
+    fence = None  # (char, length, line number) while inside a fenced block
+    for number, line in enumerate(lines(text), 1):
         if fence is None:
+            m = FENCE_OPEN_RE.match(line)
             if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
-                fence = (m.group(1)[0], len(m.group(1)))
+                fence = (m.group(1)[0], len(m.group(1)), number)
                 continue
             kept.append(line)
-        elif m and m.group(1)[0] == fence[0] and len(m.group(1)) >= fence[1] \
-                and not m.group(2).strip():
-            fence = None
-    return INLINE_CODE_RE.sub("", "\n".join(kept))
+        else:
+            m = FENCE_CLOSE_RE.match(line)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= fence[1]:
+                fence = None
+    return kept, fence[2] if fence else None
+
+
+def strip_code(text: str) -> str:
+    """Remove fenced and inline code so `[[example]]` in code is not a link."""
+    return INLINE_CODE_RE.sub("", "\n".join(split_fences(text)[0]))
+
+
+def norm_path(path: str) -> str:
+    """Return a source_path relative to the root, e.g. "raw/x.md"."""
+    if not path or path == "external":
+        return path
+    p = Path(path)
+    p = (p if p.is_absolute() else ROOT / p).resolve()
+    try:
+        return p.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path
 
 
 def extract_links(text: str) -> list[str]:
@@ -237,7 +269,7 @@ def source_map(wiki: list[dict]) -> dict[str, list[str]]:
     """Map each raw path (e.g. "raw/x.md") to the wiki source slugs citing it."""
     cited: dict[str, list[str]] = {}
     for d in wiki:
-        sp = d["fm"].get("source_path", "")
+        sp = norm_path(d["fm"].get("source_path", ""))
         if sp:
             cited.setdefault(sp, []).append(d["slug"])
     return cited

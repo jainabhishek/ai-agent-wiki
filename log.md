@@ -550,11 +550,14 @@ Event types: `ingest`, `query`, `lint`, `schema`.
   alone is enough. `tools/search.py` searched `wiki/` only, so details that the
   summaries dropped were not searchable. Outside evidence, not yet ingested
   into `raw/`: a commenter on Karpathy's LLM Wiki gist
-  (https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) tested a
-  1,914-page wiki on 77 questions. The wiki alone scored 0.64, hybrid chunk RAG
-  scored 0.72, and the wiki plus its top five cited source pages scored 0.79.
-  arXiv 2605.18490 (v3, October 2026) found that a wiki links findings across
-  papers better, at about 21 times the tokens per query.
+  (https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) compiled
+  1,914 source pages into a 403-page wiki and asked 77 questions. The wiki
+  alone scored 0.64, hybrid chunk RAG 0.72, the wiki plus its five most cited
+  source pages 0.79, and the best retrieval pipeline 0.89.
+  arXiv 2605.18490 (v3) found that a wiki connects findings across papers
+  better, at about 21 times the tokens per query. A decomposition-retrieval
+  variant of RAG closed most of that gap at lower cost, and the paper did not
+  establish a citation-support advantage for the wiki.
 - summary: `tools/search.py` now searches `wiki/` and `raw/`, labels each
   result `[wiki]` or `[raw]` with `path:line`, and takes `--scope
   wiki|raw|all`. Query now confirms exact numbers, quotes, and specific claims

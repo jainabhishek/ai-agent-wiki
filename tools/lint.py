@@ -13,7 +13,8 @@ Checks:
     page-type          pages whose type does not match their folder (for
                        example a page in wiki/sources/ without type: source)
     broken-links       [[wikilinks]] in wiki/ and index.md with no target page
-                       (the #section part is not checked)
+                       (the #section part is not checked), and code fences that
+                       never close, which would hide the links after them
     orphans            wiki pages with no inbound [[wikilink]] from another page
     not-in-index       wiki pages that index.md does not link to
     no-citation        non-source pages that link to no source page
@@ -40,8 +41,8 @@ import sys
 from dedup import all_pairs
 from search import find_orphans
 from wikilib import (FOLDER_TYPES, INDEX_FILE, ROOT, WIKI_DIR, extract_links,
-                     is_empty, load_raw, load_wiki, raw_files, require_layout,
-                     under_raw, unreadable_raw)
+                     is_empty, load_raw, load_wiki, norm_path, raw_files,
+                     require_layout, split_fences, under_raw, unreadable_raw)
 
 REQUIRED_FIELDS = ("title", "type", "created", "updated", "tags")
 
@@ -81,6 +82,12 @@ def check_broken_links(pages, slugs, index_text):
             n_links += 1
             if target not in slugs:
                 found.append(f"{rel}: [[{target}]]")
+    texts = [(p["rel"], p["text"]) for p in pages]
+    texts.append((INDEX_FILE.name, index_text))
+    for rel, text in texts:
+        line = split_fences(text)[1]
+        if line:
+            found.append(f"{rel}:{line}: code fence never closes; later links not checked")
     return f"{n_links} wikilink(s) in {len(sources)} file(s)", found
 
 
@@ -121,7 +128,7 @@ def check_source_file(source_pages):
 
 
 def check_uncited_raw(raw_paths, source_pages):
-    cited = {p["fm"].get("source_path", "") for p in source_pages}
+    cited = {norm_path(p["fm"].get("source_path", "")) for p in source_pages}
     rels = [r.relative_to(ROOT).as_posix() for r in raw_paths]
     return f"{len(rels)} raw file(s)", [r for r in rels if r not in cited]
 

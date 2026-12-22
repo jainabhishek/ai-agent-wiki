@@ -35,7 +35,8 @@ Pairs a human has already judged "not duplicates" go in `dedup-ignore.txt` at
 the repository root, one pair per line: `slug-a slug-b  # reason`.
 
 Matching is a heuristic. "No candidates" does not prove that no duplicate
-exists; read index.md as well.
+exists, so `check` then lists the 3 nearest pages by shared words. Read
+them and index.md before you create the page.
 
 Exit status: 0 = no candidates, 1 = candidates found (a human must decide),
 2 = usage error or missing layout.
@@ -47,10 +48,9 @@ import itertools
 import re
 import sys
 from difflib import SequenceMatcher
-from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from wikilib import ROOT, load_wiki, require_layout, tokenize, under_raw
+from wikilib import ROOT, load_wiki, norm_path, require_layout, tokenize, under_raw
 
 SLUG_RATIO = 0.90
 TITLE_RATIO = 0.90
@@ -91,18 +91,6 @@ def norm_url(url: str) -> str:
     return f"{host}{s.path.rstrip('/')}" + (f"?{query}" if query else "")
 
 
-def norm_path(path: str) -> str:
-    """Return the path relative to the root, e.g. "raw/x.md"."""
-    if not path or path == "external":
-        return path
-    p = Path(path)
-    p = (p if p.is_absolute() else ROOT / p).resolve()
-    try:
-        return p.relative_to(ROOT).as_posix()
-    except ValueError:
-        return path
-
-
 def version_siblings(a: str, b: str) -> bool:
     """True if both slugs have numeric tokens and differ only in those."""
     ta, tb = a.split("-"), b.split("-")
@@ -131,6 +119,25 @@ def load_ignore() -> set[frozenset[str]]:
     return pairs
 
 
+def overlap(a: dict, b: dict) -> float:
+    """Word overlap (Jaccard) of two pages' slugs and titles."""
+    wa, wb = words(a["slug"], a["title"]), words(b["slug"], b["title"])
+    return len(wa & wb) / len(wa | wb) if wa and wb else 0.0
+
+
+def containment(a: dict, b: dict) -> float:
+    """Share of the shorter slug's words that the other slug also holds."""
+    sa, sb = words(a["slug"], ""), words(b["slug"], "")
+    return len(sa & sb) / min(len(sa), len(sb)) if sa and sb else 0.0
+
+
+def nearest_pages(new: dict, pages: list[dict], limit: int = 3) -> list[tuple[float, dict]]:
+    """Return up to `limit` pages to read: slug containment first, then overlap."""
+    ranked = sorted(pages, key=lambda p: (-containment(new, p), -overlap(new, p), p["slug"]))
+    return [(overlap(new, p), p) for p in ranked[:limit]
+            if containment(new, p) or overlap(new, p)]
+
+
 def compare(a: dict, b: dict) -> list[str] | None:
     """Return the reasons that page `a` and page `b` may be duplicates.
 
@@ -157,19 +164,22 @@ def compare(a: dict, b: dict) -> list[str] | None:
     r = SequenceMatcher(None, ta, tb).ratio()
     if r >= TITLE_RATIO:
         reasons.append(f"near-title ({r:.2f})")
-    wa, wb = words(a["slug"], a["title"]), words(b["slug"], b["title"])
-    if wa and wb:
-        j = len(wa & wb) / len(wa | wb)
-        if j >= JACCARD:
-            reasons.append(f"shared-words ({j:.2f})")
+    j = overlap(a, b)
+    if j >= JACCARD:
+        reasons.append(f"shared-words ({j:.2f})")
     return reasons
 
 
 def as_candidate(page: dict) -> dict:
+    try:
+        url = norm_url(page["fm"].get("source_url", ""))
+    except ValueError as e:
+        print(f"error: {page['rel']}: source_url is not a valid URL: {e}", file=sys.stderr)
+        raise SystemExit(2)
     return {
         "slug": page["slug"],
         "title": page["title"],
-        "url": norm_url(page["fm"].get("source_url", "")),
+        "url": url,
         "path": norm_path(page["fm"].get("source_path", "")),
         "rel": page["rel"],
         "created": page["fm"].get("created", ""),
@@ -197,7 +207,9 @@ def cmd_check(slug: str, title: str, url: str, path: str) -> int:
     for p in judged:
         print(f"  already judged distinct in dedup-ignore.txt: [[{p['slug']}]]")
     if not hits:
-        print("No candidates found. You may create the page.")
+        for score, p in nearest_pages(new, pages):
+            print(f"  nearest page (read it): [[{p['slug']}]]  overlap {score:.2f}")
+        print("No candidates found. Check the nearest pages and index.md, then create the page.")
         return 0
     print(f"{len(hits)} possible duplicate(s). Do not create the page until the human decides:\n")
     for p, reasons in hits:

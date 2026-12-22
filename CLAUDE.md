@@ -114,7 +114,11 @@ Rules for these pages:
    the title, and the source with every existing page, near matches included.
    It normalizes URLs (scheme, `www.`, trailing `/`, `#fragment`, `utm_*`)
    and paths. Exit 2 means a usage error, such as a `--path` outside `raw/`.
-   - Exit 0: no candidates. Create the page.
+   - Exit 0: no candidates. This does not prove that no duplicate exists. Read
+     the nearest pages that the tool lists, check `index.md`, and run
+     `python3 tools/search.py "<title>" --scope wiki`. If one of those pages
+     covers the same subject, treat it as a candidate. Otherwise create the
+     page.
    - Exit 1: candidates found. Do not create the page. Show the human each
      proposed merge and wait. The tool never merges, and neither do you
      without the human's approval. If the human approves a merge, update the
@@ -187,7 +191,7 @@ problems it found, so "0 found" means "checked and found none". The checks:
 |-------|---------------|
 | `frontmatter` | pages missing `title`, `type`, `created`, `updated`, or `tags` |
 | `page-type` | pages whose `type` does not match their folder (`wiki/sources/` holds `type: source`) |
-| `broken-links` | `[[wikilinks]]` in `wiki/` and `index.md` with no target page |
+| `broken-links` | `[[wikilinks]]` in `wiki/` and `index.md` with no target page; code fences that never close |
 | `orphans` | pages with no inbound wikilink from another page |
 | `not-in-index` | pages that `index.md` does not link to |
 | `no-citation` | non-source pages that link to no source page |
@@ -232,7 +236,7 @@ All tools are pure stdlib Python with no install step. They resolve paths from
 their own location. `search.py`, `dedup.py`, and `lint.py` know only the layout
 (`raw/`, `wiki/` with the folders above, `index.md`, and an optional
 `dedup-ignore.txt`), so another wiki with the same layout can copy `tools/`
-unchanged. `sync_agents.py` also needs a `CLAUDE.md` with a sync-note block.
+unchanged. `sync_agents.py` also needs the sync-note block that Layers shows.
 
 - **`tools/search.py "<query>"`** — local BM25 search over `wiki/` and `raw/`.
   Each result is labeled `[wiki]` or `[raw]` and gives `path:line` for the best
@@ -245,8 +249,8 @@ unchanged. `sync_agents.py` also needs a `CLAUDE.md` with a sync-note block.
   human must decide. Pairs judged distinct go in `dedup-ignore.txt`.
 - **`tools/lint.py`** — the mechanical lint checks, with counts for each.
   Exit 1 if any check found a problem.
-- **`tools/sync_agents.py`** — regenerates `AGENTS.md` from this file.
-  `--check` exits 1 if `AGENTS.md` is stale.
+- **`tools/sync_agents.py`** — regenerates the copy of this schema that the
+  sync note under Layers names. `--check` exits 1 if the copy is stale.
 - **`tools/wikilib.py`** — shared loaders for the tools above; not run directly.
 
 `search.py`, `dedup.py`, and `lint.py` exit 2 if `raw/`, `wiki/`, or
