@@ -52,7 +52,7 @@ bottleneck is fixed, a new one appears.
 | Design | an accepted `intent.md` triggers `spec.md` | for Claude Code: more prototypes, fewer design docs |
 | Build | auto mode from `spec.md` | several isolated sessions, clear definition of done |
 | Test | `CLAUDE.md` requires build, tests, and lint | `/code-review` and `/verify` before the PR; evals for setup changes |
-| Deploy | Claude reviews every PR; a code owner approves; a hook blocks deploy commands | test impact analysis, PR Steward (beta), Claude Approvals (beta) |
+| Deploy | Claude reviews every PR; `/ship` opens the PR; a code owner approves; a hook blocks deploy commands until a release manager approves | test impact analysis, PR Steward (beta), Claude Approvals (beta) |
 | Maintain | a metric breach starts Claude read-only | Claude opens a PR or a pre-approved runbook |
 
 ### Step 3: the fix

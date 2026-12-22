@@ -107,7 +107,8 @@ vendor stops listing a model as current, its page moves to "Legacy" below with
 
 Posts published after the 2026-11-24 sweep, plus older posts that it missed.
 Model-scoped pages from this batch are listed above under "Model-scoped
-prompting guidance".
+prompting guidance", except [[anthropic-how-teams-evaluate-new-models]], which is
+about method.
 
 #### Anthropic: coding agents and harness
 

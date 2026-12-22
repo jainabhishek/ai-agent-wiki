@@ -129,9 +129,10 @@ depending on the harness and the time budget. (see [[anthropic-eng-ai-resistant-
 
 - **Structure can cost more than it helps.** Anthropic's 2026-12 checklist
   covers three families: patches for gaps that no longer exist, instructions on how
-  to solve a problem, and hidden or distorted resource signals. It recommends
-  an audit at each model change, and it keeps structure that enforces a real
-  boundary. (see [[anthropic-unhobbling-agent-harnesses]])
+  to solve a problem, and hidden or distorted resource signals. It keeps
+  structure that enforces a real boundary. (see
+  [[anthropic-unhobbling-agent-harnesses]]) Audit the instructions again at each
+  model change. (see [[anthropic-rethinking-claude-code-best-practices]])
 
 ## Harness as a reusable runtime
 

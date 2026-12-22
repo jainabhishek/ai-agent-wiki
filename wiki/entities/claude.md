@@ -105,7 +105,7 @@ the model has outgrown (see [[harnessing-claudes-intelligence]],
 - [[anthropic-prompting-claude-opus-5]] (legacy)
 - [[anthropic-prompting-claude-sonnet-5]] (legacy)
 - [[anthropic-building-with-sonnet-5-5]] (legacy)
-- Model-scoped (Opus 5.5, Fable 5.1): [[anthropic-opus-5-5-long-coding-sessions]],
+- Model-scoped (Opus 5.5, Fable 5.1; legacy): [[anthropic-opus-5-5-long-coding-sessions]],
   [[anthropic-what-a-task-costs-opus-5-5]], [[anthropic-spending-your-effort]]
 - Model choice and evaluation: [[anthropic-choosing-claude-model]],
   [[anthropic-advisor-strategy]], [[anthropic-fable-field-guide-unknowns]],

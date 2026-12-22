@@ -241,7 +241,8 @@ iterative work; multi-agent for complex parallel research.
   [[anthropic-eng-components-of-agent-memory]])
 - **Write the compaction prompt for what must survive.** A coding summary must
   keep file paths verbatim; a chat summary must keep the user's facts and
-  decisions. One prompt does not do both. Leave enough output room for the
+  decisions. In Anthropic's test on one model, the chat prompt could drop file
+  paths, so use a separate prompt for coding. Leave enough output room for the
   summary, because a low limit can fail with no error. Summaries can also leak
   confidential system prompt text, so do not show them to end users. (see
   [[anthropic-prompting-claude-sonnet-5-6]],

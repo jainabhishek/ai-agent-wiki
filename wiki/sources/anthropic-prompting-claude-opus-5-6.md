@@ -108,7 +108,8 @@ Compared with [[anthropic-prompting-claude-opus-5-5]] (Claude Opus 5.5, now lega
 
 **Added:** focused research, slow-command reminder, 1-hour cache advice, compaction
 limits, full-detail writing, word limits, calculations, list indentation, visual
-polish, time estimates, the note about a refusal, and the `cryptanalysis` category.
+polish, time estimates, the note about a refusal, and the `cryptanalysis` category
+(new on this page, but Opus 5.5 can return it too).
 
 **Not mentioned on the new page:** the unattended-run standing instruction and
 continuation cap, multi-app exploration, elapsed-time budgets for agent teams,

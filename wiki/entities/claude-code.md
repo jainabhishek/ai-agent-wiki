@@ -233,7 +233,7 @@ the subject of several ingested sources on agent best practices:
 
 ### Models in Claude Code
 - From v2.1.284 the `sonnet` alias resolves to Claude Sonnet 5.5 on the Claude
-  API; `default` stays Opus 5.5. (see [[anthropic-building-with-sonnet-5-5]])
+  API. At the Sonnet 5.5 launch, `default` stayed Opus 5.5. (see [[anthropic-building-with-sonnet-5-5]])
   Model-specific steering advice (e.g. naming unwanted early stops in
   CLAUDE.md, keeping a task list in a file that survives summarization) lives on
   [[anthropic-getting-most-out-of-opus-5-5]].

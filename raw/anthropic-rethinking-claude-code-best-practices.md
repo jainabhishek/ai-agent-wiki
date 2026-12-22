@@ -79,7 +79,7 @@ Best practices moved from the prompt to the setup. Sessions now run for hours, m
 
 - `/goal`: a model checks after every turn whether the goal is met. For checks that must run, use a Stop hook.
 - Exit codes: 0 lets Claude stop; 2 sends it back with stderr; 1 or anything else counts as a broken hook, and Claude finishes. Failing tests usually exit 1, so convert to 2.
-- The example runs `scripts/check.sh` only when `CLAUDE_CODE_REMOTE` is `true`, because hooks run outside the sandbox. It gives up after three tries, so failing code can still pass the hook; run checks again before merge. Hooks are cancelled after ten minutes unless `timeout` is set.
+- The example runs `scripts/check.sh` only when `CLAUDE_CODE_REMOTE` is `true`, because hooks run outside the sandbox. The short examples have no retry limit. The post suggests asking Claude to add one (three tries), and the full script at the end of the post has it. With the limit, failing code can still pass the hook; run checks again before merge. Hooks are cancelled after ten minutes unless `timeout` is set.
 - Deny edits to the hook folder, the settings files, and `check.sh`.
 
 ## RUN THE SAME CI ON EVERY PR

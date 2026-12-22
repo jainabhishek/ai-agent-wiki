@@ -62,7 +62,10 @@ gap, and the next layer covers it. See [[guardrails]] and [[agent-steering]].
   edits to that folder. Prefer end-to-end, property, and differential tests.
 - Use a **Stop hook** for checks that must run. Exit code 2 sends Claude back. Exit
   code 1 counts as a broken hook, so a plain failing test lets Claude finish.
-- The example hook gives up after three tries, so CI must run the same checks.
+- The full hook script at the end of the post gives up after three tries. The
+  shorter examples in the text have no limit, so a check that can never pass keeps
+  the session busy. With the limit, failing code can get past the hook, so CI must
+  run the same checks.
 - Protect the checks with CODEOWNERS, and require the review for admins too. A
   skipped CI job counts as passed.
 

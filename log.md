@@ -615,6 +615,7 @@ Event types: `ingest`, `query`, `lint`, `schema`.
   featured), [[anthropic-which-claude-model-to-build-with]],
   [[anthropic-how-teams-evaluate-new-models]]. Each one still names a current
   model.
+- refreshed: eight older banners now also point to the December model pages.
 - contradiction recorded: whether local `/code-review` reads `REVIEW.md`
   ([[anthropic-work-after-you-open-a-pr]],
   [[anthropic-rethinking-claude-code-best-practices]]).
