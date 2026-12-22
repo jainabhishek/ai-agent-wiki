@@ -600,8 +600,8 @@ Event types: `ingest`, `query`, `lint`, `schema`.
   [[anthropic-emerging-multiagent-systems]], [[openai-async-tool-calling]],
   [[openai-agents-api-outcomes]], [[openai-production-monitoring-codex]],
   [[openai-webmcp-with-dots]]
-- marked legacy (10 pages; every model that they name left Anthropic's current
-  lineup):
+- marked legacy (10 pages; every model in their `models:` field left
+  Anthropic's current lineup):
   [[anthropic-prompting-claude-opus-5-5]],
   [[anthropic-prompting-claude-sonnet-5-5]],
   [[anthropic-building-with-sonnet-5-5]],

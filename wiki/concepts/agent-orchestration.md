@@ -372,11 +372,12 @@ problem reports. (see [[anthropic-claude-code-in-the-cloud]])
   of trials. A first-claim rule, an assigned owner, or alphabetical order each
   raised that to 100%. A claim needs an expiry, because a silent claimer blocks
   the task. (see [[anthropic-multi-agent-governance]])
-- **A swarm can beat isolated searchers.** A 45-agent swarm with a shared forum
+- **A swarm and isolated searchers find different things.** A 45-agent swarm with a shared forum
   found 266 vulnerabilities over 27 million tokens. Independent agents found 21
   over 6.5 million. About half of the swarm's findings were outside the
   directories that the independent agents covered, so the counts are not a
-  like-for-like ratio. (see [[anthropic-emerging-multiagent-systems]])
+  like-for-like ratio. Inside the shared directories, tokens per finding were
+  comparable. Only 12 findings were common to both. (see [[anthropic-emerging-multiagent-systems]])
 
 ## Parallel sessions and human-agent teams
 

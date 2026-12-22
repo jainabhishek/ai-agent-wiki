@@ -126,8 +126,9 @@ error at each stage, not to the size of the task:
 - One customer measured its single agent loop at about 2x faster than its
   multi-agent harness; each subagent call nests another model loop and adds
   latency. (see [[anthropic-fold-subagents-into-main-loop]])
-- **Shared limits need a rule or a quota.** Fifty agents that shared 200
-  requests an hour merged 20% of urgent fixes on time. A written rule raised
+- **Shared limits need a rule or a quota.** In a test with one
+  model, fifty agents that shared 200 requests an hour merged 20% of urgent fixes
+  on time. A written rule raised
   that to 100%, and per-agent quotas raised it to 81%. A $1.00 charge per
   request left it at 20%. Agents with quotas
   completed only 41% of reviews correctly, against 80% under the written rule. (see [[anthropic-multi-agent-governance]])

@@ -26,9 +26,13 @@ This is the prompt-layer instance of the pruning principle in
 [[agent-harness]]: scaffolding built for an older model becomes dead weight, and
 sometimes worse than dead weight.
 
-Citations below pair each legacy page (2026-08-06 generation) with the current page
-for the same model line. The legacy citations stay because the axis was first
-observed there; the current pages hold the settings to use now.
+Citations below are evidence that each axis exists. Most of them point to legacy
+pages from August to November 2026, because the axis was observed there. "Current"
+in the axis text means current when that page was written. Do not take settings from
+a page marked `status: legacy`. The settings to use now (2026-12-22) are on
+[[anthropic-prompting-claude-opus-5-6]], [[anthropic-prompting-claude-sonnet-5-6]],
+[[anthropic-prompting-claude-fable-5-2]], [[anthropic-prompting-claude-haiku-5-5]],
+[[openai-prompting-gpt-6-2]] (Sol), and [[openai-prompting-gpt-6-3-astra]].
 
 ## The axes
 
@@ -170,8 +174,8 @@ current instances. (see [[anthropic-prompting-claude-fable-5-1]],
 
 ## The meta-axis: subtraction
 
-Across every current model page, the most common instruction is to *delete*
-something rather than add it — verification steps, forced status summaries,
+Across the model pages from August to October 2026, the most common instruction is
+to *delete* something rather than add it — verification steps, forced status summaries,
 exhaustive rule enumeration, over-thorough context gathering, obsolete tools. The
 strongest form of the claim is that legacy prompt scaffolding does not merely
 waste tokens but degrades output quality. Treat a model migration as a deletion
@@ -239,11 +243,6 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
   absolute rules, visible budgets, and lines that exist only to correct an older
   model. Then add one fix at a time and measure its token cost as well as its
   effect. (see [[anthropic-prompting-claude-fable-5-2]])
-- The December 2026 guides from both vendors share one method: run the existing
-  prompt first, add or remove one thing at a time, and compare on the same
-  tasks. Each added prompt is a trade, so measure its side effect as well as
-  its benefit. (see [[anthropic-prompting-claude-opus-5-6]],
-  [[openai-prompting-gpt-6-3-astra]])
 - Re-test every effort level when a new model lands. Three companies report
   that a newer model at lower effort matched or beat an older one at higher
   effort. (see [[anthropic-how-teams-evaluate-new-models]])
@@ -331,7 +330,7 @@ per-node-type prompt tuning. (see [[claude-customer-dust]],
   (2026-08-06, legacy), which says effort controls how much the model thinks,
   not how much it says. [[anthropic-what-a-task-costs-opus-5-5]] (2026-09-25)
   says effort shapes all output: thinking, written text, and tool calls, with
-  fewer and shorter tool calls at low effort. The current
+  fewer and shorter tool calls at low effort. The legacy
   [[anthropic-prompting-claude-opus-5-5]] page removed the "thinks, not says"
   claim with no counterpart. Each claim may hold for the model it describes,
   but the trap is unconfirmed for current models. Whether lower effort shortens

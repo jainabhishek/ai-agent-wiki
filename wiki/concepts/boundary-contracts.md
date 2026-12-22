@@ -124,9 +124,9 @@ right check — the only failure was that it ran *after* the branch landed. Same
 work, moved earlier, and the bug never ships.
 
 - Anthropic measured this gap at scale: a Rust port passed about 98% of its
-  ported tests while about a quarter of production inputs matched. Tests that
-  were ported with the code shared its assumptions, so the team compared both
-  systems on real traffic. (see [[anthropic-eng-migrating-api-to-rust]])
+  ported tests while about a quarter of production inputs matched. The tests
+  missed cases that production traffic contained, and an audit found more than 100
+  weakened assertions. So the team compared both systems on real traffic. (see [[anthropic-eng-migrating-api-to-rust]])
 
 ### 3. Fail loud — prevent masquerade, not bugs
 

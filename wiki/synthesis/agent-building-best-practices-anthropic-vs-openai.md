@@ -205,7 +205,10 @@ errors that spread through a shared board ([[anthropic-multi-agent-governance]],
   Anthropic has no counterpart to OpenAI's time-aware, asynchronous agent loop
   ([[openai-time-awareness-async-input-agents]]).
   Partly resolved on 2026-12-22: Anthropic now ships async tools
-  ([[anthropic-async-tools]]), but no source describes a deadline-aware loop.
+  ([[anthropic-async-tools]]), and it describes an advisory elapsed-time
+  budget ([[anthropic-prompting-claude-opus-5-5]],
+  [[anthropic-unhobbling-agent-harnesses]]). No Anthropic source combines the two
+  in one loop.
 
 ## Sources & pages drawn on
 

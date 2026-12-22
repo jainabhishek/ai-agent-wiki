@@ -61,8 +61,9 @@ others, and animation. See [[prompt-tuning-axes]].
 1. **Independent judgment.** Weigh a user's challenge on its merits. Defend sound
    reasoning, investigate when unsure, and admit a specific mistake.
 2. **Task completion.** Define how to verify the result. If the chosen approach
-   causes the block, change the approach within scope and continue. Finish the parts
-   that are not blocked. Ask before you substitute a different result.
+   causes the block, change the approach within scope and continue, unless the user,
+   a policy, or a real technical dependency requires the stop. Finish the parts that
+   are not blocked. Ask before you substitute a different result.
 3. **Progress updates.** State the frequency and the content. The excerpt asks for an
    update roughly every 60 seconds, at a natural point.
 4. **Writing for others.** Separate the context that helps the model write from the
@@ -99,7 +100,7 @@ Compared with [[openai-prompting-gpt-6-2]]:
 - Supersedes [[openai-prompting-gpt-6-2]] for the Astra model only.
 - Feature detail: [[openai-persistent-reasoning]].
 - [[anthropic-prompting-claude-opus-5-6]] came out ten days later with a similar
-  method (keep the prompt, change one thing, compare). That is a parallel in method
+  first step (start from the existing prompt). That is a parallel in method
   only, because prompting guidance does not port across vendors.
 
 ## Contradictions / open questions

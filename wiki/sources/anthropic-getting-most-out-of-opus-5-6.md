@@ -81,8 +81,9 @@ checks in the circuit board test were corrected after the runs started.
 - Repair drawings: all 31 checked quantities right in five of five runs.
 - Chess engines: 98 wins of 100 against Opus 5.5's engines.
 - Circuit board change at max effort: all 70 checks passed in three of five runs, then
-  four of five after one feedback round. Opus 5.5 passed in none. By the
-  original checks, that last figure is two of five.
+  four of five after one feedback round. Opus 5.5 passed in none, either time.
+  The authors corrected some checks after the runs started. By the original checks,
+  Opus 5.6 passed in two of five after that round, and Opus 5.5 in none.
 - 144-piece puzzle by mouse: five of five runs; Opus 5.5 finished none.
 - Library slowdown: Opus 5.6 found the biggest cause in 5 of 5 runs, Opus 5.5 in 2 of 5.
 - Simulated robot soccer: 126 of 144 games won against Opus 5.5, and 112 of 144

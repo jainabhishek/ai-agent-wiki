@@ -74,7 +74,8 @@ must survive. See [[agent-memory]] and [[context-engineering]].
 ### Long agent runs
 - **Memory:** save after each action that changes something, with the exact result
   and any ID, before the next tool call. More interrupted tasks finished correctly,
-  with about 8 percent more requests.
+  with about 8 percent more requests, and the notes were more likely to be out of
+  date.
 - **Compaction, not clearing:** a harness that clears old thinking and tool results
   can cost several times as much, and long tasks occasionally might not finish.
 - **Summary prompt for code:** keep every file path verbatim. The model remembered

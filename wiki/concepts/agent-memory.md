@@ -150,7 +150,8 @@ note-taking technique in [[anthropic-eng-context-engineering]].
 - **Save after each state change.** Record what was done and the exact result,
   with any ID, before the next tool call, and do not repeat an action that the
   notes list as done. This helps an agent that is interrupted or loses its
-  context. (see [[anthropic-prompting-claude-sonnet-5-6]]) The same rule at the
+  context. In Anthropic's test it also cost more requests, and the notes were
+  more likely to be out of date. (see [[anthropic-prompting-claude-sonnet-5-6]]) The same rule at the
   harness level: write an external action and its call ID to durable storage
   before it runs. If a crash loses the result, check the external system before
   a retry. (see [[openai-persistent-reasoning]])
