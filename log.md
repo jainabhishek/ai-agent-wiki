@@ -630,3 +630,21 @@ Event types: `ingest`, `query`, `lint`, `schema`.
   Ultrafast, the artifacts post, the Salesforce interview, and the
   security-projects list for defenders.
 - open: "Evidence from scaling agents at Anthropic" is cited but not ingested.
+
+## [2027-01-01] schema | agent-written raw captures are verbatim
+- changed in CLAUDE.md (Ingest): a web page that the agent captures into `raw/`
+  is a verbatim copy of the page text. The capture keeps every heading,
+  paragraph, list, table, number, example prompt, and code block. It leaves out
+  only navigation, cookie banners, and footers. The header still records the
+  URL, publisher, byline date, capture date, and the fetch method actually
+  used.
+- why: the human decided it on 2027-01-01 ("revert to verbatim"). This replaces
+  the decision of 2026-10-12, which made captures condensed paraphrases.
+- condition: the repo is public and the captured pages are copyrighted. From
+  now on, full copies of those pages go into `raw/`. The human decides whether
+  to make the repo private or to keep `raw/` out of the public remote.
+- unchanged: 191 of the 193 files in `raw/` have a header that says "condensed"
+  or "paraphrase" (141 added from 2026-10-12 on, 50 added before). They stay as
+  they are, because `raw/` is immutable. The human decides whether to capture
+  them again.
+- touched: CLAUDE.md, AGENTS.md (regenerated), README.md
