@@ -138,13 +138,17 @@ Rules for these pages:
 10. Run `python3 tools/lint.py`. Fix any problem that your ingest caused.
 
 **Agent-written captures of web sources.** When the agent fetches a web page
-into `raw/`, the capture is a condensed paraphrase, not a copy. The repo is
-public and the sources are copyrighted. Keep every heading, number, parameter
-name, and code identifier; paraphrase prose and example prompts; quote at most a
-few short phrases (under 15 words each). The header records the URL, publisher,
+into `raw/`, the capture is a verbatim copy of the page text. Keep every
+heading, paragraph, list, table, number, example prompt, and code block, in the
+order that the page gives them. Do not summarize, shorten, or reword the text.
+Leave out only the parts that are not the document: navigation, cookie banners,
+and footers. Where the capture cannot hold a part of the page, such as an image
+or a diagram, say so at that place. The header records the URL, publisher,
 byline date, capture date, and the fetch method actually used. Captures written
-before 2026-10-12 that quote prompt blocks verbatim stay as they are, because
-`raw/` is immutable.
+before 2027-01-01 are condensed paraphrases, and their headers say "condensed"
+or "paraphrase". They stay as they are, because `raw/` is immutable. A quote
+taken from a condensed capture can differ from the words of the page, so say
+that next to the quote.
 
 ### Query (the human asks a question)
 

@@ -99,7 +99,7 @@ Three layers:
 
 | Layer | Path | Who owns it |
 |-------|------|-------------|
-| **Raw sources** | `raw/` | You supply files; the agent writes condensed captures of web pages. Immutable once added. |
+| **Raw sources** | `raw/` | You supply files; the agent writes verbatim captures of web pages. Immutable once added. |
 | **The wiki** | `wiki/` | The LLM. Summaries, entity & concept pages, synthesis. |
 | **The schema** | `CLAUDE.md` (+ generated `AGENTS.md`) | Both. Conventions + workflows the LLM follows. |
 
@@ -147,7 +147,7 @@ AGENTS.md       # generated copy of CLAUDE.md (tools/sync_agents.py)
 
 1. Add a source: drop a `.md`/`.pdf`/`.txt` into `raw/` (the
    [Obsidian Web Clipper](https://obsidian.md/clipper) is great for web articles),
-   or give the agent a URL and it writes a condensed capture.
+   or give the agent a URL and it writes a verbatim capture.
 2. Tell the agent: *"ingest the new source in raw/"*.
 3. Browse the result in Obsidian — follow the wikilinks and the graph view.
 4. Ask questions: *"what do my sources say about X?"* — good answers get filed
@@ -175,9 +175,9 @@ The **scaffold** — `CLAUDE.md`, `AGENTS.md`, `templates/`, `tools/`, and this 
 released under the [MIT License](LICENSE-scaffold.md); fork and adapt it freely.
 
 The **`raw/` directory contains captures of third-party articles** (e.g. from
-Anthropic and OpenAI) made for personal research. Since 2026-10-12 the agent
-writes them as condensed paraphrase with only short quotes; a few earlier
-captures quote example prompts in full. Copyright remains with the respective
+Anthropic and OpenAI) made for personal research. Since 2027-01-01 the agent
+writes them as verbatim copies of the page text. Captures from before that date
+are condensed paraphrases; a few of them quote example prompts in full. Copyright remains with the respective
 authors; the captures are **not** covered by the MIT License and are not
 redistributed for any other use. Everything under `wiki/` is LLM-generated
 summary and synthesis that cites those sources.
